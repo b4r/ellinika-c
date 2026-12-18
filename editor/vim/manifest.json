@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "generated_from": "docs/catalog.json",
+  "ellinika_c_version": "0.25.0",
+  "alias_count": 2397,
+  "vim_keyword_alias_count": 2272,
+  "vim_regex_alias_count": 125,
+  "vim_keyword_max_bytes": 80,
+  "max_alias_utf8_bytes": 125,
+  "groups": {
+    "Conditional": 5,
+    "Repeat": 3,
+    "Statement": 5,
+    "Type": 131,
+    "StorageClass": 11,
+    "Structure": 3,
+    "Keyword": 3,
+    "Function": 1552,
+    "Constant": 78,
+    "Operator": 14,
+    "Macro": 592,
+    "Identifier": 0
+  },
+  "standards": [
+    "knr",
+    "c89",
+    "c90",
+    "c95",
+    "c99",
+    "c11",
+    "c17",
+    "c23",
+    "c2y"
+  ],
+  "lifecycle": {
+    "knr": {
+      "deprecated": 0,
+      "removed": 0,
+      "unavailable": 1953
+    },
+    "c89": {
+      "deprecated": 0,
+      "removed": 0,
+      "unavailable": 1953
+    },
+    "c90": {
+      "deprecated": 0,
+      "removed": 0,
+      "unavailable": 1953
+    },
+    "c95": {
+      "deprecated": 0,
+      "removed": 0,
+      "unavailable": 1809
+    },
+    "c99": {
+      "deprecated": 0,
+      "removed": 0,
+      "unavailable": 968
+    },
+    "c11": {
+      "deprecated": 0,
+      "removed": 0,
+      "unavailable": 742
+    },
+    "c17": {
+      "deprecated": 2,
+      "removed": 0,
+      "unavailable": 742
+    },
+    "c23": {
+      "deprecated": 10,
+      "removed": 2,
+      "unavailable": 24
+    },
+    "c2y": {
+      "deprecated": 10,
+      "removed": 2,
+      "unavailable": 0
+    }
+  },
+  "files": [
+    "syntax/ellinika-c.vim",
+    "ftdetect/ellinika-c.vim",
+    "plugin/ellinika-c.vim",
+    "ftplugin/ellinika-c.vim",
+    "indent/ellinika-c.vim",
+    "doc/ellinika-c.txt",
+    "doc/tags",
+    "README.md"
+  ]
+}

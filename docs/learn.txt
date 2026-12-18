@@ -1,0 +1,79 @@
+Ελληνικά-C 0.25.0 — σύντομος οδηγός μάθησης
+
+ΣΚΟΠΟΣ
+  Το Ελληνικά-C είναι πραγματικό ISO C με ελληνικά λεξιλογικά aliases.
+  Δεν κρύβει pointers, μνήμη, τύπους, ABI ή undefined behavior.
+
+1. ΠΡΩΤΟ ΠΡΟΓΡΑΜΜΑ
+  #include <ellinika-c/ελληνικά.h>
+
+  ακέραιος κύρια(κενό)
+  {
+      εμφάνισε("Γεια σου, κόσμε!\n");
+      επέστρεψε 0;
+  }
+
+2. ΤΥΠΟΙ ΚΑΙ ΤΙΜΕΣ
+  ακέραιος ηλικία = 27;        -> int
+  διπλός θερμοκρασία = 36.5;   -> double
+  χαρακτήρας γράμμα = 'A';     -> char
+
+3. ΕΛΕΓΧΟΣ ΡΟΗΣ
+  αν -> if, αλλιώς -> else, όσο -> while, για -> for.
+  Η έκφραση και τα σύμβολα σύγκρισης παραμένουν C.
+
+4. ΣΥΝΑΡΤΗΣΕΙΣ
+  ακέραιος άθροισε(ακέραιος α, ακέραιος β)
+  {
+      επέστρεψε α + β;
+  }
+
+5. POINTERS ΚΑΙ ΜΝΗΜΗ
+  ακέραιος *p = δέσμευσε(10 * μέγεθος *p);
+  αν (p == ουδέν) επέστρεψε 1;
+  αποδέσμευσε(p);
+
+  Τα * και & παραμένουν κανονικοί τελεστές C. Δεν υπάρχει garbage collector.
+
+6. STRINGS ΚΑΙ UTF-8
+  Η μήκος_κειμένου -> strlen μετρά bytes, όχι Unicode χαρακτήρες.
+  Αυτό είναι ιδιαίτερα σημαντικό για ελληνικό UTF-8 κείμενο.
+
+7. ΣΦΑΛΜΑΤΑ ΚΑΙ UNDEFINED BEHAVIOR
+  Out-of-bounds access, use-after-free, λάθος variadic format και άλλες
+  παραβιάσεις μπορούν να προκαλέσουν undefined behavior. Διάβαζε τις ενότητες
+  ΠΡΟΣΟΧΗ και Φορητότητα των λημμάτων.
+
+8. ΠΩΣ ΧΡΗΣΙΜΟΠΟΙΕΙΣ ΤΗΝ ΑΝΑΦΟΡΑ
+  ellinika-c search μνήμη
+  ellinika-c show δέσμευσε
+  ellinika-c show malloc
+  ellinika-c coverage
+  ellinika-c history
+  ellinika-c features --std c23
+  ellinika-c portability πρόγραμμα.c --std c17
+  ellinika-c lint πρόγραμμα.c
+  ellinika-c explain πρόγραμμα.c
+  ellinika-c translate πρόγραμμα.c -o program.c
+  ellinika-c project ./project-state
+  ellinika-c docs ./reference
+  ellinika-c docs trust status
+  ellinika-c platform kit ./validation-kit
+
+9. ΜΕΤΑΓΛΩΤΤΙΣΗ
+  ellinika-c compile πρόγραμμα.c -o πρόγραμμα
+  ellinika-c compile πρόγραμμα.c --std c23 -o πρόγραμμα
+  ellinika-c compile πρόγραμμα.c --raw-diagnostics -o πρόγραμμα
+  ellinika-c compile πρόγραμμα.c -I./include -DDEBUG -O2 -pthread -o πρόγραμμα
+  ellinika-c compile πρόγραμμα.c -- -fsanitize=address -I./vendor
+
+  Τα arguments που δεν ανήκουν στο Ελληνικά-C προωθούνται στον native compiler.
+  Μετά από -- όλα τα επόμενα arguments προωθούνται χωρίς Ελληνικά-C parsing.
+
+10. DIAGNOSTICS
+  ellinika-c diagnostics --rules
+  ellinika-c diagnostics compiler.log
+
+Για το πλήρες tutorial με παραδείγματα, τρέξε:
+  ellinika-c docs ./reference
+και άνοιξε reference/learn.html και reference/examples.html.

@@ -1,0 +1,112 @@
+*ellinika-c.txt*  Ελληνικά-C Vim/Neovim support
+
+===============================================================================
+CONTENTS                                                     *ellinika-c*
+
+1. Overview ................................................. |ellinika-c-overview|
+2. Installation ............................................. |ellinika-c-install|
+3. Detection ................................................ |ellinika-c-detection|
+4. Highlight groups ......................................... |ellinika-c-groups|
+5. Indentation ............................................... |ellinika-c-indent|
+6. C edition / lifecycle highlighting ....................... |ellinika-c-standard|
+7. Runtime self-test ......................................... |ellinika-c-test|
+
+===============================================================================
+1. Overview                                             *ellinika-c-overview*
+
+Ελληνικά-C is real ISO C with Greek vocabulary layered over it. The editor
+support therefore loads Vim's normal C syntax first, then highlights the Greek
+aliases generated from the same catalog as the reference manual.
+
+The generated syntax file currently contains 2,397 usable aliases.
+No colors are hard-coded; the current colorscheme remains authoritative.
+
+===============================================================================
+2. Installation                                         *ellinika-c-install*
+
+Vim:
+>
+  ellinika-c editor vim ~/.vim
+<
+Neovim:
+>
+  ellinika-c editor nvim ~/.config/nvim
+<
+Or export to a temporary directory first for inspection.
+
+===============================================================================
+3. Detection                                           *ellinika-c-detection*
+
+The filetype is `ellinika-c`.
+
+The plugin detects:
+  - *.ellinika.c
+  - *.ελληνικά.c
+  - ordinary *.c files whose first 120 lines contain an Ελληνικά-C include
+
+Manual selection:
+>
+  :setfiletype ellinika-c
+<
+===============================================================================
+4. Highlight groups                                       *ellinika-c-groups*
+
+  ellinikaCConditional -> Conditional
+  ellinikaCRepeat      -> Repeat
+  ellinikaCStatement   -> Statement
+  ellinikaCType        -> Type
+  ellinikaCStorageClass -> StorageClass
+  ellinikaCStructure   -> Structure
+  ellinikaCKeyword     -> Keyword
+  ellinikaCFunction    -> Function
+  ellinikaCConstant    -> Constant
+  ellinikaCOperator    -> Operator
+  ellinikaCMacro       -> Macro
+  ellinikaCIdentifier  -> Identifier
+  ellinikaCHeader      -> Special
+  ellinikaCDeprecated  -> WarningMsg
+  ellinikaCUnavailable -> Error
+  ellinikaCRemoved     -> Error
+
+These are semantic links only. Use your normal Vim colorscheme to choose the
+actual colors.
+
+===============================================================================
+5. Indentation                                           *ellinika-c-indent*
+
+Ελληνικά-C retains C grammar, braces, operators and statement structure.
+The filetype therefore intentionally reuses Vim's standard C indentation.
+
+===============================================================================
+6. C edition / lifecycle highlighting                 *ellinika-c-standard*
+
+The syntax layer defaults to C23 for lifecycle warnings.  Set a global default:
+>
+  let g:ellinika_c_standard = 'c17'
+<
+Or change the current buffer and reload its Ελληνικά-C syntax immediately:
+>
+  :EllinikaCStandard c11
+  :EllinikaCStandard c17
+  :EllinikaCStandard c23
+:EllinikaCStandard c2y
+<
+The command with no argument prints the current target edition.
+
+Lifecycle highlighting is informative only.  It does not alter the compiler
+mode.  For example, ATOMIC_VAR_INIT is normal in C11, deprecated in C17 and
+removed in C23, so its Greek alias changes group accordingly.
+
+===============================================================================
+7. Runtime self-test                                      *ellinika-c-test*
+
+Run installed editor executables against a private exported Ελληνικά-C runtime:
+>
+  ellinika-c editor test all
+  ellinika-c editor test vim
+  ellinika-c editor test nvim
+<
+A missing editor is SKIP under `all`; asking for that editor explicitly returns
+an error. PASS therefore means that editor actually executed the runtime.
+
+vim:tw=78:ts=8:noet:ft=help:norl:

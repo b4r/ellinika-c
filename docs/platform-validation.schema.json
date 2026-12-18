@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ellinika-c.invalid/schema/platform-validation-v1.json",
+  "title": "Ελληνικά-C native platform validation report",
+  "type": "object",
+  "required": ["schema", "ellinika_c_version", "host", "binary", "tests", "passed"],
+  "properties": {
+    "schema": {"const": 1},
+    "ellinika_c_version": {"type": "string"},
+    "generated_utc": {"type": "string"},
+    "host": {
+      "type": "object",
+      "required": ["system", "machine"],
+      "properties": {
+        "system": {"type": "string"},
+        "release": {"type": "string"},
+        "machine": {"type": "string"},
+        "python": {"type": "string"}
+      }
+    },
+    "binary": {
+      "type": "object",
+      "required": ["sha256", "version_output"],
+      "properties": {
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "version_output": {"type": "string"}
+      }
+    },
+    "features": {"type": "object"},
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "passed"],
+        "properties": {
+          "name": {"type": "string"},
+          "passed": {"type": "boolean"},
+          "detail": {"type": "string"}
+        }
+      }
+    },
+    "passed": {"type": "boolean"}
+  },
+  "additionalProperties": true
+}

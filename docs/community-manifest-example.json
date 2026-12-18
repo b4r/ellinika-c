@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "format": "ellinika-c-community-repository",
+  "revision": "2026.08.29-1",
+  "name": "Ελληνικά-C community notes",
+  "description": "Reviewed examples, notes and exercises that augment the canonical reference.",
+  "homepage": "https://example.org/ellinika-c-community",
+  "license": "CC-BY-SA-4.0",
+  "maintainers": [
+    "community-maintainer"
+  ],
+  "integrity": {
+    "algorithm": "SHA-256",
+    "file": "SHA256SUMS"
+  },
+  "authenticity": {
+    "method": "git-commit-signature",
+    "recommended": true,
+    "note": "Local settings can pin the trusted signer fingerprint independently of the repository."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ellinika-c.invalid/schema/community-repository-v1.json",
+  "title": "Ελληνικά-C community documentation repository metadata",
+  "type": "object",
+  "required": [
+    "schema",
+    "format",
+    "revision"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "format": {
+      "const": "ellinika-c-community-repository"
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "homepage": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "maintainers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "const": "SHA-256"
+        },
+        "file": {
+          "const": "SHA256SUMS"
+        }
+      },
+      "additionalProperties": true
+    },
+    "authenticity": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "git-commit-signature",
+            "none"
+          ]
+        },
+        "recommended": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

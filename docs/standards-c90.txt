@@ -1,0 +1,12 @@
+Ελληνικά-C 0.25.0 — standards evolution audit
+
+Profiles: K&R, C89, C90, C95, C99, C11, C17, C23, plus C2y as explicit draft/work in progress.
+Compiler mappings are factual: compatibility backends are labelled as such and are not presented as standards certification.
+
+C90 — first ISO edition
+
+   1. first ISO C edition: ISO/IEC 9899:1990, derived from ANSI C89
+   2. language generation is effectively the C89/ANSI C baseline rather than a new feature wave
+   3. Technical Corrigendum 1 (1994) and Technical Corrigendum 2 (1996) form correction layers
+
+Source: ISO/IEC 9899:1990 / WG14 historical revision record.

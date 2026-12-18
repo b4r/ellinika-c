@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ellinika-c.invalid/schema/community-note-v1.json",
+  "title": "Ελληνικά-C community documentation entry",
+  "type": "object",
+  "required": ["schema", "target", "entries"],
+  "properties": {
+    "schema": {"const": 1},
+    "target": {"type": "string", "minLength": 1},
+    "language": {"type": "string", "default": "el"},
+    "source": {"type": "string"},
+    "revision": {"type": "string"},
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "text"],
+        "properties": {
+          "type": {"enum": ["note", "example", "warning", "tip", "exercise"]},
+          "title": {"type": "string"},
+          "author": {"type": "string"},
+          "text": {"type": "string"},
+          "code": {"type": "string"},
+          "output": {"type": "string"},
+          "standard": {"type": "string"},
+          "url": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

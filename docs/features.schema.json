@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ellinika-c.invalid/schema/features-v1.json",
+  "title": "Ελληνικά-C host feature report",
+  "type": "object",
+  "required": [
+    "schema",
+    "ellinika_c_version",
+    "platform",
+    "architecture",
+    "standard_mode",
+    "compiler",
+    "implementation",
+    "headers",
+    "api_probes",
+    "language_features",
+    "meaning"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "ellinika_c_version": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "architecture": {
+      "type": "string"
+    },
+    "standard_mode": {
+      "enum": [
+        "knr",
+        "c89",
+        "c90",
+        "c95",
+        "c99",
+        "c11",
+        "c17",
+        "c23",
+        "c2y"
+      ]
+    },
+    "compiler": {
+      "type": "object",
+      "required": [
+        "path",
+        "style",
+        "backend_mode",
+        "profile_kind",
+        "exact_standard_mode",
+        "mode_supported"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "style": {
+          "enum": [
+            "gcc-clang",
+            "msvc"
+          ]
+        },
+        "mode_supported": {
+          "type": "boolean"
+        },
+        "backend_mode": {
+          "type": "string"
+        },
+        "profile_kind": {
+          "enum": [
+            "historical-dialect",
+            "published-standard",
+            "published-amendment",
+            "draft-work-in-progress"
+          ]
+        },
+        "exact_standard_mode": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "headers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "api_probes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "available",
+          "since"
+        ],
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "since": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "language_features": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "meaning": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

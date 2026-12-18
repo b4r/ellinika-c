@@ -1,0 +1,158 @@
+#ifndef ELLINIKA_C_ELLINIKA_THREADS_H
+#define ELLINIKA_C_ELLINIKA_THREADS_H
+
+/* Generated Ελληνικά-C aliases for <threads.h>. */
+#include <threads.h>
+
+/* call_once — Εκτελεί initialization function ακριβώς μία φορά για συγκεκριμένη once flag. */
+#define κάλεσε_μία_φορά call_once
+#define κλ_άπαξ call_once
+
+/* cnd_broadcast — Ξυπνά όλα τα threads που περιμένουν σε condition variable. */
+#define σήμανε_όλους_στη_συνθήκη cnd_broadcast
+#define σθ_όλα cnd_broadcast
+
+/* cnd_destroy — Καταστρέφει condition variable. */
+#define κατάστρεψε_συνθήκη cnd_destroy
+#define σθ_τέλ cnd_destroy
+
+/* cnd_init — Αρχικοποιεί condition variable. */
+#define αρχικοποίησε_συνθήκη cnd_init
+#define σθ_αρχ cnd_init
+
+/* cnd_signal — Ξυπνά ένα thread που περιμένει σε condition variable. */
+#define σήμανε_συνθήκη cnd_signal
+#define σθ_σήμ cnd_signal
+
+/* cnd_t — Τύπος μεταβλητής συνθήκης για συγχρονισμό νημάτων. */
+#define τύπος_συνθήκης_νήματος cnd_t
+
+/* cnd_timedwait — Αναμονή μεταβλητής συνθήκης με χρονικό όριο. */
+#define περίμενε_συνθήκη_μέχρι cnd_timedwait
+#define σθ_ανχ cnd_timedwait
+
+/* cnd_wait — Απελευθερώνει mutex και περιμένει condition variable, έπειτα ξανακλειδώνει το mutex. */
+#define περίμενε_συνθήκη cnd_wait
+#define σθ_αν cnd_wait
+
+/* mtx_destroy — Καταστρέφει αρχικοποιημένο mutex. */
+#define κατάστρεψε_mutex mtx_destroy
+#define κλδ_τέλ mtx_destroy
+
+/* mtx_init — Αρχικοποιεί mutex. */
+#define αρχικοποίησε_mutex mtx_init
+#define κλδ_αρχ mtx_init
+
+/* mtx_lock — Αποκτά mutex, περιμένοντας αν χρειάζεται. */
+#define κλείδωσε_mutex mtx_lock
+#define κλδ_κλ mtx_lock
+
+/* mtx_plain — Flag για απλό mutex χωρίς ειδική recursive/timed συμπεριφορά. */
+#define απλό_mutex mtx_plain
+
+/* mtx_recursive — Flag που ζητά recursive mutex, όπου υποστηρίζεται από τη C thread library. */
+#define αναδρομικό_mutex mtx_recursive
+
+/* mtx_t — Τύπος κλειδώματος αμοιβαίου αποκλεισμού. */
+#define τύπος_αμοιβαίου_αποκλεισμού mtx_t
+
+/* mtx_timed — Flag που ζητά mutex κατάλληλο για timed locking. */
+#define χρονομετρημένο_mutex mtx_timed
+
+/* mtx_timedlock — Προσπαθεί να αποκτήσει timed mutex μέχρι absolute time. */
+#define κλείδωσε_mutex_μέχρι mtx_timedlock
+#define κλδ_χρ mtx_timedlock
+
+/* mtx_trylock — Προσπαθεί να αποκτήσει mutex χωρίς blocking. */
+#define δοκίμασε_mutex mtx_trylock
+#define κλδ_δοκ mtx_trylock
+
+/* mtx_unlock — Απελευθερώνει mutex που κατέχει το thread. */
+#define ξεκλείδωσε_mutex mtx_unlock
+#define κλδ_άφ mtx_unlock
+
+/* once_flag — State type για one-time initialization. */
+#define σημαία_μίας_φοράς once_flag
+
+/* ONCE_FLAG_INIT — Initializer για `once_flag`, για εκτέλεση αρχικοποίησης ακριβώς μία φορά. */
+#define αρχικοποίηση_σημαίας_άπαξ ONCE_FLAG_INIT
+
+/* thrd_busy — Κωδικός που δηλώνει ότι mutex/πόρος δεν ήταν άμεσα διαθέσιμος. */
+#define απασχολημένος_πόρος_νήματος thrd_busy
+
+/* thrd_create — Δημιουργεί νέο thread που εκτελεί συνάρτηση έναρξης. */
+#define δημιούργησε_νήμα thrd_create
+#define νήμ_νέο thrd_create
+
+/* thrd_current — Επιστρέφει handle του τρέχοντος thread. */
+#define τρέχον_νήμα thrd_current
+#define νήμ_τρ thrd_current
+
+/* thrd_detach — Αποσυνδέει thread ώστε οι πόροι του να ανακτηθούν χωρίς join. */
+#define αποσύνδεσε_νήμα thrd_detach
+#define νήμ_απ thrd_detach
+
+/* thrd_equal — Ελέγχει αν δύο thread identifiers αναφέρονται στο ίδιο thread. */
+#define ίδια_νήματα thrd_equal
+#define νήμ_ίσα thrd_equal
+
+/* thrd_error — Γενικός κωδικός σφάλματος της C thread library. */
+#define σφάλμα_νήματος thrd_error
+
+/* thrd_exit — Τερματίζει το τρέχον thread με result code. */
+#define έξοδος_νήματος thrd_exit
+#define νήμ_έξ thrd_exit
+
+/* thrd_join — Περιμένει thread να τερματίσει και προαιρετικά παραλαμβάνει result code. */
+#define περίμενε_νήμα thrd_join
+#define νήμ_έν thrd_join
+
+/* thrd_nomem — Κωδικός αποτυχίας όταν μια λειτουργία νημάτων δεν μπορεί να εξασφαλίσει απαιτούμενη μνήμη. */
+#define ανεπαρκής_μνήμη_νήματος thrd_nomem
+
+/* thrd_sleep — Αναστέλλει το τρέχον thread για χρονικό διάστημα. */
+#define ύπνος_νήματος thrd_sleep
+#define νήμ_ύπ thrd_sleep
+
+/* thrd_success — Κωδικός επιτυχίας για λειτουργίες της C thread library. */
+#define επιτυχία_νήματος thrd_success
+
+/* thrd_t — Handle/type που αναπαριστά C thread. */
+#define τύπος_νήματος thrd_t
+
+/* thrd_timedout — Κωδικός που δηλώνει ότι έληξε ένα χρονικό όριο αναμονής. */
+#define λήξη_χρόνου_νήματος thrd_timedout
+
+/* thrd_yield — Υποδεικνύει στον scheduler ότι το thread μπορεί να παραχωρήσει execution. */
+#define παραχώρησε_νήμα thrd_yield
+#define νήμ_παρ thrd_yield
+
+/* tss_create — Δημιουργεί thread-specific storage key. */
+#define δημιούργησε_τοπικό_κλειδί_νήματος tss_create
+#define τν_νέο tss_create
+
+/* tss_delete — Διαγράφει thread-specific storage key. */
+#define διέγραψε_τοπικό_κλειδί_νήματος tss_delete
+#define τν_διαγ tss_delete
+
+/* TSS_DTOR_ITERATIONS — Ελάχιστο όριο επαναλήψεων destructor για thread-specific storage κατά τον τερματισμό νήματος. */
+#define επαναλήψεις_καταστροφέα_τοπικού_νήματος TSS_DTOR_ITERATIONS
+
+/* tss_get — Παίρνει την τιμή του key για το τρέχον thread. */
+#define πάρε_τοπική_τιμή_νήματος tss_get
+#define τν_πάρε tss_get
+
+/* tss_set — Ορίζει την τιμή του key για το τρέχον thread. */
+#define όρισε_τοπική_τιμή_νήματος tss_set
+#define τν_θέσε tss_set
+
+/* tss_t — Τύπος κλειδιού αποθήκευσης ανά νήμα. */
+#define τύπος_τοπικής_αποθήκευσης_νήματος tss_t
+
+/* thrd_start_t — Τύπος δείκτη συνάρτησης `int (*)(void *)` που χρησιμοποιείται ως entry point νέου νήματος. */
+#define τύπος_έναρξης_νήματος thrd_start_t
+
+/* tss_dtor_t — Τύπος callback καταστροφέα για thread-specific storage. */
+#define τύπος_καταστροφέα_τοπικού_νήματος tss_dtor_t
+
+#endif /* ELLINIKA_C_ELLINIKA_THREADS_H */

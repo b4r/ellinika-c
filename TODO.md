@@ -1,0 +1,23 @@
+# Manual and Linux qualification
+
+## Completed in the current tree
+
+- [x] Populate the six audited fields where applicable in both languages and extend the check to callable macro entries.
+- [x] Provide matching Ελληνικά-C and conventional C sources for every structured reference example and every header guide.
+- [x] Check examples, standard input and documented output against the rendered editions. Compare all generated man sections and selected native CLI entries.
+- [x] Add deterministic examples for allocation refusal, checked overflow, literal percent signs, short input, conversions and synchronization. Reject invalid format arguments in compile-only tests.
+- [x] Separate POSIX bounded string lengths and draft bit rotations from the C23 primary manifests.
+- [x] Check offline search, language routing, themes and filtering with JavaScript fixtures.
+- [x] Keep one source distribution, generated text editor assets and a separate offline manual.
+
+- [x] Add 854 short spellings, test both variants with GCC, and improve spacing and code contrast.
+
+## Deferred checks
+
+- [ ] Review specialized terminology, edition history, error conditions and numerical corner cases independently. Family guidance is shared. Read related entries in context.
+- [ ] Recheck the 47 adapter-tested reference pairs with native support when available. Use the per-example feature probes and preserve unsupported results as skips.
+- [ ] Optionally compare compilers with Clang. Exercise signed community repositories on a host with a working GnuPG agent. Use the default test configuration for release evidence.
+- [ ] Inspect both manual editions in Firefox and test installed editor integrations. Node fixtures exercise behavior without visual layout.
+- [ ] Decide on a numbered release only after review. Linux is the release target. Other operating systems and architectures need separate evidence.
+
+See TESTING.md for commands and PROGRESS.md for the current inventory.

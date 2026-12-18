@@ -1,0 +1,25 @@
+Ελληνικά-C — source and documentation
+=====================================
+
+From this directory on Linux run
+
+    make
+    ./build/ellinika-c show εμφάνισε
+    ./build/ellinika-c compile examples/euler1.c -o build/euler1
+    ./build/euler1
+    make test
+    make gcc-examples
+    ./build/ellinika-c show αποκ_ε
+
+The sample prints 233168. Open docs/site/el/index.html or docs/site/en/index.html
+after building. The separately generated offline manual opens at el/index.html
+or en/index.html after extraction.
+
+Read README.md and PROGRESS.md first. See TESTING.md for reproducibility,
+optional dependencies and test scope. The current open items are in TODO.md.
+The longer LLM-CONTINUITY.md preserves earlier implementation decisions.
+
+The canonical version remains 0.25.0. The implementation is in src/ellinika_c.c
+and src/*.inc. Edit docs/catalog.json and docs/header-guides.json together with
+the paired sources in docs/learning-labs. Regenerate with make. Distribute the
+source using make source-archive. Keep the generated site and reports separate.

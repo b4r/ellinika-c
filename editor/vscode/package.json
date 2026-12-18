@@ -1,0 +1,174 @@
+{
+  "name": "ellinika-c",
+  "displayName": "Ελληνικά-C",
+  "description": "Greek vocabulary syntax highlighting for real ISO C.",
+  "version": "0.25.0",
+  "publisher": "ellinika-c",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:c",
+    "onLanguage:ellinika-c-knr",
+    "onLanguage:ellinika-c-c89",
+    "onLanguage:ellinika-c-c90",
+    "onLanguage:ellinika-c-c95",
+    "onLanguage:ellinika-c-c99",
+    "onLanguage:ellinika-c-c11",
+    "onLanguage:ellinika-c-c17",
+    "onLanguage:ellinika-c",
+    "onLanguage:ellinika-c-c2y",
+    "onCommand:ellinikaC.selectStandard"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "ellinika-c",
+        "aliases": [
+          "Ελληνικά-C",
+          "Ellinika-C"
+        ],
+        "extensions": [
+          ".ellinika.c",
+          ".ελληνικά.c"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "ellinika-c-knr",
+        "aliases": [
+          "Ελληνικά-C (K&R)"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "ellinika-c-c89",
+        "aliases": [
+          "Ελληνικά-C (C89)"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "ellinika-c-c90",
+        "aliases": [
+          "Ελληνικά-C (C90)"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "ellinika-c-c95",
+        "aliases": [
+          "Ελληνικά-C (C95)"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "ellinika-c-c99",
+        "aliases": [
+          "Ελληνικά-C (C99)"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "ellinika-c-c11",
+        "aliases": [
+          "Ελληνικά-C (C11)"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "ellinika-c-c17",
+        "aliases": [
+          "Ελληνικά-C (C17)"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "ellinika-c-c2y",
+        "aliases": [
+          "Ελληνικά-C (C2y)"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ellinika-c-knr",
+        "scopeName": "source.ellinika-c.knr",
+        "path": "./syntaxes/ellinika-c-knr.tmLanguage.json"
+      },
+      {
+        "language": "ellinika-c-c89",
+        "scopeName": "source.ellinika-c.c89",
+        "path": "./syntaxes/ellinika-c-c89.tmLanguage.json"
+      },
+      {
+        "language": "ellinika-c-c90",
+        "scopeName": "source.ellinika-c.c90",
+        "path": "./syntaxes/ellinika-c-c90.tmLanguage.json"
+      },
+      {
+        "language": "ellinika-c-c95",
+        "scopeName": "source.ellinika-c.c95",
+        "path": "./syntaxes/ellinika-c-c95.tmLanguage.json"
+      },
+      {
+        "language": "ellinika-c-c99",
+        "scopeName": "source.ellinika-c.c99",
+        "path": "./syntaxes/ellinika-c-c99.tmLanguage.json"
+      },
+      {
+        "language": "ellinika-c-c11",
+        "scopeName": "source.ellinika-c.c11",
+        "path": "./syntaxes/ellinika-c-c11.tmLanguage.json"
+      },
+      {
+        "language": "ellinika-c-c17",
+        "scopeName": "source.ellinika-c.c17",
+        "path": "./syntaxes/ellinika-c-c17.tmLanguage.json"
+      },
+      {
+        "language": "ellinika-c",
+        "scopeName": "source.ellinika-c.c23",
+        "path": "./syntaxes/ellinika-c-c23.tmLanguage.json"
+      },
+      {
+        "language": "ellinika-c-c2y",
+        "scopeName": "source.ellinika-c.c2y",
+        "path": "./syntaxes/ellinika-c-c2y.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "ellinikaC.selectStandard",
+        "title": "Ελληνικά-C: Select C Standard"
+      }
+    ],
+    "configuration": {
+      "title": "Ελληνικά-C",
+      "properties": {
+        "ellinikaC.standard": {
+          "type": "string",
+          "enum": [
+            "knr",
+            "c89",
+            "c90",
+            "c95",
+            "c99",
+            "c11",
+            "c17",
+            "c23",
+            "c2y"
+          ],
+          "default": "c23",
+          "description": "C edition used for Ελληνικά-C lifecycle highlighting and automatic .c detection."
+        }
+      }
+    }
+  }
+}

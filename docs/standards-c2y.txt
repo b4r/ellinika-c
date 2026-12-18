@@ -1,0 +1,13 @@
+Ελληνικά-C 0.25.0 — standards evolution audit
+
+Profiles: K&R, C89, C90, C95, C99, C11, C17, C23, plus C2y as explicit draft/work in progress.
+Compiler mappings are factual: compatibility backends are labelled as such and are not presented as standards certification.
+
+C2y — DRAFT / WORK IN PROGRESS
+
+  This is the next-revision working profile after C23, not a published standard / ISO edition.
+  Ελληνικά-C intentionally does not freeze or invent a C2y feature list.
+  The known vocabulary surface currently inherits C23; no speculative removals are asserted.
+  Host compiler support is probed using -std=c2y only when the compiler accepts that mode.
+
+Status: draft/work in progress; details may change before publication.

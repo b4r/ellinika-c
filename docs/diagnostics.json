@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "ELD001",
+      "title_el": "Μη δηλωμένο όνομα",
+      "patterns": ["undeclared identifier", "use of undeclared identifier", "undeclared (first use", "was not declared in this scope", "C2065"],
+      "explanation_el": "Ο compiler συνάντησε ένα όνομα που δεν έχει ορατή δήλωση στο συγκεκριμένο σημείο. Στη C η ορθογραφία και το scope είναι ακριβή: ένα διαφορετικό γράμμα, ένα ελληνικό/λατινικό lookalike ή μια δήλωση σε άλλο block είναι διαφορετικό όνομα.",
+      "hints_el": ["Έλεγξε την ορθογραφία και το scope της δήλωσης.", "Αν πρόκειται για API της βιβλιοθήκης, έλεγξε ότι έχει συμπεριληφθεί το σωστό header.", "Για ελληνικά identifiers, τρέξε `ellinika-c lint` ώστε να αποκλείσεις NFC/mixed-script/confusable προβλήματα."],
+      "related": ["scope", "declaration", "lint"]
+    },
+    {
+      "id": "ELD002",
+      "title_el": "Κλήση συνάρτησης χωρίς ορατή δήλωση/prototype",
+      "patterns": ["implicit declaration of function", "call to undeclared function", "C4013", "C3861"],
+      "explanation_el": "Η κλήση εμφανίστηκε πριν ο compiler δει έγκυρη δήλωση της συνάρτησης. Η παλιά C επέτρεπε ορισμένες implicit declarations, αλλά αυτό δεν είναι σύγχρονη C και από C99 και μετά πρέπει να υπάρχει σωστό prototype.",
+      "hints_el": ["Συμπερίλαβε το header που δηλώνει τη συνάρτηση.", "Αν είναι δική σου συνάρτηση, πρόσθεσε prototype πριν από την πρώτη κλήση ή μετακίνησε τον ορισμό νωρίτερα.", "Μην διορθώνεις το πρόβλημα με τυχαίο cast: το prototype καθορίζει και τον σωστό έλεγχο ορισμάτων/επιστροφής."],
+      "related": ["function", "prototype", "header"]
+    },
+    {
+      "id": "ELD003",
+      "title_el": "Ασύμβατοι τύποι pointer",
+      "patterns": ["incompatible pointer type", "incompatible pointer types", "C4133"],
+      "explanation_el": "Ένας pointer χρησιμοποιείται εκεί όπου αναμένεται pointer διαφορετικού τύπου. Οι pointer types μεταφέρουν πληροφορία για το είδος του αντικειμένου στο οποίο δείχνουν· η απλή σύμπτωση διεύθυνσης δεν κάνει δύο pointer types ισοδύναμους.",
+      "hints_el": ["Έλεγξε τον δηλωμένο τύπο του pointer και του parameter/στόχου.", "Μην προσθέτεις cast μόνο για να εξαφανιστεί το warning· πρώτα βεβαιώσου ότι η μετατροπή είναι πραγματικά έγκυρη.", "Για ακατέργαστη byte μνήμη, εξέτασε αν το API πράγματι περιμένει `void *` ή character pointer."],
+      "related": ["pointer", "type", "conversion"]
+    },
+    {
+      "id": "ELD004",
+      "title_el": "Μετατροπή ανάμεσα σε pointer και ακέραιο",
+      "patterns": ["makes pointer from integer without a cast", "makes integer from pointer without a cast", "integer to pointer conversion", "pointer to integer conversion", "comparison between pointer and integer", "C4047", "C4024"],
+      "explanation_el": "Ο κώδικας αναμειγνύει διεύθυνση μνήμης και ακέραια τιμή. Pointer και integer δεν είναι γενικά εναλλάξιμοι και μπορεί να έχουν διαφορετικό μέγεθος ή αναπαράσταση.",
+      "hints_el": ["Έλεγξε μήπως χάθηκε ένα `*` ή `&`, ή αν χρησιμοποιείς την τιμή αντί για τη διεύθυνσή της.", "Αν χρειάζεται πραγματική integer αναπαράσταση pointer, προτίμησε `intptr_t`/`uintptr_t` όπου υποστηρίζονται.", "Μην χρησιμοποιείς `int` ως γενικό χώρο αποθήκευσης pointer."],
+      "related": ["pointer", "intptr_t", "uintptr_t"]
+    },
+    {
+      "id": "ELD005",
+      "title_el": "Ασυμφωνία format string και ορίσματος",
+      "patterns": ["format specifies type", "format expects argument", "format '%", "format ‘%", "C4477"],
+      "explanation_el": "Ένα format specifier της οικογένειας printf/scanf δεν ταιριάζει με τον πραγματικό τύπο του αντίστοιχου ορίσματος. Επειδή αυτές οι συναρτήσεις είναι variadic, ένα λάθος format μπορεί να οδηγήσει σε undefined behavior και όχι απλώς σε άσχημη εκτύπωση.",
+      "hints_el": ["Ταίριαξε το specifier με τον πραγματικό promoted τύπο του ορίσματος.", "Για fixed-width integers χρησιμοποίησε τα PRI*/SCN* macros του `<inttypes.h>` αντί να υποθέτεις μέγεθος.", "Δώσε ιδιαίτερη προσοχή σε `%zu`, `%ld`, `%lld`, `%Lf` και pointer `%p`."],
+      "related": ["printf", "scanf", "inttypes.h"]
+    },
+    {
+      "id": "ELD006",
+      "title_el": "Λάθος πλήθος ορισμάτων συνάρτησης",
+      "patterns": ["too few arguments to function", "too many arguments to function", "too few arguments to function call", "too many arguments to function call", "C2198"],
+      "explanation_el": "Η κλήση δεν συμφωνεί με το prototype: λείπουν ορίσματα ή υπάρχουν περισσότερα από όσα επιτρέπει η δήλωση.",
+      "hints_el": ["Διάβασε το prototype και αντιστοίχισε ένα-προς-ένα τα parameters με τα arguments.", "Μην μπερδεύεις optional συμπεριφορά βιβλιοθήκης με optional C parameters· η C δεν έχει default arguments.", "Για variadic συναρτήσεις, τα σταθερά parameters πριν από `...` παραμένουν υποχρεωτικά."],
+      "related": ["function", "parameter", "stdarg.h"]
+    },
+    {
+      "id": "ELD007",
+      "title_el": "Πιθανό χαμένο `;` ή συντακτικό token",
+      "patterns": ["expected ';'", "expected ‘;’", "expected ';' after", "C2143"],
+      "explanation_el": "Ο parser περίμενε semicolon ή άλλο συντακτικό όριο. Συχνά η πραγματική αιτία βρίσκεται στην αμέσως προηγούμενη γραμμή, επειδή ο compiler καταλαβαίνει ότι κάτι λείπει μόνο όταν φτάσει στο επόμενο token.",
+      "hints_el": ["Έλεγξε πρώτα το τέλος της προηγούμενης δήλωσης/statement.", "Έλεγξε ισορροπία σε `()`, `[]` και `{}`.", "Μην θεωρείς ότι η γραμμή που δείχνει το caret είναι πάντα η γραμμή όπου έγινε το πρώτο λάθος."],
+      "related": ["syntax", "statement"]
+    },
+    {
+      "id": "ELD008",
+      "title_el": "Άγνωστο όνομα τύπου",
+      "patterns": ["unknown type name", "C2061"],
+      "explanation_el": "Ο compiler δεν γνωρίζει το identifier ως type name σε αυτό το σημείο. Μπορεί να λείπει typedef/header, να χρησιμοποιείται struct tag σαν typedef ή να υπάρχει ορθογραφικό λάθος.",
+      "hints_el": ["Θυμήσου ότι `struct tm` και παρόμοια tags δεν είναι υποχρεωτικά typedef names.", "Έλεγξε το header που εισάγει τον τύπο.", "Αν είναι δικό σου typedef, βεβαιώσου ότι η δήλωσή του προηγείται της χρήσης."],
+      "related": ["typedef", "struct", "declaration"]
+    },
+    {
+      "id": "ELD009",
+      "title_el": "Συνάρτηση που πρέπει να επιστρέψει τιμή",
+      "patterns": ["control reaches end of non-void function", "non-void function does not return a value", "return with no value, in function returning non-void", "C4715"],
+      "explanation_el": "Μια συνάρτηση με non-void return type έχει διαδρομή εκτέλεσης που δεν παράγει την απαιτούμενη τιμή ή χρησιμοποιεί `return;` χωρίς τιμή.",
+      "hints_el": ["Βεβαιώσου ότι κάθε πιθανό path επιστρέφει τιμή κατάλληλου τύπου.", "Αν η συνάρτηση πραγματικά δεν επιστρέφει τιμή, ο σωστός return type είναι `void`/`κενό`.", "Μην προσθέτεις αυθαίρετο `return 0` αν αυτό δεν έχει σωστή σημασιολογία για τη συνάρτηση."],
+      "related": ["return", "void", "function"]
+    },
+    {
+      "id": "ELD010",
+      "title_el": "Χρήση πιθανώς μη αρχικοποιημένης μεταβλητής",
+      "patterns": ["may be used uninitialized", "is used uninitialized", "uninitialized when used here", "C4700"],
+      "explanation_el": "Υπάρχει διαδρομή όπου η μεταβλητή μπορεί να διαβαστεί πριν πάρει καθορισμένη τιμή. Για αυτόματα local objects η αρχική τιμή δεν είναι αυτόματα μηδέν.",
+      "hints_el": ["Αρχικοποίησε τη μεταβλητή όταν τη δηλώνεις, αν υπάρχει λογική default τιμή.", "Έλεγξε branches/loops ώστε κάθε διαδρομή να γράφει την τιμή πριν από την πρώτη ανάγνωση.", "Μην χρησιμοποιείς αρχικοποίηση μόνο για να σιωπήσει το warning αν κρύβει λογικό bug."],
+      "related": ["initialization", "lifetime", "undefined behavior"]
+    },
+    {
+      "id": "ELD011",
+      "title_el": "Αχρησιμοποίητη μεταβλητή ή παράμετρος",
+      "patterns": ["unused variable", "unused parameter", "unreferenced local variable", "unreferenced formal parameter", "C4101", "C4100"],
+      "explanation_el": "Δηλώθηκε local variable ή parameter που δεν χρησιμοποιείται. Αυτό συχνά είναι αθώο κατά την ανάπτυξη, αλλά μπορεί επίσης να δείχνει ξεχασμένη λογική ή λάθος όνομα.",
+      "hints_el": ["Αφαίρεσέ το αν πράγματι δεν χρειάζεται.", "Αν περίμενες να χρησιμοποιείται, έλεγξε μήπως χρησιμοποιείς άλλο παρόμοιο identifier.", "Σε callback APIs όπου ένα parameter είναι υποχρεωτικό αλλά σκόπιμα αχρησιμοποίητο, τεκμηρίωσε την πρόθεση."],
+      "related": ["scope", "parameter"]
+    },
+    {
+      "id": "ELD012",
+      "title_el": "Πιθανή πρόσβαση εκτός ορίων",
+      "patterns": ["array subscript", "array index", "out of bounds", "stringop-overflow", "buffer overflow", "C6386"],
+      "explanation_el": "Ο compiler ή analyzer βλέπει πιθανότητα index/αντιγραφής έξω από τα όρια του αντικειμένου. Στη C αυτό μπορεί να γράψει ή να διαβάσει άσχετη μνήμη και αποτελεί undefined behavior.",
+      "hints_el": ["Έλεγξε αν το όριο είναι πλήθος στοιχείων ή bytes.", "Για array με N στοιχεία, τα έγκυρα indexes είναι 0 έως N-1.", "Στις string/memory συναρτήσεις έλεγξε χωρητικότητα προορισμού και χώρο για το τελικό `\\0` όπου χρειάζεται."],
+      "related": ["array", "sizeof", "memcpy", "strlen"]
+    },
+    {
+      "id": "ELD013",
+      "title_el": "Διαίρεση με μηδέν",
+      "patterns": ["division by zero", "divide by zero", "C4723"],
+      "explanation_el": "Ο παρονομαστής είναι ή μπορεί να είναι μηδέν. Η ακέραια διαίρεση με μηδέν είναι undefined behavior· η floating-point συμπεριφορά εξαρτάται από το IEC-60559 περιβάλλον και τις ενεργές εξαιρέσεις.",
+      "hints_el": ["Έλεγξε την τιμή πριν από τη διαίρεση όταν το μηδέν είναι πιθανό input/state.", "Μην βασίζεσαι σε floating infinity/NaN όταν ο τύπος της έκφρασης είναι ακέραιος.", "Αν το μηδέν είναι θεωρητικά αδύνατο, βρες γιατί ο compiler μπορεί να το αποδείξει/υποψιαστεί."],
+      "related": ["division", "fenv.h", "undefined behavior"]
+    },
+    {
+      "id": "ELD014",
+      "title_el": "Deprecated ή παρωχημένο interface",
+      "patterns": ["is deprecated", "deprecated-declarations", "C4996"],
+      "explanation_el": "Ο compiler/headers επισημαίνουν interface ως deprecated ή μη προτεινόμενο. Αυτό δεν σημαίνει ότι η ιστορία πρέπει να διαγραφεί: το Ελληνικά-C διατηρεί το παλιό interface στην αναφορά, αλλά νέα source συνήθως πρέπει να επιλέγει τη σύγχρονη αντικατάσταση.",
+      "hints_el": ["Δες το standard/version badge και το historical note του σχετικού λήμματος.", "Μην απενεργοποιείς μηχανικά το warning πριν καταλάβεις γιατί το interface έγινε deprecated.", "Σε maintenance παλιού source, ξεχώρισε compatibility requirement από νέα προτεινόμενη πρακτική."],
+      "related": ["history", "deprecated", "compatibility"]
+    },
+    {
+      "id": "ELD015",
+      "title_el": "Μετατροπή που μπορεί να χάσει τιμή ή ακρίβεια",
+      "patterns": ["may change value", "loses integer precision", "possible loss of data", "conversion from", "C4244"],
+      "explanation_el": "Η implicit conversion πηγαίνει σε τύπο που μπορεί να μην αναπαραστήσει όλες τις τιμές του αρχικού τύπου. Η C επιτρέπει πολλές τέτοιες μετατροπές, αλλά η απώλεια bit, sign ή floating precision μπορεί να είναι bug.",
+      "hints_el": ["Σύγκρινε ranges και signedness των δύο τύπων.", "Αν η μετατροπή είναι σκόπιμη, έλεγξε/περιόρισε την τιμή πριν το cast και τεκμηρίωσε την πρόθεση.", "Για μεγέθη/μήκη πρόσεξε ιδιαίτερα `size_t` προς μικρότερους signed integer types."],
+      "related": ["conversion", "limits.h", "stdint.h"]
+    },
+    {
+      "id": "ELD016",
+      "title_el": "Σύγκρουση ή επαναδήλωση τύπου/συνάρτησης",
+      "patterns": ["redefinition of", "conflicting types for", "conflicting types", "C2371", "C2084"],
+      "explanation_el": "Το ίδιο όνομα έχει ήδη δηλωθεί ή οριστεί με ασύμβατο τρόπο. Στη C οι επαναλαμβανόμενες declarations πρέπει να συμφωνούν στους τύπους και ένας function/object definition δεν μπορεί να διπλασιαστεί αυθαίρετα.",
+      "hints_el": ["Σύγκρινε το prototype/typedef με την προηγούμενη δήλωση.", "Έλεγξε include guards και αν implementation code έχει μπει κατά λάθος σε header.", "Αν το diagnostic δείχνει δύο locations, διάβασε και τα δύο: το δεύτερο συχνά εξηγεί το πρώτο."],
+      "related": ["declaration", "linkage", "header"]
+    },
+    {
+      "id": "ELD017",
+      "title_el": "Πιθανό null pointer dereference",
+      "patterns": ["null pointer dereference", "dereference of null pointer", "dereferencing null pointer", "C6011"],
+      "explanation_el": "Υπάρχει διαδρομή όπου ένας pointer μπορεί να είναι null όταν γίνεται dereference. Το null pointer δεν δείχνει σε αντικείμενο και η αποαναφορά του είναι undefined behavior.",
+      "hints_el": ["Έλεγξε την επιστρεφόμενη τιμή από allocation/search APIs πριν από `*p`, `p[i]` ή `p->member`.", "Σκέψου ποιο invariant εγγυάται ότι ο pointer δεν είναι null σε αυτό το σημείο.", "Μην προσθέτεις μόνο ένα check αν η σωστή λύση είναι να μην επιτρέπεται null στην προηγούμενη ροή."],
+      "related": ["pointer", "NULL", "malloc"]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+Ελληνικά-C 0.25.0 — standards evolution audit
+
+Profiles: K&R, C89, C90, C95, C99, C11, C17, C23, plus C2y as explicit draft/work in progress.
+Compiler mappings are factual: compatibility backends are labelled as such and are not presented as standards certification.
+
+C95 — Amendment 1 major changes documented: 3/3
+
+   1. __STDC_VERSION__ version-identification macro
+   2. restricted character set support via digraphs and <iso646.h>
+   3. wide-character library additions in <wchar.h> and <wctype.h>
+
+Source: ISO/IEC 9899:1990/Amd 1:1995; Annex-M historical summary.

@@ -1,0 +1,24 @@
+Ελληνικά-C 0.25.0 — standards evolution audit
+
+Profiles: K&R, C89, C90, C95, C99, C11, C17, C23, plus C2y as explicit draft/work in progress.
+Compiler mappings are factual: compatibility backends are labelled as such and are not presented as standards certification.
+
+C11 — major edition changes documented: 15/15
+
+   1. conditional (optional) features
+   2. threads, memory sequencing, atomics, and thread storage
+   3. additional floating-point characteristic macros
+   4. alignment query/specification
+   5. Unicode characters and strings
+   6. type-generic expressions
+   7. static assertions
+   8. anonymous structures and unions
+   9. no-return functions
+  10. macros to create complex numbers
+  11. exclusive file opening
+  12. removal of gets
+  13. aligned_alloc, at_quick_exit, and quick_exit
+  14. conditional bounds-checking interfaces
+  15. conditional analyzability support
+
+Source: ISO/IEC 9899:2024 Annex M.4 (N3220).

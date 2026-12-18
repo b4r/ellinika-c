@@ -1,0 +1,7 @@
+#include <complex.h>
+#include <stdio.h>
+int main(void) {
+    double complex result = cexp(0.0);
+    printf("%.1f %.1f\n", (double)creal(result) + 0.0, (double)cimag(result) + 0.0);
+    return 0;
+}

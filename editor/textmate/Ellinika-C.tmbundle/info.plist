@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>name</key>
+	<string>Ελληνικά-C</string>
+	<key>uuid</key>
+	<string>521BD331-B23D-502D-A4FF-E6540CA4A7E6</string>
+	<key>description</key>
+	<string>Greek vocabulary highlighting over real ISO C</string>
+	<key>contactEmailRot13</key>
+	<string></string>
+	<key>ordering</key>
+	<array>
+		<string>8510DE91-3281-53EA-B638-35A74D12BE4B</string>
+		<string>BFD080C0-104E-5785-9409-805AC2D1873F</string>
+		<string>E1025AAD-85F9-50A9-8B27-0F60CFCF9204</string>
+		<string>1298C910-04DB-5B79-8F83-D52815EB65D0</string>
+		<string>262E17E3-09FA-5606-9CFC-AE40C32BDEB0</string>
+		<string>4599CC42-A106-55A3-A3A2-84484F3056D4</string>
+		<string>8FBEB4CE-7CDE-501A-8F03-37C12E9312E0</string>
+		<string>D98CCC77-4FB4-57B7-813C-DA731580E464</string>
+		<string>06E89360-0394-5E31-AE2F-422098D195EC</string>
+	</array>
+</dict>
+</plist>

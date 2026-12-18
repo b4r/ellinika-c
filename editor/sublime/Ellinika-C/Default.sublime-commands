@@ -1,0 +1,65 @@
+[
+  {
+    "caption": "Ελληνικά-C: Highlight as K&R",
+    "command": "ellinika_c_set_standard",
+    "args": {
+      "standard": "knr"
+    }
+  },
+  {
+    "caption": "Ελληνικά-C: Highlight as C89",
+    "command": "ellinika_c_set_standard",
+    "args": {
+      "standard": "c89"
+    }
+  },
+  {
+    "caption": "Ελληνικά-C: Highlight as C90",
+    "command": "ellinika_c_set_standard",
+    "args": {
+      "standard": "c90"
+    }
+  },
+  {
+    "caption": "Ελληνικά-C: Highlight as C95",
+    "command": "ellinika_c_set_standard",
+    "args": {
+      "standard": "c95"
+    }
+  },
+  {
+    "caption": "Ελληνικά-C: Highlight as C99",
+    "command": "ellinika_c_set_standard",
+    "args": {
+      "standard": "c99"
+    }
+  },
+  {
+    "caption": "Ελληνικά-C: Highlight as C11",
+    "command": "ellinika_c_set_standard",
+    "args": {
+      "standard": "c11"
+    }
+  },
+  {
+    "caption": "Ελληνικά-C: Highlight as C17",
+    "command": "ellinika_c_set_standard",
+    "args": {
+      "standard": "c17"
+    }
+  },
+  {
+    "caption": "Ελληνικά-C: Highlight as C23",
+    "command": "ellinika_c_set_standard",
+    "args": {
+      "standard": "c23"
+    }
+  },
+  {
+    "caption": "Ελληνικά-C: Highlight as C2y",
+    "command": "ellinika_c_set_standard",
+    "args": {
+      "standard": "c2y"
+    }
+  }
+]

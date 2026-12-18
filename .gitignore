@@ -1,0 +1,19 @@
+# Generated build products; documentation/editor grammar sources remain visible.
+/build/
+/release/
+/man/
+/docs/site/
+/src/generated.inc
+/PLATFORM-VALIDATION*.json
+/PLATFORM-VALIDATION*.txt
+/REPRODUCIBILITY*.json
+/REPRODUCIBILITY*.txt
+*.pyc
+__pycache__/
+/DOCS-EXAMPLE-TEST-OUTPUT.json
+/PLATFORM-PREFLIGHT.txt
+/ellinika-c-source.zip
+*.zip
+# Local agent state
+/.rhizome/
+/.kiro/

@@ -1,0 +1,3 @@
+#include <ctype.h>
+#include <stdio.h>
+int main(void) { printf("%c\n", tolower('G')); }

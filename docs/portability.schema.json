@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ellinika-c.invalid/schema/portability-v1.json",
+  "title": "Ελληνικά-C portability report",
+  "type": "object",
+  "required": [
+    "schema",
+    "source",
+    "target_standard",
+    "host_probed",
+    "issues"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "source": {
+      "type": "string"
+    },
+    "target_standard": {
+      "enum": [
+        "knr",
+        "c89",
+        "c90",
+        "c95",
+        "c99",
+        "c11",
+        "c17",
+        "c23"
+      ]
+    },
+    "host_probed": {
+      "type": "boolean"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "severity",
+          "symbol",
+          "line",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              "ELP001",
+              "ELP002",
+              "ELP003",
+              "ELP004",
+              "ELP005"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "warning",
+              "note"
+            ]
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

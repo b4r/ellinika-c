@@ -1,0 +1,330 @@
+# Ελληνικά-C — Testing and regression policy
+
+## Principle
+
+Tests protect **intended current behavior**. When the standard-facing definition
+or intended project behavior changes deliberately, update implementation, tests,
+documentation and changelog/decisions together.
+
+## Main release test
+
+```bash
+make clean
+make
+python3 tools/audit.py
+make test
+```
+
+`tests/run.sh` copies only the final executable into a fresh temporary directory.
+That isolated copy must regenerate its own HTML/man/headers/catalog/project bundle
+and must compile the examples without reading resources from the source checkout.
+
+## Regression areas
+
+- static Linux release invariant;
+- embedded CLI/search/manual/learning/history;
+- exact standards-facing coverage manifests and independent C11/C17/C23 evolution audits;
+- K&R/C89/C90/C95/C99/C11/C17/C23 selectable profiles plus explicit C2y draft/WIP reporting;
+- historical pre-C99 Greek-source bridge, user-identifier encoding and standard-age rejection;
+- HTML/man/header/catalog/project regeneration;
+- lexical `translate`/`explain` behavior;
+- profile-aware standard-mode analysis plus C17/C23 bundled-program compilation;
+- Project Euler/reference examples;
+- GCC examples with an optional Clang pass using `ELLINIKA_TEST_CLANG=1 make test`;
+- host feature detection (`features`) and real compile probes.
+
+## Host capability test rule
+
+A feature probe passes when the local compiler accepts the specific fragment in
+the requested standard mode. Tests must not reinterpret that as full C23
+conformance. Compiler-wide version macros may lag individual facilities.
+
+## Platform-specific testing
+
+The Linux release currently requires static linkage. Windows/macOS validation
+must use target-appropriate single-file expectations rather than copying the ELF
+linkage rule mechanically.
+
+## Unicode lint regression (v0.14)
+
+The suite verifies a clean bundled source file, each major Unicode hazard class,
+invalid UTF-8, warning-vs-error exit behavior, and `--warnings-ok`. Every bundled
+example is linted before compilation and is expected to report zero warnings.
+Regression tests must also ensure the linter never rewrites source and that frozen
+Unicode-table behavior remains an explicit release input.
+
+
+## Compiler diagnostic regression (v0.15)
+
+The test suite compiles a deliberately invalid conventional C file both directly
+with `cc` and through `ellinika-c compile`. It splits the Ελληνικά-C stderr at the
+Greek teaching marker and requires the prefix to be **byte-for-byte identical** to
+the direct compiler stderr. It then requires ELD001 to appear after that prefix.
+
+A second compile with `--raw-diagnostics` must match direct compiler stderr exactly
+and must contain no ELD help. A successful build containing a deliberate `printf`
+format warning verifies that warnings can receive ELD005 without changing the native
+success exit status. `diagnostics FILE.log` is also regression-tested.
+
+
+## Documentation/community/CLI regression (v0.16)
+
+The suite validates the new manual/documentation layer without weakening earlier
+invariants:
+
+- Greek and English command aliases resolve to the same internal command;
+- Greek long-option aliases work while short/compiler flags remain conventional;
+- an unknown command produces advisory typo suggestions but is never auto-executed;
+- misspelled reference symbols receive catalog suggestions;
+- `docs install` accepts a valid local JSON documentation pack and `docs list` sees it;
+- `docs DEST` merges installed packs into generated `community-data.js`;
+- generated HTML contains the System/Light/Dark theme controller, community renderer,
+  Community page, Progress page, and PHP-manual-like reference-page sections;
+- the project-state export contains `PROGRESS.md`;
+- the progress command exposes the current embedded inventory.
+
+Community packs are data only. Tests must not allow an external pack to replace the
+canonical embedded reference or inject unescaped HTML through the generated renderer.
+
+## v0.17 capability/portability regressions
+
+The isolation suite validates JSON parsing, 31-header host probing, explicit cache/save
+round trips, C23-vs-C17 portability findings, clean C23 portability, and `ELS001` local
+identifier suggestions. Release tests must continue proving that native compiler stderr
+before the Ελληνικά-C teaching marker is byte-for-byte unchanged. Cross-target toolchain
+preflight does not count as native platform validation.
+
+## v0.18 community-integrity regressions
+
+The isolated binary tests its built-in SHA-256 against Python `hashlib`, then builds a temporary
+community repository and requires `docs rehash` + `docs verify` to agree. The suite deliberately
+modifies a verified pack afterward: verification must fail and `docs DEST` must omit the tampered
+community layer while still generating the canonical site. After restoring/re-hashing, the verified
+community note must appear together with the user-controlled local note.
+
+Tests therefore protect these separate semantics:
+
+- local/manual JSON remains editable and is fingerprinted rather than blocked;
+- Git/community JSON fails closed if repository integrity fails;
+- SHA-256 is content-integrity evidence, not a claim of publisher authenticity;
+- canonical embedded docs never depend on community availability.
+
+## v0.18 native platform evidence
+
+`tests/native-validate.py` is the target-native evidence harness. Run it against the **exact final
+executable** on each OS/architecture. It writes `PLATFORM-VALIDATION.json` and `.txt`, recording the
+binary SHA-256 and target environment plus tests for Unicode CLI arguments, feature JSON, lint,
+native compile+execution, HTML export and project-memory export.
+
+A cross-compiler/preflight result must never be substituted for this native run. The JSON evidence is
+kept outside the binary because it includes the exact hash of that binary; embedding that hash would
+create recursive artifact identity.
+
+## v0.19 publisher-authenticity and validation-kit regressions
+
+The isolated suite exports `platform kit` from the binary and requires its README, Python harness,
+POSIX launcher and PowerShell launcher to exist; executable modes are checked for the POSIX/Python
+files and the exported harness must parse/run its own `--help`.
+
+When Git and GPG are available, the suite generates an ephemeral signing key, creates a signed
+community-doc repository, pins the exact signer fingerprint, and requires `docs verify` plus HTML
+provenance to report the pinned-signer path. It then modifies a pack and recomputes `SHA256SUMS`:
+integrity alone is now internally consistent, but publisher authenticity must still fail because the
+rendered working tree no longer matches signed `HEAD`. The renderer must omit that community layer.
+A hard reset to the signed commit must restore verification.
+
+## v0.23 Vim/Neovim regressions
+
+The isolated executable must export complete `vim` and `nvim` runtime trees. A Python regression
+compares the base generated alias rules against the aliasable entries in `docs/catalog.json` and
+requires exact set equality: currently 2,397 aliases. It understands both the normal
+`:syntax keyword` fast path and the long-alias `:syntax match` fallback. The syntax file is rejected
+if it contains hard-coded foreground/background color directives.
+
+Generated presence is not sufficient. When `vim` is available, the suite creates a source corpus
+containing every usable alias on its own line, opens it under real Vim with only the exported runtime
+prepended to `runtimepath`, and asks Vim's syntax engine for the group at every alias. All
+**2,397/2,397** must resolve to an `ellinikaC*` group. This specifically protects the 125 UTF-8
+aliases that exceed Vim's practical 80-byte `:syntax keyword` boundary and therefore use
+boundary-safe regex rules.
+
+The ordinary sample regression still verifies content-aware `ellinika-c` filetype detection,
+Greek type/function/conditional/return groups, C indentation and `:help ellinika-c`. A separate
+lifecycle/containment probe verifies the Ελληνικά-C include-path group, C23 removed/deprecated
+overlays, live `:EllinikaCStandard c17|c11` switching, comment/string containment and the invariant
+that an arbitrary Greek user identifier is not falsely treated as Ελληνικά-C vocabulary.
+
+The binary-side `editor test` smoke test independently checks a >80-byte alias and lifecycle
+switching inside an installed editor executable. Neovim remains a separate native-validation item;
+exporting the same runtime is not sufficient to claim it tested when `nvim` is absent.
+
+
+## v0.24 multi-editor syntax regressions
+
+The isolated executable exports `editor all` and the release suite validates the resulting Kate, VS
+Code, Sublime Text and TextMate packages against the authoritative catalog. Every standard profile
+must contain all **2,397 usable aliases**, carry the expected C17/C23 lifecycle overlays, and layer
+over ordinary C rather than replacing C semantics.
+
+Kate XML and TextMate plists must parse; VS Code JSON must parse; Sublime/VS Code helper scripts are
+syntax-checked when their interpreters are available. Generated TextMate-family regular expressions
+are compile-checked on the maintainer host where an Oniguruma-compatible engine is available.
+Individual CLI exports must byte-match the corresponding subtree in `editor all`. No generated file
+may contain a literal foreground/background palette.
+
+These are structural/package regressions, not a fabricated claim that each GUI editor ran. Real
+editor execution remains a separate evidence step.
+
+## Standards-evolution regressions carried into v0.22
+
+The isolated binary must report C11 15/15 major edition changes, C17 54/54 incorporated defect
+reports with zero major edition changes, C23 54/54 major edition changes, and the C23 lifecycle
+cross-check at 8/8 removed plus 9/9 deprecated groups. The Greek `πρότυπα` command is exercised.
+
+The catalog must contain 1,593 entries / 2,397 usable aliases and retain
+`αρχική_τιμή_ατομικού → ATOMIC_VAR_INIT` in the historical `<stdatomic.h>` 1/1 profile while the
+primary C23 profile stays 88/88. C11 feature JSON must not expose `<stdbit.h>`, `<stdckdint.h>`,
+`stdc_count_ones`, or `ckd_add`, and C11 portability analysis is regression-tested.
+
+## v0.22 native compiler argument pass-through regressions
+
+The isolated binary creates an external header outside the embedded include tree and must compile and
+run a Greek source using native `-I DIR`, `-DNAME=value`, and `-o` arguments. The same `-I`/`-D` pair
+must work through `preprocess`. A second compile places the native flags after `--` to prove the
+explicit pass-through boundary.
+
+A temporary fake `CC` captures argv and proves that Ελληνικά-C-owned `--std`, `--output`, and the first
+`--raw-diagnostics` are consumed, while unknown arguments remain consecutive and ordered. A
+`--raw-diagnostics` placed after `--` must reach the fake compiler, proving the escape boundary is
+semantic rather than just documentation.
+
+## v0.21 dependency-free native validation regressions
+
+The isolated executable itself must now produce a valid native evidence report with:
+
+```text
+ellinika-c platform validate --json
+ellinika-c πλατφόρμα επικύρωση --έξοδος REPORT.json --κείμενο REPORT.txt
+```
+
+The regression computes the SHA-256 of the exact isolated executable independently and requires
+both the stdout JSON and saved JSON report to name that same hash, schema 1, version 0.25.0 and
+`passed=true`. The report must contain the `installed Vim/Neovim runtime self-test` result. This
+protects the new requirement that baseline target validation needs no Python interpreter.
+
+`tests/native-validate.py` remains a second implementation rather than being deleted. It invokes
+the built-in validator, checks the built-in report's binary hash against Python `hashlib`, and then
+runs its own native smoke matrix. Disagreement is a failure rather than being papered over.
+
+The portable kit shell/PowerShell launchers must call `platform validate` directly. The Python
+harness is optional maintainer cross-check tooling.
+
+## v0.21 editor self-test regressions
+
+`editor test all|vim|nvim` exports the generated runtime into a private temporary directory and
+actually starts each installed editor headlessly. For Vim the test requires:
+
+- `filetype=ellinika-c` for an explicit `*.ellinika.c` source;
+- `b:current_syntax=ellinika-c`;
+- Greek type and conditional tokens in the generated semantic groups;
+- inherited C indentation.
+
+A missing editor is `SKIP` when `all` is requested. An explicitly requested missing editor returns
+an error instead of being counted as validated. Report Vim and Neovim as tested only if their respective runtimes executed.
+
+## v0.21 reproducibility/package regressions
+
+`tests/reproducible-build.py` copies the clean source into two independent directory paths, performs
+`make clean && make` in each under the same host/toolchain/environment and requires byte equality for:
+
+- `build/ellinika-c`;
+- `src/generated.inc`;
+- `editor/vim/manifest.json`;
+- `docs/site/index.html`.
+
+The report is stored outside the binary as `REPRODUCIBILITY.json/.txt`. This evidence has an explicit
+scope: it demonstrates path-independent repeatability with the same source/toolchain/environment, not
+cross-compiler equivalence.
+
+`tools/package.py source OUT.zip` is separately checked by producing the source ZIP twice and requiring
+identical archive hashes. The archive excludes ordinary generated outputs (`build`, generated HTML,
+man pages, `src/generated.inc`, validation/reproducibility evidence) while including readable
+headers, editor text sources and
+retaining intentional versioned inputs such as `src/unicode_tables.inc`.
+
+## Current bilingual reference checks
+
+Run these commands in the source root after building.
+
+```sh
+make test
+python3 docs/learning-labs/test.py --jobs 4
+make validate-native validate-native-python
+make reproducible
+make docs
+make source-archive
+```
+
+The teaching example runner defaults to GCC. Clang is optional. It checks matching source
+files against the catalog and header guides before compiling. Its JSON report lists
+missing compilers and individual feature probes. A successful declaration probe
+makes any subsequent compilation, linking, execution or output mismatch a failure.
+Each program receives fixed input and an isolated working directory. Expected output
+is checked even when an example was previously untested. Six host-sensitive header
+examples compare output between the two languages and display a sample in the manual.
+
+Use `--compilers gcc clang` for optional cross-compiler testing. Use `--require-all` when testing a toolchain
+expected to implement every interface, including optional decimal facilities and
+draft C2y rotations. The default result distinguishes PASS from PASS_WITH_SKIPS.
+The example report is written to DOCS-EXAMPLE-TEST-OUTPUT.json outside the package.
+
+The default native regression attempts the signing test when git and gpg are present.
+A restricted workspace that cannot create a GnuPG agent socket can run
+`ELLINIKA_SKIP_SIGNING_TEST=1 make test`. This is a partial run. The switch
+affects only the test fixture. It never changes signature enforcement in the
+executable. The release-check target rejects this override.
+
+The build, binary packaging and offline manual work without Node.js.
+When `node` is already available, `make test` also checks the VS Code
+extension syntax and runs `tests/offline-ui.js` against the generated manual.
+These optional JavaScript checks exercise navigation, filtering and themes
+without browser rendering. Git and GnuPG enable the signing fixture.
+Vim and Neovim enable their respective editor checks.
+For an interactive check, open each edition from the filesystem, search for
+ΕΜΦΑΝΙΣΕ, follow the printf result, change language and theme, and use the keyboard
+to reach the examples. Inspect narrow screens and long Greek names for clipping.
+
+## GCC example targets and short spellings
+
+Run `make gcc-examples` on a GCC 14 or newer Linux host with C23 headers,
+GCC BID decimal support and libm. It builds the adapter controls, verifies each
+printed source against the catalog and compiles the conventional and Greek programs.
+For each reference example with a short spelling it compiles a third copy with only
+the featured identifier shortened. All variants must agree on stdout, stderr and
+success. Six header examples compare the two variants without a fixed output.
+
+A clean native feature probe runs first. Only the named interfaces in the adapter
+allowlist may use the additional test code when that probe fails. A successful
+probe always commits the runner to the host implementation. Each missing feature
+and substitute is named in `build/gcc-examples.json`. An unhandled skip or any
+program failure fails the target. Counts of expected output checks for pairs and
+abbreviations are separate. No extra header reaches installed programs.
+
+`make gcc-native` uses only the host and requires all probes to succeed. Its report
+is `build/gcc-native.json`. On a host lacking any features this strict target exits
+nonzero. For the same native test with skips reported but allowed, run
+`python3 docs/learning-labs/test.py --shorts`. The GCC targets need no Clang.
+
+The adapters under `tests/gcc-labs/` exercise the particular example inputs only.
+The math group uses existing libm operations for small positive arguments.
+The memory group checks the allocation sizes and uses free, writes through a
+volatile byte pointer and checks address alignment. Decimal tests rely on GCC
+decimal arithmetic and finite BID decimal64 values. They cover exactly representable
+intermediate results only. The draft rotations use unsigned C23 operations.
+A successful adapter run does not establish platform support, special-value behavior,
+rounding guarantees or conformance of an unavailable library function.
+
+Run `python3 tests/shorthand.py` after building to compare all abbreviated macro
+expansions with the originals, check translated tokens, verify lookup and run
+the mixed example in both languages. `python3 tests/manual-colors.py` checks color
+contrast against declared CSS backgrounds and verifies the bilingual name layout.

@@ -1,0 +1,7 @@
+#include <complex.h>
+#include <stdio.h>
+int main(void) {
+    long double complex result = ccoshl((long double complex)(0.0));
+    printf("%.1f %.1f\n", (double)creall(result) + 0.0, (double)cimagl(result) + 0.0);
+    return 0;
+}

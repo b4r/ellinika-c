@@ -1,0 +1,11 @@
+#include <ellinika-c/ellinika_language.h>
+#include <ellinika-c/ellinika_stdio.h>
+#include <ellinika-c/ellinika_math.h>
+#include <stdio.h>
+#include <math.h>
+ακέραιος κύρια(κενό) {
+    πραγματικός a = 1, b;
+    αν (κανονικοποίησε_αναπαράσταση_απλής_ακρίβειας(&b, &a) || b != 1) επέστρεψε 1;
+    εμφάνισε_γραμμή("ok");
+    επέστρεψε 0;
+}

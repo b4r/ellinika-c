@@ -1,0 +1,64 @@
+Ελληνικά-C 0.25.0 — standards evolution audit
+
+Profiles: K&R, C89, C90, C95, C99, C11, C17, C23, plus C2y as explicit draft/work in progress.
+Compiler mappings are factual: compatibility backends are labelled as such and are not presented as standards certification.
+
+C17 — major edition changes: 0
+C17 — incorporated defect reports documented: 54/54
+
+  DR 400: realloc with size zero problems
+  DR 401: "happens before" cannot be cyclic
+  DR 402: memory model coherence is not aligned with C++11
+  DR 403: malloc() and free() in the memory model
+  DR 404: joke fragment remains in a footnote
+  DR 405: mutex specification not aligned with C++11 on total order
+  DR 406: visible sequences of side effects are redundant
+  DR 407: SC fences do not restrict modification order enough
+  DR 410: ilogb inconsistent with lrint/lround
+  DR 412: #elif
+  DR 414: typos in threads.h
+  DR 415: missing divide by zero entry in Annex J.2
+  DR 416: defect regarding tss_t
+  DR 417: missing entries in Annex J
+  DR 419: meaning of generic function
+  DR 423: underspecification for qualified rvalues
+  DR 426: complex arithmetic ambiguity in G.5.1
+  DR 428: sprintf-family runtime constraint in Annex K
+  DR 429: gets_s input discard when s is NULL
+  DR 430: getenv_s maxsize may be zero
+  DR 431: atomic_compare_exchange equality of structs
+  DR 433: constraints for wide character function
+  DR 434: missing Atomic constraint
+  DR 436: interpretation of C11 6.8.5#6
+  DR 437: clock overflow
+  DR 438: ungetc/ungetwc file position after discarding pushback
+  DR 439: definition of full expression
+  DR 441: floating-point review issue 2
+  DR 444: alignment issues part 1
+  DR 445: alignment issues part 2
+  DR 447: Boolean conversion from complex
+  DR 448: semantics of a # non-directive
+  DR 450: tmpnam_s clears s[0]
+  DR 452: effective type in loop invariant
+  DR 453: atomic flag type and operations
+  DR 457: ctime_s in Annex K
+  DR 458: ATOMIC_XXX_LOCK_FREE macros as constant expressions
+  DR 459: atomic_load missing const qualifier
+  DR 460: aligned_alloc underspecified
+  DR 462: objects accessed in signal handlers
+  DR 464: behavior of the #line directive
+  DR 465: atomic_is_lock_free inconsistency
+  DR 468: strncpy_s clobbers buffer past null
+  DR 470: mtx_trylock may fail spuriously
+  DR 471: complex math functions cacosh and ctanh
+  DR 472: complex arithmetic introduction and CMPLX
+  DR 473: misleading range-error wording
+  DR 475: Atomic library references to atomic types
+  DR 477: nan string argument
+  DR 480: condition-variable spurious wake-ups
+  DR 481: controlling expression of _Generic
+  DR 485: ATOMIC_VAR_INIT specification
+  DR 487: timespec versus tm
+  DR 491: keywords that match reserved identifiers
+
+Source: ISO/IEC 9899:2024 Annex M.3 + WG14 N2243 C17-status ledger.

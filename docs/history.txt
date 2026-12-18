@@ -1,0 +1,55 @@
+Ελληνικά-C 0.25.0 — ιστορία και εξέλιξη της C
+
+ΑΡΧΗ
+  Η αναφορά διατηρεί historical/deprecated/removed γνώση με version labels.
+  Σκοπός είναι να μπορείς να διαβάζεις παλιό πραγματικό C source χωρίς να
+  μπερδεύεις την ιστορική συμβατότητα με τη σύγχρονη προτεινόμενη πρακτική.
+
+ΧΡΟΝΟΓΡΑΜΜΗ
+  1969–1973 — B → NB → C
+    Η οικογένεια που οδήγησε στη C γεννήθηκε μέσα στην ανάπτυξη του Unix. Ως το 1972 το όνομα C είχε καθιερωθεί και ως το 1973 μεγάλο μέρος του Unix είχε ξαναγραφτεί στη γλώσσα.
+
+  1978 — K&R C
+    Η πρώτη έκδοση του The C Programming Language κατέγραψε τη de-facto γλώσσα πριν υπάρξει ISO/ANSI standard. Παλαιός κώδικας μπορεί ακόμη να φέρει συνήθειες αυτής της εποχής.
+
+  1989 / 1990 — C89 / C90
+    Το ANSI C89 τυποποίησε τη γλώσσα και το ISO υιοθέτησε ουσιαστικά το ίδιο πρότυπο ως C90. Εδώ σταθεροποιούνται πολλά από τα interfaces που θεωρούμε σήμερα «κλασική C».
+
+  1995 — C95 amendment
+    Η τροποποίηση του C90 διεύρυνε σημαντικά την υποστήριξη wide/multibyte χαρακτήρων και πρόσθεσε μεταξύ άλλων το <wchar.h>, το <wctype.h> και το <iso646.h>.
+
+  1999 — C99
+    Μεγάλη αναθεώρηση: νέα αριθμητικά/γλωσσικά εργαλεία, bool μέσω <stdbool.h>, complex arithmetic, inline, // comments, variable-length arrays και πολλές library επεκτάσεις.
+
+  2011 — C11
+    Προστέθηκαν memory model και atomics/threads, _Generic, alignment facilities, _Noreturn/static assertions, Unicode character types και άλλα σύγχρονα εργαλεία συστημάτων.
+
+  2018 — C17
+    Μικρότερη αναθεώρηση που κυρίως ενσωμάτωσε διορθώσεις defect reports. Το Ελληνικά-C το κρατά ως default target λόγω της ευρείας σημερινής φορητότητας.
+
+  2024 (γνωστό ως C23) — C23 / ISO/IEC 9899:2024
+    Η έκδοση που σχεδιάστηκε ως C23 δημοσιεύθηκε ως ISO/IEC 9899:2024. Προσθέτει νέες λέξεις-κλειδιά και headers, κάνει αρκετές παλιές macro-γέφυρες περιττές και ορίζει __STDC_VERSION__ ως 202311L.
+
+HISTORICAL / COMPATIBILITY ΣΗΜΕΙΑ
+  <stdbool.h>  [C99 → C23]
+    Στο C99–C17 τα bool/true/false ήταν convenience macros. Στο C23 είναι γλωσσικές ορθογραφίες και τα παλιά macros αφαιρέθηκαν· το compatibility macro __bool_true_false_are_defined παραμένει deprecated.
+
+  <stdalign.h>  [C11 → C23]
+    Στο C11/C17 έδινε alignas/alignof macros πάνω από _Alignas/_Alignof. Στο C23 alignas/alignof είναι keywords, οπότε τα τέσσερα compatibility macros αφαιρέθηκαν από το primary surface.
+
+  <stdnoreturn.h>  [C11 → C23]
+    Το noreturn macro επεκτείνεται σε _Noreturn. Το header και τα _Noreturn spellings είναι deprecated στο C23 υπέρ του attribute [[noreturn]].
+
+  <iso646.h>  [C95+]
+    Διατηρεί εναλλακτικές λεκτικές γραφές όπως and/or/not/bitand για ιστορικά character-set προβλήματα. Η ύπαρξή του είναι χρήσιμη ιστορική γνώση ακόμη κι αν σύγχρονα πληκτρολόγια δεν τη χρειάζονται.
+
+  gets  [C90/C99 → removed C11]
+    Η gets ήταν επικίνδυνη επειδή δεν μπορούσε να περιορίσει το input buffer. Αφαιρέθηκε από το C11. Η αναφορά πρέπει να θυμίζει παλιό source χωρίς να την προτείνει.
+
+  old-style functions  [K&R/C90 compatibility → removed C23]
+    Οι παλιές function declarations/definitions χωρίς prototypes επιβίωσαν για δεκαετίες για συμβατότητα αλλά αφαιρέθηκαν στο C23. Παλαιός κώδικας εξακολουθεί να τις περιέχει.
+
+ΧΡΗΣΗ
+  ellinika-c show ΟΝΟΜΑ
+  ellinika-c header HEADER
+  ellinika-c docs ./reference   # history.html

@@ -1,0 +1,13 @@
+Ελληνικά-C 0.25.0 — standards evolution audit
+
+Profiles: K&R, C89, C90, C95, C99, C11, C17, C23, plus C2y as explicit draft/work in progress.
+Compiler mappings are factual: compatibility backends are labelled as such and are not presented as standards certification.
+
+C89 — ANSI baseline
+
+   1. first ANSI C standard: ANSI X3.159-1989
+   2. introduced the standardized prototype/type-checking model and ANSI library baseline
+   3. added const, enum, signed, void, and volatile to the standardized language
+   4. serves as the US-origin baseline that was internationally adopted as ISO C90
+
+Source: ANSI X3.159-1989 / WG14 historical revision record.

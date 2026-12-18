@@ -1,0 +1,64 @@
+Ελληνικά-C 0.25.0 — standards evolution audit
+
+Profiles: K&R, C89, C90, C95, C99, C11, C17, C23, plus C2y as explicit draft/work in progress.
+Compiler mappings are factual: compatibility backends are labelled as such and are not presented as standards certification.
+
+C99 — major edition changes documented: 54/54
+
+   1. restricted character set support via digraphs and <iso646.h>
+   2. wide character library <wchar.h> and <wctype.h>
+   3. more precise aliasing rules through effective type
+   4. restrict type qualifier
+   5. variable length arrays
+   6. flexible array members
+   7. static and type qualifiers in parameter array declarators
+   8. complex and imaginary support with <complex.h>
+   9. type-generic mathematics with <tgmath.h>
+  10. long long integer type
+  11. increased minimum translation limits
+  12. additional floating-point characteristics
+  13. removal of implicit int
+  14. reliable integer division semantics
+  15. universal character names
+  16. extended identifiers
+  17. hexadecimal floating constants and %a/%A conversions
+  18. compound literals
+  19. designated initializers
+  20. // line comments
+  21. extended integer types and <inttypes.h>/<stdint.h>
+  22. removal of implicit function declarations
+  23. preprocessor arithmetic in intmax_t/uintmax_t range
+  24. mixed declarations and code
+  25. block scope for selection and iteration statements
+  26. integer constant type rules
+  27. integer promotion rules
+  28. variadic macros
+  29. vscanf family
+  30. additional mathematical functions
+  31. math_errhandling
+  32. floating-point environment <fenv.h>
+  33. IEC 60559 floating-point support
+  34. trailing comma in enum declarations
+  35. %lf conversion accepted by printf
+  36. inline functions
+  37. snprintf and vsnprintf
+  38. boolean type and <stdbool.h>
+  39. idempotent type qualifiers
+  40. empty macro arguments
+  41. structure tag compatibility changes
+  42. additional predefined macros
+  43. _Pragma operator
+  44. standard pragmas
+  45. __func__ predefined identifier
+  46. va_copy
+  47. additional strftime conversion specifiers
+  48. language-independent arithmetic annex
+  49. deprecation of ungetc at the start of a binary file
+  50. removal of deprecation for aliased array parameters
+  51. array-to-pointer conversion no longer restricted to lvalues
+  52. relaxed aggregate and union initialization
+  53. relaxed portable header-name rules
+  54. return-expression consistency
+
+Correction layer: TC1 (2001), TC2 (2004), TC3 (2007).
+Source: ISO/IEC 9899:1999 foreword / N1256 consolidated draft.

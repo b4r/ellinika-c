@@ -1,0 +1,14 @@
+Ελληνικά-C 0.25.0 — standards evolution audit
+
+Profiles: K&R, C89, C90, C95, C99, C11, C17, C23, plus C2y as explicit draft/work in progress.
+Compiler mappings are factual: compatibility backends are labelled as such and are not presented as standards certification.
+
+K&R C — pre-standard historical profile
+
+   1. pre-standard Kernighan & Ritchie C dialect family; no ISO conformance mode exists
+   2. traditional identifier-list function definitions and declarations
+   3. implicit int and implicit function declarations were common
+   4. no const, enum, signed, void, or volatile keywords in the original K&R language
+   5. compiler support is necessarily compatibility/emulation rather than exact standard conformance
+
+Status: historical dialect family, not an ISO standard; compilation is explicitly compatibility-based.

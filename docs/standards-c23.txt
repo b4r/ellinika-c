@@ -1,0 +1,84 @@
+Ελληνικά-C 0.25.0 — standards evolution audit
+
+Profiles: K&R, C89, C90, C95, C99, C11, C17, C23, plus C2y as explicit draft/work in progress.
+Compiler mappings are factual: compatibility backends are labelled as such and are not presented as standards certification.
+
+C23 — major edition changes documented: 54/54
+
+   1. new keywords and compatibility spellings/macros
+   2. removed integer-width constraints and non-two-complement signed representations
+   3. one-argument static_assert
+   4. removed identifier-list (old-style) function definitions
+   5. empty function parameter lists mean void
+   6. POSIX harmonization
+   7. ISO/IEC 60559 floating-point harmonization
+   8. DECIMAL_DIG made obsolescent
+   9. library header version-test macros
+  10. labels before declarations and at the end of compound statements
+  11. standard attributes
+  12. u8 character prefix
+  13. mandated UTF-8/UTF-16/UTF-32 encodings for u8/u/U literals
+  14. separate literal and execution encodings
+  15. mbrtoc8 and c8rtomb
+  16. storage-class specifiers on compound literals
+  17. constexpr object definitions and expanded constant expressions
+  18. empty-brace initialization
+  19. typeof and typeof_unqual
+  20. improved tag compatibility
+  21. _BitInt bit-precise integer types
+  22. wider rules for enumerations without fixed underlying types
+  23. fixed underlying types for enumerations
+  24. new <stdbit.h> bit/byte utilities
+  25. const-preserving library interfaces
+  26. #embed
+  27. nullptr and nullptr_t
+  28. __VA_OPT__ and macro-invocation clarifications
+  29. mandated variably modified types (not necessarily VLAs)
+  30. unnamed parameters in function definitions
+  31. ellipsis-only variadic parameter lists and revised va_start
+  32. Unicode identifiers following UAX #31
+  33. memset_explicit
+  34. memalignment
+  35. extended/bit-precise integers may exceed intmax_t/uintmax_t
+  36. clarified potentially reserved identifiers
+  37. mandated call_once
+  38. ptrdiff_t minimum width reduced to at least 16
+  39. __has_include
+  40. qualifier changes for _Imaginary_I and _Complex_I
+  41. qualifier-preserving search macros
+  42. @, $, and backtick in source/execution character set
+  43. auto type inference for single-object definitions
+  44. #elifdef and #elifndef
+  45. #warning
+  46. binary integer literals and binary formatted I/O
+  47. digit separators
+  48. removed mixed wide/narrow string-literal concatenation support
+  49. additional time bases and timespec_getres
+  50. timegm
+  51. zero-sized reallocations are undefined behavior
+  52. free_sized and free_aligned_sized
+  53. unreachable feature
+  54. printf/scanf length modifiers for exact/fast-width integer types
+
+C23 lifecycle — removed: 8/8
+  - old-style function declarations/definitions
+  - signed integer representations other than two's complement
+  - permission for u/U literals not to be UTF-16/UTF-32
+  - mixed wide string literal concatenation
+  - defined support for realloc with size zero
+  - __alignof_is_defined and __alignas_is_defined
+  - static_assert compatibility macro in <assert.h>
+  - thread_local compatibility macro in <threads.h>
+
+C23 lifecycle — deprecated: 9/9
+  - <stdnoreturn.h>
+  - old IEC 60559 feature-test macros
+  - _Noreturn function specifier
+  - _Noreturn attribute token
+  - asctime
+  - ctime
+  - DECIMAL_DIG
+  - INFINITY/DEC_INFINITY/NAN/DEC_NAN definitions in <math.h>
+  - __bool_true_false_are_defined
+
+Source: ISO/IEC 9899:2024 Annex M.2; lifecycle cross-check maintained separately.
