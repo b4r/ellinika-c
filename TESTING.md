@@ -19,6 +19,25 @@ make test
 That isolated copy must regenerate its own HTML/man/headers/catalog/project bundle
 and must compile the examples without reading resources from the source checkout.
 
+## Static musl builds on Linux
+
+On a native Debian or Ubuntu host with the usual build tools, install
+`musl-tools` and `binutils`. Run the following from the source directory.
+Use `arm64` in place of `amd64` on an ARM64 host.
+
+```sh
+make linux-musl
+CC=musl-gcc python3 tools/ci_binary.py linux-musl amd64
+```
+
+The target builds `build/ellinika-c-musl` and a separate linker map without
+overwriting `build/ellinika-c`. The packaging check reads the ELF headers,
+rejects a dynamic interpreter or shared dependencies, and checks that GNU ld
+selected members from the matching musl development archive. It runs the
+usual isolated CLI, manual and C17 tests with `CC=musl-gcc`. The release
+archive contains `ellinika-c`, `LICENSE` and `musl-COPYRIGHT`. The linker map
+stays in the build directory.
+
 ## Regression areas
 
 - static Linux release invariant;

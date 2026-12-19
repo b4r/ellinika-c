@@ -1,7 +1,7 @@
 # Ελληνικά-C — Platform validation status
 
-The workflow in `.github/workflows/build.yml` builds and smoke-tests the six
-targets below. The table records earlier platform validation evidence. A CI
+The workflow in `.github/workflows/build.yml` defines eight builds for six OS and
+CPU combinations. Linux has separate glibc and musl builds. The table records earlier platform validation evidence. A CI
 artifact alone does not establish a full platform validation pass.
 
 A target is marked **validated** only after an Ελληνικά-C executable is built and
@@ -10,8 +10,10 @@ native validation matrix passes. Cross-target compiler presence is only prefligh
 
 | Target | Status | Evidence |
 |---|---|---|
-| Linux x86-64 | validated | exact release binary + built-in validator + independent Python cross-check |
-| Linux ARM64 | not yet validated | native runner/toolchain required |
+| Linux glibc x86-64 | validated | exact release binary + built-in validator + independent Python cross-check |
+| Linux glibc ARM64 | not yet validated | native runner/toolchain required |
+| Linux musl x86-64 | not yet validated | native CI build and smoke test configured |
+| Linux musl ARM64 | not yet validated | native CI build and smoke test configured |
 | Windows x86-64 | preflight only | `clang-cl` target exists here, but Windows SDK/CRT headers are absent |
 | Windows ARM64 | not yet validated | native runner/SDK required |
 | macOS Apple Silicon | not yet validated | Apple SDK/native host required |

@@ -44,6 +44,8 @@ jobs:
         include:
           - {os: linux, arch: amd64, runner: ubuntu-24.04, cc: gcc}
           - {os: linux, arch: arm64, runner: ubuntu-24.04-arm, cc: gcc}
+          - {os: linux-musl, arch: amd64, runner: ubuntu-24.04, cc: musl-gcc}
+          - {os: linux-musl, arch: arm64, runner: ubuntu-24.04-arm, cc: musl-gcc}
           - {os: macos, arch: amd64, runner: macos-15-intel, cc: clang}
           - {os: macos, arch: arm64, runner: macos-15, cc: clang}
           - os: windows
@@ -81,12 +83,24 @@ jobs:
           update: true
           install: make python ${{ matrix.package }}
 
+      - name: Install native musl toolchain
+        if: matrix.os == 'linux-musl'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends musl-tools binutils
+
       - name: Compile and check Linux or macOS binary
         if: runner.os != 'Windows'
         shell: bash
         run: |
           set -euo pipefail
-          make build CC="$CC"
+          if [[ "$TARGET_OS" == linux-musl ]]; then
+            make linux-musl MUSL_CC="$CC"
+          else
+            make build CC="$CC"
+          fi
           python3 tools/ci_binary.py "$TARGET_OS" "$TARGET_ARCH"
 
       - name: Compile and check Windows binary
@@ -133,12 +147,12 @@ jobs:
           skip-decompress: true
           digest-mismatch: error
 
-      - name: Check all six archives and generate SHA256SUMS
+      - name: Check all eight archives and generate SHA256SUMS
         shell: bash
         working-directory: dist
         run: |
           set -euo pipefail
-          files=(ellinika-c-{linux,macos,windows}-{amd64,arm64}.tar.gz)
+          files=(ellinika-c-{linux,linux-musl,macos,windows}-{amd64,arm64}.tar.gz)
           for file in "${files[@]}"; do
             [[ -f "$file" && -s "$file" && ! -L "$file" ]] || {
               echo "::error::Missing or empty archive $file"
@@ -146,8 +160,10 @@ jobs:
             }
             exe=ellinika-c
             if [[ "$file" == *-windows-* ]]; then exe+=.exe; fi
+            expected="$exe"$'\n'LICENSE
+            if [[ "$file" == *-linux-musl-* ]]; then expected+=$'\n'musl-COPYRIGHT; fi
             listing=$(tar -tzf "$file")
-            if [[ "$listing" != "$exe"$'\n'LICENSE ]]; then
+            if [[ "$listing" != "$expected" ]]; then
               echo "::error::Invalid contents in $file"
               exit 1
             fi
@@ -191,9 +207,12 @@ jobs:
             }
           fi
 
-          files=(ellinika-c-{linux,macos,windows}-{amd64,arm64}.tar.gz SHA256SUMS)
+          # Use exactly the archives enumerated and checked in the previous step.
+          mapfile -t files < <(awk '{print $2}' SHA256SUMS)
+          [[ ${#files[@]} == 8 ]]
+          files+=(SHA256SUMS)
           if prior=$(gh release view "$tag" --json isDraft,assets,url 2>/dev/null); then
-            if ! jq -e '(.isDraft == false) and (.assets | length == 7)' <<<"$prior" >/dev/null ||
+            if ! jq -e '.isDraft == false' <<<"$prior" >/dev/null ||
                ! diff -u <(printf '%s\n' "${files[@]}" | sort) <(jq -r '.assets[].name' <<<"$prior" | sort); then
               echo "::error::An existing draft or incomplete release for $tag needs review"
               exit 1
@@ -202,6 +221,6 @@ jobs:
           else
             url=$(gh release create "$tag" "${files[@]}" --target "$GITHUB_SHA" \
               --title "$title" "${args[@]}" \
-              --notes "Ελληνικά-C $PROJECT_VERSION. Linux, macOS and Windows binaries for AMD64 and ARM64. Each archive contains the executable and license. Verify downloads against SHA256SUMS. Built from $GITHUB_SHA.")
+              --notes "Ελληνικά-C $PROJECT_VERSION. Linux (glibc and musl), macOS and Windows binaries for AMD64 and ARM64. Each archive contains the executable and license. Verify downloads against SHA256SUMS. Built from $GITHUB_SHA.")
           fi
           printf 'Published [%s](%s)\n' "$title" "$url" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -26,6 +26,7 @@ BIN := build/ellinika-c$(EXEEXT)
 MINGW_CC ?= x86_64-w64-mingw32-gcc
 MAC_CC ?= clang
 LINUX_CC ?= cc
+MUSL_CC ?= musl-gcc
 EXAMPLE_SOURCES := $(wildcard examples/*.c)
 PROJECT_DOCS := README.md START-HERE.txt PHILOSOPHY.md LLM-CONTINUITY.md TODO.md \
                 ROADMAP.md PROGRESS.md TESTING.md PLATFORM-STATUS.md \
@@ -34,7 +35,7 @@ PROJECT_DOCS := README.md START-HERE.txt PHILOSOPHY.md LLM-CONTINUITY.md TODO.md
                 docs/DESIGN.md docs/SOURCES.md docs/SOURCES.el.md
 
 .PHONY: all build resources docs test clean install uninstall release unicode-tables \
-        linux-static windows-x86_64 macos-native portability-info platform-preflight validate-native validate-native-python vim-support editor-support \
+        linux-static linux-musl windows-x86_64 macos-native portability-info platform-preflight validate-native validate-native-python vim-support editor-support \
         reproducible release-check source-archive version check-version
 all: build
 
@@ -71,6 +72,11 @@ $(BIN): src/ellinika_c.c src/lint.inc src/diagnostics.inc src/platform_validate.
 linux-static: src/generated.inc src/unicode_tables.inc
 	mkdir -p build
 	$(LINUX_CC) -std=c17 $(CFLAGS) -Wno-overlength-strings -DELLINIKA_BUILD_STATIC=1 src/ellinika_c.c -static -o build/ellinika-c-linux-$$(uname -m)
+
+# Keep the musl binary and its link map separate from the default Linux build.
+linux-musl: src/generated.inc src/unicode_tables.inc
+	mkdir -p build
+	$(MUSL_CC) -std=c17 $(CFLAGS) -Wno-overlength-strings -DELLINIKA_BUILD_STATIC=1 src/ellinika_c.c -static -Wl,-Map=build/ellinika-c-musl.map -o build/ellinika-c-musl
 
 windows-x86_64: src/generated.inc src/unicode_tables.inc
 	mkdir -p build

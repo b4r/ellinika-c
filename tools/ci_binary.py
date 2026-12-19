@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import struct
 import subprocess
 import tarfile
@@ -34,6 +35,24 @@ def verify_machine(binary, system, arch):
             expected = {'amd64': 0x8664, 'arm64': 0xaa64}
     if not magic or machine != expected[arch]:
         raise ValueError(f'{binary} is not a {system}/{arch} executable (machine {machine:#x})')
+
+
+def verify_musl(binary, arch):
+    """Distinguish a static musl link from both dynamic and static glibc builds."""
+    info = subprocess.check_output(
+        ['readelf', '-W', '-l', '-d', binary], env={**os.environ, 'LC_ALL': 'C'},
+        encoding='utf-8')
+    if 'INTERP' in info or '(NEEDED)' in info:
+        raise ValueError(f'{binary} requires a runtime loader or shared libraries')
+    # A static ELF header alone cannot identify libc. Check the actual archive
+    # members selected by GNU ld from the native musl-dev package.
+    cpu = {'amd64': 'x86_64', 'arm64': 'aarch64'}[arch]
+    link_map = binary.with_suffix('.map').read_text(encoding='utf-8')
+    libraries = set(re.findall(r'(\S*/libc[.]a)\(', link_map))
+    if not libraries or any(not name.endswith(f'/{cpu}-linux-musl/libc.a')
+                            for name in libraries):
+        raise ValueError(f'Expected static musl for {arch}, found {sorted(libraries)}')
+    print(f'PASS  static musl ({arch}), no ELF interpreter or shared dependencies')
 
 
 def smoke(binary, system, arch):
@@ -75,20 +94,27 @@ def smoke(binary, system, arch):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('system', choices=['linux','macos','windows'])
+    parser.add_argument('system', choices=['linux','linux-musl','macos','windows'])
     parser.add_argument('arch', choices=['amd64','arm64'])
     args = parser.parse_args()
     build = ROOT/'build'
-    binary = build/('ellinika-c.exe' if args.system == 'windows' else 'ellinika-c')
-    verify_machine(binary, args.system, args.arch)
-    smoke(binary, args.system, args.arch)
+    musl = args.system == 'linux-musl'
+    system = 'linux' if musl else args.system
+    exe = 'ellinika-c.exe' if system == 'windows' else 'ellinika-c'
+    binary = build/('ellinika-c-musl' if musl else exe)
+    verify_machine(binary, system, args.arch)
+    members = [(binary, exe, 0o755), (ROOT/'LICENSE', 'LICENSE', 0o644)]
+    if musl:
+        verify_musl(binary, args.arch)
+        members.append((Path('/usr/share/doc/musl/copyright'), 'musl-COPYRIGHT', 0o644))
+    smoke(binary, system, args.arch)
     archive = build/f'ellinika-c-{args.system}-{args.arch}.tar.gz'
     # Do not publish local account names, paths, IDs or file timestamps.
     with archive.open('wb') as raw, gzip.GzipFile(
             filename='', mode='wb', fileobj=raw, mtime=0, compresslevel=6) as gz:
         with tarfile.open(fileobj=gz, mode='w') as out:
-            for path, mode in ((binary, 0o755), (ROOT/'LICENSE', 0o644)):
-                info = tarfile.TarInfo(path.name)
+            for path, name, mode in members:
+                info = tarfile.TarInfo(name)
                 info.mode = mode
                 info.size = path.stat().st_size
                 with path.open('rb') as stream:

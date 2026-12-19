@@ -27,11 +27,17 @@ system and CPU. Each archive contains one executable and the MIT license.
 
 | Target | AMD64 | ARM64 |
 |---|---|---|
-| Linux | `ellinika-c-linux-amd64.tar.gz` | `ellinika-c-linux-arm64.tar.gz` |
+| Linux (glibc) | `ellinika-c-linux-amd64.tar.gz` | `ellinika-c-linux-arm64.tar.gz` |
+| Linux (musl) | `ellinika-c-linux-musl-amd64.tar.gz` | `ellinika-c-linux-musl-arm64.tar.gz` |
 | macOS | `ellinika-c-macos-amd64.tar.gz` (Intel) | `ellinika-c-macos-arm64.tar.gz` (Apple Silicon) |
 | Windows | `ellinika-c-windows-amd64.tar.gz` | `ellinika-c-windows-arm64.tar.gz` |
 
-For example, download the Linux AMD64 archive and `SHA256SUMS` to an empty
+For Alpine Linux or another musl distribution, choose **Linux (musl)**.
+The musl executable is linked statically and the archive includes
+`musl-COPYRIGHT`. The choice of executable does not determine the libc of
+programs you compile. That depends on the local C toolchain.
+
+For example, download the Linux glibc AMD64 archive and `SHA256SUMS` to an empty
 directory. Check the digest before extracting the executable.
 
 ```sh
@@ -45,13 +51,13 @@ embeds both manuals and the headers. Compiling C programs requires a host C
 compiler. The checksums cover the archives. The binaries are unsigned.
 
 The **Build Ελληνικά-C** workflow in `.github/workflows/build.yml` builds
-six targets. A numbered tag must match the catalog before any build starts.
+eight targets. A numbered tag must match the catalog before any build starts.
 Each job checks the executable format, architecture and version,
 looks up a Greek abbreviation, exports both manuals, then compiles and runs
 a Greek C17 example in a temporary directory. Each passing job retains its
 archive in **Actions** for seven days.
 
-| Event | Automatic publication after all six jobs pass |
+| Event | Automatic publication after all eight builds pass |
 |---|---|
 | Push or manual run on the default branch | One prerelease per commit, tagged `ci-<short-sha>` |
 | Push of the matching `vMAJOR.MINOR.PATCH` tag | Stable release for that version |
@@ -70,7 +76,7 @@ text files alongside the catalog. Check a proposed tag with
 `make check-version TAG=v1.1.0` before tagging the tested commit. Use a new
 tag for each release and preserve existing tags.
 
-Each publication includes the six archives and `SHA256SUMS`.
+Each publication includes the eight archives and `SHA256SUMS`.
 The release job alone requests `contents: write`. It uses the automatic
 GitHub Actions token. Repository and organization rules must permit release
 and tag creation. Published assets are preserved on reruns.
@@ -82,7 +88,12 @@ Windows σε AMD64 και ARM64. Κάθε αρχείο περιλαμβάνει 
 άδεια χρήσης. Το εγχειρίδιο και οι κεφαλίδες είναι ενσωματωμένα. Η μεταγλώττιση
 προγραμμάτων C απαιτεί τοπικό μεταγλωττιστή.
 
-Μετά την επιτυχία και των έξι ελέγχων, κάθε νέα υποβολή στον προεπιλεγμένο
+Για Alpine Linux ή άλλη διανομή που χρησιμοποιεί τη musl, επίλεξε το αρχείο
+**Linux (musl)** για τον επεξεργαστή σου. Η musl συνδέεται στατικά με το
+εκτελέσιμο. Η βιβλιοθήκη C των δικών σου προγραμμάτων εξαρτάται από τον
+τοπικό μεταγλωττιστή και τις ρυθμίσεις του.
+
+Μετά την επιτυχία και των οκτώ ελέγχων, κάθε νέα υποβολή στον προεπιλεγμένο
 κλάδο δημιουργεί δοκιμαστική έκδοση. Το ίδιο ισχύει για τη χειροκίνητη εκτέλεση
 στον ίδιο κλάδο. Η εντολή `make version` εμφανίζει την έκδοση του καταλόγου.
 Για αριθμημένη έκδοση πρόσθεσε το πρόθεμα `v` μόνο στην ετικέτα Git.
@@ -262,7 +273,7 @@ xdg-open ./manual/index.html
 
 ## Maintainer continuity
 
-Linux remains the primary target for full qualification. Automated binary publication requires a successful smoke test on each of the six targets. The documentation audit measures field coverage. Independent technical and linguistic review remains open.
+Linux remains the primary target for full qualification. Automated binary publication requires a successful smoke test on each of the eight targets. The documentation audit measures field coverage. Independent technical and linguistic review remains open.
 
 Start with **`START-HERE.txt`**. The maintenance guide in **`LLM-CONTINUITY.md`** covers architecture, documentation and tests. See **`PHILOSOPHY.md`** for design principles and **`TODO.md`** for open work. Engineering records are in `docs/maintainer/reference/` and `docs/maintainer/history/`.
 

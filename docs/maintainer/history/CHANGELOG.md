@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added separate static musl builds for Linux AMD64 and ARM64 to the GitHub Actions build and release workflow. The six existing archive names are unchanged.
+
 ## 1.1.0 — Greek names and release version checks
 
 - Added 258 all-Greek spellings and seven bitwise abbreviations, preserving all 2,688 earlier aliases. Six additional reference-only terms now have all-Greek names.
