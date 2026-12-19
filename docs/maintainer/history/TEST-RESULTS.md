@@ -1,4 +1,4 @@
-# Ελληνικά-C — Latest validation record
+# Ελληνικά-C — Archived validation record
 
 **Target release:** 0.25.0
 **Date:** 2026-09-02

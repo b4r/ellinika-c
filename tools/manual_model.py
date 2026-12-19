@@ -17,6 +17,10 @@ def sections(e):
     yield 'Description / Περιγραφή', e.get('summary_el','')+'\nEN: '+(english_summary(e) or missing)
     if e.get('short'):
         yield 'Short form / Σύντομη γραφή', e['short']+' → '+e['c']
+    if e.get('legacy_greek'):
+        title = ('Compatibility spelling / Παλαιότερη γραφή' if e.get('aliasable',True)
+                 else 'Previous term / Παλαιότερος όρος')
+        yield title, e['legacy_greek']+' → '+e['c']
     for key,label in [('syntax','Greek syntax / Ελληνική σύνταξη'),('c_declaration','C synopsis / Σύνοψη C')]:
         if e.get(key): yield label,e[key]
     if e.get('params'):

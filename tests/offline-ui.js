@@ -9,6 +9,9 @@ const site = path.resolve(__dirname, '../docs/site');
 const read = file => fs.readFileSync(path.join(site, file), 'utf8');
 class Element {
   constructor() { this.children = []; this.events = {}; this.dataset = {}; }
+  getAttribute(key) { return this[key]; }
+  setAttribute(key,value) { this[key] = value; }
+  removeAttribute(key) { delete this[key]; }
   append(...items) { this.children.push(...items); }
   replaceChildren(...items) { this.children = items; }
   addEventListener(name, callback) { this.events[name] = callback; }
@@ -36,23 +39,71 @@ for (const lang of ['en', 'el']) {
     assert.ok(target.startsWith(path.join(site, lang, 'reference') + path.sep));
     assert.ok(fs.existsSync(target), row.url);
   }
+  const destination = lang === 'en' ? '../el/search.html' : '../en/search.html';
+  const alternate = document.querySelector('#language-switch');
+  alternate.href = destination;
+  const section = new Element();
+  section.href = '#examples';
+  document.querySelectorAll = () => [section];
+  const events = {};
+  context.window.addEventListener = (name, fn) => { events[name] = fn; };
+  context.location.hash = '';
   run('manual-search.js');
+  run('manual-navigation.js');
+  assert.equal(alternate.href, destination+'?q=printf');
   const input = elements['#manual-query'];
   const results = elements['#manual-results'];
   assert.equal(results.children[0].children[0].textContent, 'printf');
-  for (const [q,symbol] of [['ΕΜΦΑΝΙΣΕ','printf'],['δεσμευσε','malloc'],['wcsnlen','wcsnlen'],['ΡΙΖΑ_Δ','dsqrt'],['αποκ_ε','truncl'],['ημ','sin']]) {
+  for (const [q,symbol] of [['ΕΜΦΑΝΙΣΕ','printf'],['δεσμευσε','malloc'],['wcsnlen','wcsnlen'],['ΡΙΖΑ_Δ','dsqrt'],['αποκ_ε','truncl'],['ημ','sin'],['ΕΑΚ_ΜΕΓ','WINT_MAX'],['ακ','int'],['εακ','wint_t'],['αακ32','uint32_t']]) {
     input.value = q;
     input.events.input();
     const link = results.children[0].children[0];
     assert.equal(link.textContent, symbol);
     assert.equal(link.href, index.find(r => r.c === symbol).url);
+    assert.equal(alternate.href, destination+'?'+new URLSearchParams({q}));
+    for (const part of results.children[0].children.at(-1).children) {
+      assert.ok(!(typeof part === 'string' && part.includes(String.fromCharCode(96))));
+    }
   }
+  const course = read(lang + '/learn.html');
+  for (const [q,id] of [
+    ['xor','bitwise'], ['μπιτ','bitwise'], ['#include','first'], ['%d','values'], ['++','updates'], ['--','updates'],
+    ['ΑΥΞΗΣΗ','updates'], ['modulus','remainder'], ['%','remainder'], ['cast','division'],
+    ['while','conditions'], ['+=','flow'], ['κατα τιμη','by-value'], ['&','pointers'],
+    ['*p','pointers'], ['ΔΕΙΚΤΗΣ','pointers'], ['references','functions'],
+    ['sizeof','arrays'], ['p[i]','array-parameters'], ['!p','memory'],
+    ['strlen','strings'], ['->','structures'], ['&end','errors']
+  ]) {
+    input.value = q;
+    input.events.input();
+    const lesson = results.children.map(item => item.children[0]).find(a => a.href === 'learn.html#'+id);
+    assert.ok(lesson, q);
+    assert.ok(course.includes('<section id="'+id+'"><h2>') && course.includes(lesson.textContent+'</h2>'), q);
+  }
+  for (const q of ['δυφ_αή_α', 'κατά_μπιτ_αποκλειστικό_ή_ανάθεση', 'κατά_bit_αποκλειστικό_ή_ανάθεση', '^=']) {
+    input.value = q;
+    input.events.input();
+    assert.equal(results.children[0].children[0].href,'reference/bitwise-xor-assign.html');
+  }
+  input.value = 'remainder';
+  input.events.input();
+  assert.equal(results.children[0].children[0].href,'reference/remainder.html');
   input.value = 'a';
   input.events.input();
   assert.equal(results.children.length, 200);
   input.value = '';
   input.events.input();
   assert.equal(results.children.length, 0);
+  assert.equal(alternate.href, destination);
+  context.location.search = '';
+  context.location.hash = '#examples';
+  events.hashchange();
+  assert.equal(alternate.href, destination+'#examples');
+  assert.equal(section['aria-current'], 'location');
+  context.location.hash = '#notes';
+  events.hashchange();
+  assert.equal(alternate.href, destination+'#notes');
+  assert.equal(section['aria-current'], undefined);
   run('theme.js');
   const theme = elements['#theme-select'];
   for (const choice of ['dark','light','system','invalid']) {

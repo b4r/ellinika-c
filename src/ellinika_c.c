@@ -46,7 +46,7 @@
 #endif
 
 struct Entry {
-    const char *id, *greek, *short_name, *c, *c_aliases, *category, *kind;
+    const char *id, *greek, *short_name, *legacy_greek, *c, *c_aliases, *category, *kind;
     const char *summary_el, *summary_en, *header, *standard;
     const char *syntax, *notes_el, *returns_el, *params_text, *example;
     const char *warning_el, *portability_el, *search_norm, *manual_text;
@@ -389,6 +389,7 @@ static const struct Entry *find_entry_exact(const char *name){
         char a[512],b[512],c[512];
         normalize(ENTRIES[i].greek,a,sizeof(a));normalize(ENTRIES[i].c,b,sizeof(b));normalize(ENTRIES[i].id,c,sizeof(c));
         if(!strcmp(q,a)||!strcmp(q,b)||!strcmp(q,c)||alias_list_matches(ENTRIES[i].c_aliases,q)
+           ||(ENTRIES[i].legacy_greek[0] && normalized_equal(ENTRIES[i].legacy_greek,name))
            ||(ENTRIES[i].short_name[0] && normalized_equal(ENTRIES[i].short_name,name))) return &ENTRIES[i];
     }
     return NULL;
@@ -562,6 +563,7 @@ static int cmd_show(const char *name){
     fputs(e->manual_text, stdout);
     if(e->aliasable) printf("\nΑντιστοίχιση Ελληνικά-C:\n#define %s %s\n",e->greek,e->c);
     else puts("\nΑντιστοίχιση Ελληνικά-C:\nΤεκμηρίωση μόνο — αυτό δεν μετονομάζεται αξιόπιστα με απλό header macro.");
+    if(e->aliasable && e->legacy_greek[0]) printf("#define %s %s\n",e->legacy_greek,e->c);
     if(e->short_name[0]) printf("#define %s %s\n",e->short_name,e->c);
     puts("\nΣημαντικό: το Ελληνικά-C δεν αλλάζει τη σημασιολογία, το memory model ή την undefined behavior του C.");
     return 0;
@@ -717,6 +719,7 @@ static const struct Entry *find_greek_alias_token(const char *p,size_t n){
     for(size_t i=0;i<ENTRY_COUNT;i++){
         const struct Entry *e=&ENTRIES[i];
         if(!e->aliasable)continue;
+        if(e->legacy_greek[0] && strlen(e->legacy_greek)==n && !memcmp(p,e->legacy_greek,n))return e;
         size_t g=strlen(e->greek);
         if(g==n && !memcmp(p,e->greek,n))return e;
         if(e->short_name[0] && strlen(e->short_name)==n && !memcmp(p,e->short_name,n))return e;

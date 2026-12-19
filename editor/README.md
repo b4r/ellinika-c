@@ -1,6 +1,6 @@
 # Ελληνικά-C editor integrations
 
-All editor vocabulary is generated from the same authoritative `docs/catalog.json` (2,397 usable aliases). Editor packages may express the semantic categories differently, but they do not maintain independent word lists.
+All editor vocabulary is generated from the same authoritative `docs/catalog.json` (2,953 usable aliases). Editor packages may express the semantic categories differently, but they do not maintain independent word lists.
 
 Generated targets:
 

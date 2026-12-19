@@ -12,7 +12,7 @@ aliases=sum(e.get('aliasable',True) for e in data['entries'])
 docs=len(data['entries'])-aliases
 headers=len({e.get('header') for e in data['entries'] if e.get('header')})
 print(f"Ελληνικά-C {data['project']['version']}")
-aliases+=sum(bool(e.get('short')) for e in data['entries'])
+aliases=sum(1 for e in data['entries'] for name in build.spellings(e))
 print(f"entries: {len(data['entries'])} ({aliases} aliases, {docs} docs-only)")
 print(f"headers represented: {headers}/{len(build.C23_HEADERS)}")
 diag=build.load_diagnostics(); build.validate_diagnostics(diag)

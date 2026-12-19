@@ -31,12 +31,19 @@ PROJECT_DOCS := README.md START-HERE.txt PHILOSOPHY.md LLM-CONTINUITY.md TODO.md
                 ROADMAP.md PROGRESS.md TESTING.md PLATFORM-STATUS.md \
                 $(wildcard docs/maintainer/reference/*) \
                 $(wildcard docs/maintainer/history/*) \
-                docs/DESIGN.md docs/SOURCES.md
+                docs/DESIGN.md docs/SOURCES.md docs/SOURCES.el.md
 
 .PHONY: all build resources docs test clean install uninstall release unicode-tables \
         linux-static windows-x86_64 macos-native portability-info platform-preflight validate-native validate-native-python vim-support editor-support \
-        reproducible release-check source-archive
+        reproducible release-check source-archive version check-version
 all: build
+
+version:
+	@$(PYTHON) tools/project_version.py
+
+check-version: export RELEASE_TAG := $(value TAG)
+check-version:
+	@$(PYTHON) tools/project_version.py --tag "$$RELEASE_TAG"
 
 resources: src/generated.inc
 
@@ -50,7 +57,7 @@ editor-support:
 	$(PYTHON) tools/build_vim.py
 	$(PYTHON) tools/build_editors.py
 
-src/generated.inc: tools/vocabulary.py tools/localized_manual.py tools/manual_lessons.py $(wildcard docs/manual-assets/*) tools/manual_model.py docs/header-guides.json $(wildcard docs/learning-labs/*) docs/catalog.json docs/diagnostics.json docs/community.schema.json docs/community-example.json docs/community-manifest.schema.json docs/community-manifest-example.json docs/features.schema.json docs/portability.schema.json docs/platform-validation.schema.json $(wildcard platform-kit/*) tools/build.py tools/build_vim.py tools/build_editors.py tools/standard_profiles.py tools/embed.py $(EXAMPLE_SOURCES) $(PROJECT_DOCS)
+src/generated.inc: tools/project_version.py tools/vocabulary.py tools/localized_manual.py tools/manual_lessons.py $(wildcard docs/manual-assets/*) tools/manual_model.py docs/header-guides.json $(wildcard docs/learning-labs/*) docs/catalog.json docs/diagnostics.json docs/community.schema.json docs/community-example.json docs/community-manifest.schema.json docs/community-manifest-example.json docs/features.schema.json docs/portability.schema.json docs/platform-validation.schema.json $(wildcard platform-kit/*) tools/build.py tools/build_vim.py tools/build_editors.py tools/standard_profiles.py tools/embed.py $(EXAMPLE_SOURCES) $(PROJECT_DOCS)
 	$(PYTHON) tools/embed.py
 
 build: $(BIN)
@@ -94,10 +101,12 @@ docs: $(BIN)
 	$(BIN) docs build/generated-html
 
 test: $(BIN)
+	$(PYTHON) tests/version.py
 	./tests/run.sh $(BIN)
 	$(PYTHON) tests/docs-validate.py
 	$(PYTHON) tests/manual-colors.py
 	$(PYTHON) tests/shorthand.py
+	$(PYTHON) tests/header-refresh.py
 	$(PYTHON) tests/manual-lessons.py
 	$(PYTHON) tests/format-diagnostics.py
 	@if command -v node >/dev/null 2>&1; then node tests/offline-ui.js; else echo "SKIP  Node unavailable for offline JS tests"; fi

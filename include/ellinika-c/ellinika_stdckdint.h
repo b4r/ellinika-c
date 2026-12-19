@@ -16,7 +16,8 @@
 #define ελεγχόμενη_αφαίρεση ckd_sub
 #define ελ_αφαίρ ckd_sub
 
-/* __STDC_VERSION_STDCKDINT_H__ — Δηλώνει την έκδοση C23 της διεπαφής <stdckdint.h> όταν το header την υποστηρίζει. */
+/* __STDC_VERSION_STDCKDINT_H__ — Δηλώνει την έκδοση της κεφαλίδας `<stdckdint.h>` που παρέχει η υλοποίηση. */
+#define έκδοση_κεφαλίδας_ελεγχόμενης_αριθμητικής __STDC_VERSION_STDCKDINT_H__
 #define έκδοση_προτύπου_stdckdint __STDC_VERSION_STDCKDINT_H__
 
 #endif /* ELLINIKA_C_ELLINIKA_STDCKDINT_H */

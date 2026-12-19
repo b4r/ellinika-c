@@ -1,178 +1,110 @@
-# Reference sources and documentation policy
+# References
 
-Ελληνικά-C documentation is original. It does not copy article prose, examples, or page text from cppreference or the PHP manual.
+The Ελληνικά-C team writes the text and examples in this manual. The sources below help us check C behavior, trace changes between editions and organize the reference pages.
 
-## Structural/reference sources
+## Standards and drafts
 
-### cppreference — C
+For conformance questions, consult the published edition of ISO/IEC 9899 that applies to your program. For implementation details, check the documentation for your compiler and C library. We use public drafts to cross-check names, declarations and behavior.
 
-Used to audit current language/library surface and as inspiration for information architecture:
+- [WG14, the ISO C working group](https://www.open-std.org/jtc1/sc22/wg14/)
+- [WG14 N1570 (PDF)](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf) — sections 7.3, 7.17, 7.21, 7.26 and 7.29
+- [WG14 N3220 (PDF)](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf) — sections 7.12, 7.24 and 7.29, Annexes F and K, and the library summaries in Annex B
 
-- C reference: https://en.cppreference.com/w/c
-- C language: https://en.cppreference.com/w/c/language
-- C keywords: https://en.cppreference.com/w/c/keyword
-- C standard-library headers: https://en.cppreference.com/w/c/header
+## Manual structure and content
 
-Useful patterns borrowed at a high level include language-vs-library separation, standard-version markers, header organization, per-symbol reference pages, and strong cross-linking.
+### cppreference
+
+We use cppreference to check the list of symbols, their behavior and the editions in which they appear. Its organization inspired the separate language and library indexes, version labels, header guides and links between individual entries.
+
+- [C reference](https://en.cppreference.com/w/c)
+- [Language](https://en.cppreference.com/w/c/language) and [keywords](https://en.cppreference.com/w/c/keyword)
+- [Standard library headers](https://en.cppreference.com/w/c/header) and [types](https://en.cppreference.com/w/c/types)
 
 ### PHP manual
 
-Used as UX inspiration for readable function documentation:
+The [PHP manual](https://www.php.net/manual/en/) inspired the reading order of each function page. The description and declaration come first, followed by parameters, return values, examples, notes, warnings and related entries. We write our own explanations and examples without copying text or code from either site.
 
-- PHP manual: https://www.php.net/manual/en/
-- Function arguments: https://www.php.net/manual/en/functions.arguments.php
-- Representative function page (`strlen`): https://www.php.net/manual/en/function.strlen.php
+- [Function arguments](https://www.php.net/manual/en/functions.arguments.php)
+- [The strlen function](https://www.php.net/manual/en/function.strlen.php)
+- [Arrays](https://www.php.net/manual/en/language.types.array.php)
 
-The useful pattern is the human reading order: description/signature, parameters, return values, examples, notes/warnings, and related material.
+## C editions and compatibility
 
-## Normative authority
+### Historical checks in v0.13
 
-For normative language-lawyer questions, consult the applicable ISO/IEC 9899 C standard and the documentation for the target compiler/libc implementation. Ελληνικά-C aims to teach, translate terminology, cross-reference, and improve discoverability; it is not a replacement for the normative specification.
+We compared the [history of C](https://en.cppreference.com/w/c/language/history) and the [C23 overview](https://en.cppreference.com/w/c/23) with WG14 materials. Milestones include the C89/C90 standards, the C95 amendment on wide characters and `<iso646.h>`, the C11 memory model for atomics and threads, and the corrections in C17. C23 was published as ISO/IEC 9899:2024 with `__STDC_VERSION__` set to `202311L`.
 
-## Copyright/content policy
+### Compatibility checks in v0.12 and v0.13
 
-- Ελληνικά-C prose is written specifically for this project.
-- Ελληνικά-C examples are original.
-- External sites may inform factual auditing and documentation organization, but their prose/examples are not copied into the generated manual.
+- In C23, [stdbool.h](https://en.cppreference.com/w/c/header/stdbool) drops the macros `bool`, `true` and `false`. The macro `__bool_true_false_are_defined` remains deprecated.
+- C23 removes the C11 convenience macros from `<stdalign.h>`. Both `alignas` and `alignof` are keywords.
+- C23 deprecates [stdnoreturn.h](https://en.cppreference.com/w/c/header/stdnoreturn) and `_Noreturn`.
+- The header `<iso646.h>` still defines 11 macros for alternative operator spellings.
+- The v0.12 inventory for `<tgmath.h>` records 102 named macros and the version symbol. It tracks conditional complex and decimal floating-point support separately.
 
-## v0.7 audit notes
+## Library checks by release
 
-Primary header manifests and C23 additions were checked against the current cppreference C header pages. v0.7 adds exact primary manifests for `<stdint.h>`, `<inttypes.h>`, `<time.h>`, `<uchar.h>`, `<wctype.h>`, and `<wchar.h>` in addition to the earlier `<ctype.h>`, `<string.h>`, `<stdio.h>`, and `<stdlib.h>` audits. `<math.h>` continues to expand but is not yet declared complete. Individual behavior prose in Ελληνικά-C remains original; cppreference is used for symbol inventory, standards/version metadata, and semantic cross-checking. PHP manual page structure remains the UX model for description/signature/parameters/return/examples/notes/see-also ordering.
+### v0.7 — Header inventories
 
-## v0.8/v0.9 numerical audit notes
+After checking `<ctype.h>`, `<string.h>`, `<stdio.h>` and `<stdlib.h>`, we compared the primary symbols and C23 additions in six more headers with cppreference. These were `<stdint.h>`, `<inttypes.h>`, `<time.h>`, `<uchar.h>`, `<wctype.h>` and `<wchar.h>`. Work on `<math.h>` was still in progress.
 
-The numerical work cross-checks the current C23-oriented cppreference header
-pages and the public WG14 C23 draft material where useful. In particular,
-`<float.h>` C23 defines `__STDC_VERSION_FLOAT_H__` as `202311L`; the primary
-characteristic/special-value inventory includes rounding/evaluation macros,
-float/double/long-double precision/range families, true minima, infinity/NaN and
-C23 signaling-NaN names.
+### v0.8 and v0.9 — Floating-point values
 
-The cppreference `<float.h>` page itself labels some IEC extension material as
-incomplete. Ελληνικά-C therefore treats conditional IEC extension families as a
-separate future audit rather than using them to inflate or invalidate the
-primary 46-name manifest.
+In C23, `<float.h>` defines `__STDC_VERSION_FLOAT_H__` as `202311L`. We checked rounding and evaluation, precision, ranges, smallest positive values, infinity and NaNs, including signaling NaNs, for `float`, `double` and `long double`.
 
+The cppreference page marked parts of its IEC coverage as incomplete. We kept conditional IEC extensions separate from the 46 primary names.
 
-## v0.10 math audit notes
+### v0.10 — Numerical functions
 
-The v0.10 exact numerical manifests were cross-checked against the public WG14 C23 draft N3220, especially Annex B's library summaries for `<float.h>`, `<fenv.h>`, `<limits.h>`, `<stddef.h>` and `<math.h>`. The primary `<math.h>` manifest tracks the non-decimal C23 synopsis separately from interfaces that require `__STDC_WANT_IEC_60559_EXT__`; decimal floating-point remains a separate future conditional profile.
+We checked `<float.h>`, `<fenv.h>`, `<limits.h>`, `<stddef.h>` and `<math.h>` against Annex B of N3220. The main `<math.h>` inventory separates non-decimal functions from those requiring `__STDC_WANT_IEC_60559_EXT__`. Decimal floating-point support also has a separate profile.
 
-The standard draft is used for factual symbol inventory and semantics cross-checking. Ελληνικά-C does not reproduce its prose.
+### v0.12 — Threads, bits and other headers
 
-## v0.12 foundational/concurrency/C23-bit audit notes
+We compared the C23 header version table, cppreference and WG14 drafts for `<locale.h>`, `<signal.h>`, `<setjmp.h>`, `<stdarg.h>`, `<stdatomic.h>`, `<threads.h>`, `<stdbit.h>` and `<stdckdint.h>`. We corrected the binary format macros in `<inttypes.h>` and the header version macro in `<complex.h>`.
 
-The v0.12 inventories were cross-checked against the current C23-oriented
-cppreference pages for `<locale.h>`, `<signal.h>`, `<setjmp.h>`, `<stdarg.h>`,
-`<stdatomic.h>`, `<threads.h>`, `<stdbit.h>` and `<stdckdint.h>`, plus the C23
-standard-header feature-macro table and public WG14 draft material where a
-cppreference synopsis is marked incomplete. `inttypes.h` was corrected for C23
-binary format macros and `complex.h` for its C23 header-version macro. External
-sources inform symbol inventory/version metadata only; Ελληνικά-C prose and examples remain original.
+## Standards corrections
 
+### December 17 — Bit operations and string lengths
 
-## v0.12 compatibility/tgmath audit notes
+The bit rotations discussed in WG14 N3367 and [N3593 (PDF)](https://www.open-std.org/jtc1/sc22/WG14/www/docs/n3593.pdf) were adopted for the [C2y draft](https://www.open-std.org/jtc1/sc22/wg14/issues/c2y/log.html). All 12 aliases remain available outside the primary C23 inventory.
 
-The v0.12 manifests were cross-checked against current cppreference C header pages and the C23-oriented `<tgmath.h>` synopsis. Important distinctions recorded in the project:
+The [C23 text, section 7.18](https://cstd.eisie.net/c23) and the [stdbit.h summary](https://en.cppreference.com/c/header/stdbit) underpin the entries for type-specific and type-generic operations. Examples exercise value bits. The manual explains when a bit ceiling of zero indicates that the result cannot be represented.
 
-- `<stdbool.h>`: `bool`, `true`, `false` macros are removed in C23; `__bool_true_false_are_defined` remains deprecated.
-- `<stdalign.h>`: C11 convenience macros are removed in C23 because `alignas`/`alignof` are keywords.
-- `<stdnoreturn.h>` and `_Noreturn` are deprecated in C23.
-- `<iso646.h>` continues to document 11 alternative operator macro spellings.
-- `<tgmath.h>` C23 primary synopsis includes 102 named macros/version symbol plus conditional complex and decimal-floating profiles.
+The alias for [strnlen](https://pubs.opengroup.org/onlinepubs/9799919799/functions/strlen.html) is available as a POSIX extension. ISO C23 does not include it in `<string.h>`. The POSIX [wcsnlen interface and its feature-test requirements](https://man7.org/linux/man-pages/man3/wcsnlen.3.html) differ from the optional `wcsnlen_s` in Annex K.
 
-Reference starting points: cppreference C header pages and WG14 public draft/working material. Prose in Ελληνικά-C remains original.
+### Bilingual reference review
 
-## v0.13 historical-reference notes
+C90 already defined `wchar_t` in `<stddef.h>`. The wider library for wide characters came later. We also checked the following entries.
 
-Historical timeline/version facts were cross-checked against the current
-cppreference **History of C** page and public WG14/C23 material. Important retained
-facts include C89/C90 standardization, the C95 wide-character/`iso646.h` amendment,
-C11 atomics/thread memory-model additions, C17's defect-report-focused revision,
-and C23's publication as ISO/IEC 9899:2024 with `__STDC_VERSION__ = 202311L`.
+- [Bounded formatting with snprintf in C99](https://en.cppreference.com/c/io/printf)
+- [Complex number construction in C11](https://en.cppreference.com/c/numeric/complex/CMPLX)
+- [HUGE_VAL and its C99 variants](https://en.cppreference.com/c/numeric/math/HUGE_VAL)
 
-Compatibility-header status was cross-checked against the current C reference for
-`<stdbool.h>`, `<stdalign.h>`, `<stdnoreturn.h>` and the C23 obsolete/deprecated
-feature list. All Ελληνικά-C historical prose is original.
+Generic atomic signatures use `A`, `C` and `M` as type placeholders. Macro descriptions show how to call a macro and cannot serve as replacement definitions. Historical notes for a family summarize the catalog profile. They do not certify every clause independently.
 
-Reference starting points:
+## Unicode and compiler messages
 
-- https://en.cppreference.com/w/c/language/history
-- https://en.cppreference.com/w/c/23
-- https://en.cppreference.com/w/c/header/stdbool
-- https://en.cppreference.com/w/c/header/stdnoreturn
-- https://en.cppreference.com/w/c/types
-- https://www.open-std.org/jtc1/sc22/wg14/
+### v0.14 — Identifier checks
 
-## Unicode source-lint references — v0.14
+- [Unicode Standard Annex #31, Unicode Identifiers and Syntax](https://www.unicode.org/reports/tr31/) informs normalization for identifier comparison.
+- [Unicode Technical Standard #39, Unicode Security Mechanisms](https://www.unicode.org/reports/tr39/) distinguishes mixed scripts from visually confusable characters.
 
-- Unicode Standard Annex #31, *Unicode Identifiers and Syntax*: https://www.unicode.org/reports/tr31/
-- Unicode Technical Standard #39, *Unicode Security Mechanisms*: https://www.unicode.org/reports/tr39/
+The v0.14 checker implements full NFC normalization. Its checks for visually similar characters cover a limited set focused on Greek, so full UTS #39 conformance is outside its scope.
 
-UAX #31 informs the use of normalization for identifier comparison. UTS #39 informs
-the distinction between mixed scripts and confusable characters. Ελληνικά-C v0.14
-implements full NFC normalization but only a conservative Greek-focused confusable
-subset; it does not claim full UTS #39 conformance.
+### v0.15 — Diagnostics
 
+The ELD rules use short fragments and codes to recognize common GCC, Clang and MSVC messages. The explanations and examples are original. For details on a specific platform, consult the compiler output and documentation.
 
-## Compiler diagnostics policy — v0.15
+## Platform checks and reproducibility
 
-The ELD rule prose and examples are original Ελληνικά-C material. Textual match
-patterns are short factual fragments/codes used to recognize common GCC/Clang/MSVC
-diagnostics; the project does not reproduce compiler manuals or replace the target
-compiler documentation. Exact platform behavior remains authoritative in the
-compiler's own output and documentation.
+Reports of local features and portability come from compiling small tests on the host. The embedded JSON schemas describe the project's report formats. To confirm support for Windows, macOS or ARM, run the exact binary in the target environment. Having a cross-compiler alone cannot verify runtime behavior.
 
-- PHP Manual page-structure inspiration: https://www.php.net/manual/en/language.types.array.php
+### v0.19 — Signatures and test material
 
-## Runtime capability observations
+- The local Git installation supplies signature metadata through `%G?`, `%GF`, `%GS` and `%GT`. Git handles OpenPGP and SSH signing.
+- The check with `git status --porcelain` detects local changes to community notes, even if someone recalculates their hashes after a signed commit.
+- The project embeds its own executable platform tests directly from `platform-kit/`.
 
-Host feature/portability output is generated from real local compile probes, not from an
-external compatibility database. The embedded JSON Schemas describe Ελληνικά-C's report
-format; they are project-authored interface definitions, not standards claims. Real
-Windows/macOS/ARM validation must be recorded from those target environments rather than
-inferred from cross-target compiler presence.
+### v0.21 — Reproducible builds
 
-## v0.19 trust / validation implementation sources
-
-- Git pretty-format signature metadata (`%G?`, `%GF`, `%GS`, `%GT`) is consumed only through the
-  local Git installation. Git handles OpenPGP and SSH signing.
-- `git status --porcelain` is used as a machine-readable cleanliness check so a signed commit cannot
-  authenticate modified/rehashed community documentation bytes.
-- The native validation kit is project-owned executable test material and is embedded verbatim from
-  `platform-kit/`; it is not external standards documentation.
-
-
-## v0.21 validation and reproducibility implementation notes
-
-The built-in platform validator, independent Python cross-check, editor runtime self-test,
-reproducibility checker and deterministic source-packaging tool are project-authored test/release
-infrastructure. They do not introduce new external standards claims. Native platform evidence must
-come from executing the exact binary on that platform; reproducibility evidence is reported with its
-explicit same-source/toolchain/environment scope.
-
-## December 17 standards corrections
-
-- WG14 N3367 / N3593: bit rotations were adopted for the C2y draft, not C23. The 12 rotation spellings remain available as aliases but are excluded from the C23 primary inventory. See https://www.open-std.org/jtc1/sc22/WG14/www/docs/n3593.pdf and https://www.open-std.org/jtc1/sc22/wg14/issues/c2y/log.html.
-- POSIX `strnlen` is not an ISO C23 string.h interface. See https://pubs.opengroup.org/onlinepubs/9799919799/functions/strlen.html and the ISO C string.h synopsis. The alias is retained as a conditional POSIX extension.
-
-The expanded C23 bit reference uses the ISO C23 bit utility synopsis and behavior in section 7.18; the typed and type-generic forms are distinguished. Original examples check value-bit operations; the reference explains the zero sentinel for unrepresentable bit ceilings. Reference: https://cstd.eisie.net/c23 (section 7.18) and https://en.cppreference.com/c/header/stdbit.
-
-## Reference audit for the bilingual manual
-
-The historical profiles distinguish C90 wchar_t in stddef.h from the later
-wide-character library, C99 bounded formatting and C11 complex constructors.
-The generic atomic signatures use type placeholders A, C and M. Macro synopses
-are descriptions of call syntax. They are unsuitable as replacement definitions.
-
-- WG14 N1570, especially clauses 7.3, 7.17, 7.21, 7.26 and 7.29, https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf
-- WG14 N3220 working draft, especially clauses 7.12, 7.24, 7.29, Annex F and Annex K, https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf
-- POSIX wcsnlen and its feature-test requirements, https://man7.org/linux/man-pages/man3/wcsnlen.3.html
-- C99 snprintf, https://en.cppreference.com/c/io/printf
-- C11 complex constructors, https://en.cppreference.com/c/numeric/complex/CMPLX
-- HUGE_VAL and C99 variants, https://en.cppreference.com/c/numeric/math/HUGE_VAL
-
-The POSIX wcsnlen interface retained as an extension differs from the optional
-Annex K wcsnlen_s. Working drafts support technical cross-checks. The published
-edition governs conformance. Family-level historical notes record the catalog
-profile and do not claim independent clause-by-clause verification.
+The project maintains the built-in validator, independent Python check, editor self-test, reproducibility check and deterministic source packager. Results apply to the source files, toolchain and environment recorded for each test.

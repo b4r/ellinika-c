@@ -4,277 +4,310 @@
 /* Generated Ελληνικά-C aliases for <wchar.h>. */
 #include <wchar.h>
 
-/* fgetwc — Διαβάζει wide character από wide-oriented stream. */
+/* fgetwc — Διαβάζει έναν ευρύ χαρακτήρα από ροή ευρέων χαρακτήρων. */
 #define διάβασε_ευρύ_χαρακτήρα_από_ροή fgetwc
 #define ευ_διάβρ fgetwc
 
-/* fgetws — Διαβάζει wide string από stream. */
+/* fgetws — Διαβάζει μια συμβολοσειρά ευρέων χαρακτήρων από ροή μέχρι το καθορισμένο όριο. */
 #define διάβασε_ευρύ_κείμενο fgetws
 #define ευ_διάβγ fgetws
 
-/* fputwc — Γράφει wide character σε stream. */
+/* fputwc — Γράφει έναν ευρύ χαρακτήρα σε ροή. */
 #define γράψε_ευρύ_χαρακτήρα_σε_ροή fputwc
 #define ευ_γράψρ fputwc
 
-/* fputws — Γράφει wide string σε stream. */
+/* fputws — Γράφει μια συμβολοσειρά ευρέων χαρακτήρων σε ροή, χωρίς το τελικό μηδέν. */
 #define γράψε_ευρύ_κείμενο fputws
 #define ευ_γράψγ fputws
 
-/* getwchar — Διαβάζει wide character από stdin. */
+/* getwchar — Διαβάζει έναν ευρύ χαρακτήρα από την τυπική είσοδο. */
 #define διάβασε_ευρύ_χαρακτήρα getwchar
 #define ευ_διάβχ getwchar
 
-/* mbrtowc — Μετατρέπει multibyte sequence σε wide character χρησιμοποιώντας `mbstate_t`. */
-#define πολυbyte_σε_ευρύ_με_κατάσταση mbrtowc
+/* mbrtowc — Μετατρέπει μια ακολουθία ενός ή περισσότερων μπάιτ σε ευρύ χαρακτήρα, λαμβάνοντας υπόψη την κατάσταση μετατροπής. */
+#define πολυμπάιτο_σε_ευρύ_με_κατάσταση mbrtowc
 #define πβρ_ευ mbrtowc
+#define πολυbyte_σε_ευρύ_με_κατάσταση mbrtowc
 
-/* mbsrtowcs — Μετατρέπει multibyte string σε wide string με state. */
-#define πολυbyte_κείμενο_σε_ευρύ_με_κατάσταση mbsrtowcs
+/* mbsrtowcs — Μετατρέπει κείμενο σε συμβολοσειρά ευρέων χαρακτήρων και διατηρεί την κατάσταση μετατροπής. */
+#define πολυμπάιτο_κείμενο_σε_ευρύ_με_κατάσταση mbsrtowcs
 #define πβρ_ευκ mbsrtowcs
+#define πολυbyte_κείμενο_σε_ευρύ_με_κατάσταση mbsrtowcs
 
-/* mbstate_t — Τύπος που αποθηκεύει conversion state για multibyte ακολουθίες. */
+/* mbstate_t — Τύπος που αποθηκεύει την κατάσταση μετατροπής χαρακτήρων πολλαπλών μπάιτ. */
+#define κατάσταση_πολυμπάιτης_μετατροπής mbstate_t
+#define κατ_πολ mbstate_t
 #define κατάσταση_πολυbyte mbstate_t
 
-/* putwchar — Γράφει wide character στο stdout. */
+/* putwchar — Γράφει έναν ευρύ χαρακτήρα στην τυπική έξοδο. */
 #define εμφάνισε_ευρύ_χαρακτήρα putwchar
 #define ευ_εμφχ putwchar
 
 /* wchar_t — Ακέραιος τύπος για την αναπαράσταση ευρέων χαρακτήρων. */
 #define ευρύς_χαρακτήρας wchar_t
+#define εχαρ wchar_t
 
-/* wcrtomb — Μετατρέπει wide character σε multibyte sequence με explicit state. */
-#define ευρύ_σε_πολυbyte_με_κατάσταση wcrtomb
+/* wcrtomb — Μετατρέπει έναν ευρύ χαρακτήρα σε ακολουθία από μπάιτ και ενημερώνει την κατάσταση μετατροπής. */
+#define ευρύ_σε_πολυμπάιτο_με_κατάσταση wcrtomb
 #define ευρ_πβ wcrtomb
+#define ευρύ_σε_πολυbyte_με_κατάσταση wcrtomb
 
-/* wcscat — Προσαρτά wide string. */
+/* wcscat — Προσθέτει μια συμβολοσειρά ευρέων χαρακτήρων στο τέλος μιας άλλης. */
 #define πρόσθεσε_ευρύ_κείμενο wcscat
 #define ευ_έν_κ wcscat
 
-/* wcschr — Βρίσκει πρώτη εμφάνιση wide character. */
+/* wcschr — Βρίσκει την πρώτη εμφάνιση ενός ευρέος χαρακτήρα σε συμβολοσειρά. */
 #define βρες_ευρύ_χαρακτήρα wcschr
 #define ευ_βρες_χ wcschr
 
-/* wcscmp — Συγκρίνει δύο wide strings λεξικογραφικά. */
+/* wcscmp — Συγκρίνει λεξικογραφικά δύο συμβολοσειρές ευρέων χαρακτήρων. */
 #define σύγκρινε_ευρύ_κείμενο wcscmp
 #define ευ_συγκ_κ wcscmp
 
-/* wcscpy — Αντιγράφει null-terminated wide string. */
+/* wcscpy — Αντιγράφει μια συμβολοσειρά ευρέων χαρακτήρων μαζί με το τελικό μηδέν. */
 #define αντέγραψε_ευρύ_κείμενο wcscpy
 #define ευ_αντ_κ wcscpy
 
-/* wcslen — Μετρά wide characters πριν το terminating null. */
+/* wcslen — Μετρά τα στοιχεία τύπου `wchar_t` πριν από το τελικό μηδέν. */
 #define μήκος_ευρέος_κειμένου wcslen
 #define ευ_μήκ_κ wcslen
 
-/* wcsncmp — Συγκρίνει μέχρι N wide characters. */
+/* wcsncmp — Συγκρίνει δύο συμβολοσειρές μέχρι το καθορισμένο πλήθος ευρέων χαρακτήρων. */
 #define σύγκρινε_ευρύ_κείμενο_περιορισμένα wcsncmp
 #define ευ_συγκ_κν wcsncmp
 
-/* wcsncpy — Αντιγράφει μέχρι N wide characters. */
+/* wcsncpy — Αντιγράφει μέχρι το καθορισμένο πλήθος ευρέων χαρακτήρων και συμπληρώνει με μηδενικά αν χρειάζεται. */
 #define αντέγραψε_ευρύ_κείμενο_περιορισμένα wcsncpy
 #define ευ_αντ_κν wcsncpy
 
-/* wcsrchr — Βρίσκει τελευταία εμφάνιση wide character. */
+/* wcsrchr — Βρίσκει την τελευταία εμφάνιση ενός ευρέος χαρακτήρα σε συμβολοσειρά. */
 #define βρες_τελευταίο_ευρύ_χαρακτήρα wcsrchr
 #define ευ_τελ_χ wcsrchr
 
-/* wcsrtombs — Μετατρέπει wide string σε multibyte string με state. */
-#define ευρύ_κείμενο_σε_πολυbyte_με_κατάσταση wcsrtombs
+/* wcsrtombs — Μετατρέπει συμβολοσειρά ευρέων χαρακτήρων σε ακολουθία από μπάιτ και διατηρεί την κατάσταση μετατροπής. */
+#define ευρύ_κείμενο_σε_πολυμπάιτο_με_κατάσταση wcsrtombs
 #define ευκρ_πβ wcsrtombs
+#define ευρύ_κείμενο_σε_πολυbyte_με_κατάσταση wcsrtombs
 
-/* wcsstr — Βρίσκει wide substring. */
+/* wcsstr — Εντοπίζει μια υποσυμβολοσειρά σε συμβολοσειρά ευρέων χαρακτήρων. */
 #define βρες_ευρύ_κείμενο wcsstr
 #define ευ_βρες_κ wcsstr
 
-/* wcstod — Μετατρέπει wide string σε `double`. */
-#define ευρύ_κείμενο_σε_double wcstod
+/* wcstod — Μετατρέπει το αρχικό τμήμα μιας συμβολοσειράς ευρέων χαρακτήρων σε τιμή τύπου `double`. */
+#define ευρύ_κείμενο_σε_διπλή_ακρίβεια wcstod
 #define ευ_κσε_δ wcstod
+#define ευρύ_κείμενο_σε_double wcstod
 
-/* wcstok — Tokenizes wide string με caller-supplied state. */
+/* wcstok — Χωρίζει μια τροποποιήσιμη συμβολοσειρά ευρέων χαρακτήρων σε τμήματα. Ο καλών παρέχει χώρο για την κατάσταση της σάρωσης. */
 #define τεμάχισε_ευρύ_κείμενο wcstok
 #define ευ_τεμ_κ wcstok
 
-/* wcstol — Μετατρέπει wide string σε `long`. */
+/* wcstol — Μετατρέπει το αρχικό τμήμα μιας συμβολοσειράς ευρέων χαρακτήρων σε τιμή τύπου `long`. */
 #define ευρύ_κείμενο_σε_μακρύ wcstol
 #define ευ_κσε_μ wcstol
 
-/* wcstoll — Μετατρέπει wide string σε `long long`. */
+/* wcstoll — Μετατρέπει το αρχικό τμήμα μιας συμβολοσειράς ευρέων χαρακτήρων σε τιμή τύπου `long long`. */
 #define ευρύ_κείμενο_σε_πολύ_μακρύ wcstoll
 #define ευ_κσε_μμ wcstoll
 
-/* WEOF — Ειδική τιμή τέλους αρχείου ή σφάλματος για ευρείς χαρακτήρες. */
+/* WEOF — Ειδική τιμή που δηλώνει τέλος αρχείου ή σφάλμα κατά την ανάγνωση ευρέων χαρακτήρων. */
 #define τέλος_ευρείας_ροής WEOF
+#define ετελ_αρχ WEOF
 
-/* wint_t — Ακέραιος τύπος ικανός να αναπαραστήσει wide character και `WEOF`. */
+/* wint_t — Ακέραιος τύπος που αναπαριστά ευρείς χαρακτήρες και την ειδική τιμή `WEOF`. */
 #define ευρύς_ακέραιος_χαρακτήρα wint_t
+#define εακ wint_t
 
-/* fwprintf — Μορφοποιημένη ευρεία έξοδος σε stream. */
+/* fwprintf — Γράφει μορφοποιημένο κείμενο ευρέων χαρακτήρων σε ροή. */
 #define μορφοποίησε_ευρεία_σε_ροή fwprintf
 #define ευ_εμφ_ρ fwprintf
 
-/* fwscanf — Μορφοποιημένη ευρεία είσοδος από stream. */
+/* fwscanf — Διαβάζει μορφοποιημένο κείμενο ευρέων χαρακτήρων από ροή. */
 #define διάβασε_μορφοποιημένη_ευρεία_από_ροή fwscanf
 #define ευ_διάβ_ρ fwscanf
 
-/* swprintf — Μορφοποιεί δεδομένα σε wide-character buffer. */
-#define μορφοποίησε_σε_ευρύ_buffer swprintf
+/* swprintf — Γράφει μορφοποιημένο κείμενο σε πίνακα ευρέων χαρακτήρων με καθορισμένο όριο. */
+#define μορφοποίησε_σε_ευρεία_ενδιάμεση_μνήμη swprintf
 #define ευ_μορφ_κ swprintf
+#define μορφοποίησε_σε_ευρύ_buffer swprintf
 
-/* swscanf — Διαβάζει μορφοποιημένα δεδομένα από wide string. */
-#define διάβασε_μορφοποιημένη_από_ευρύ_buffer swscanf
+/* swscanf — Διαβάζει μορφοποιημένα δεδομένα από συμβολοσειρά ευρέων χαρακτήρων. */
+#define διάβασε_μορφοποιημένη_από_ευρεία_ενδιάμεση_μνήμη swscanf
 #define ευ_διάβ_κ swscanf
+#define διάβασε_μορφοποιημένη_από_ευρύ_buffer swscanf
 
-/* vfwprintf — Έκδοση `fwprintf` που δέχεται `va_list`. */
-#define μορφοποίησε_ευρεία_σε_ροή_va vfwprintf
+/* vfwprintf — Παραλλαγή της `fwprintf` που δέχεται τα ορίσματα μέσω `va_list`. */
+#define μορφοποίησε_ευρεία_σε_ροή_με_λίστα_ορισμάτων vfwprintf
 #define ευ_λ_εμφ_ρ vfwprintf
+#define μορφοποίησε_ευρεία_σε_ροή_va vfwprintf
 
-/* vfwscanf — Έκδοση `fwscanf` που δέχεται `va_list`. */
-#define διάβασε_ευρεία_από_ροή_va vfwscanf
+/* vfwscanf — Παραλλαγή της `fwscanf` που δέχεται τα ορίσματα μέσω `va_list`. */
+#define διάβασε_ευρεία_από_ροή_με_λίστα_ορισμάτων vfwscanf
 #define ευ_λ_διάβ_ρ vfwscanf
+#define διάβασε_ευρεία_από_ροή_va vfwscanf
 
-/* vswprintf — Έκδοση `swprintf` που δέχεται `va_list`. */
-#define μορφοποίησε_σε_ευρύ_buffer_va vswprintf
+/* vswprintf — Παραλλαγή της `swprintf` που δέχεται τα ορίσματα μέσω `va_list`. */
+#define μορφοποίησε_σε_ευρεία_ενδιάμεση_μνήμη_με_λίστα_ορισμάτων vswprintf
 #define ευ_λ_μορφ_κ vswprintf
+#define μορφοποίησε_σε_ευρύ_buffer_va vswprintf
 
-/* vswscanf — Έκδοση `swscanf` που δέχεται `va_list`. */
-#define διάβασε_από_ευρύ_buffer_va vswscanf
+/* vswscanf — Παραλλαγή της `swscanf` που δέχεται τα ορίσματα μέσω `va_list`. */
+#define διάβασε_από_ευρεία_ενδιάμεση_μνήμη_με_λίστα_ορισμάτων vswscanf
 #define ευ_λ_διάβ_κ vswscanf
+#define διάβασε_από_ευρύ_buffer_va vswscanf
 
-/* vwprintf — Έκδοση `wprintf` που δέχεται `va_list`. */
-#define εμφάνισε_ευρεία_va vwprintf
+/* vwprintf — Παραλλαγή της `wprintf` που δέχεται τα ορίσματα μέσω `va_list`. */
+#define εμφάνισε_ευρεία_με_λίστα_ορισμάτων vwprintf
 #define ευ_λ_εμφ vwprintf
+#define εμφάνισε_ευρεία_va vwprintf
 
-/* vwscanf — Έκδοση `wscanf` που δέχεται `va_list`. */
-#define διάβασε_ευρεία_va vwscanf
+/* vwscanf — Παραλλαγή της `wscanf` που δέχεται τα ορίσματα μέσω `va_list`. */
+#define διάβασε_ευρεία_με_λίστα_ορισμάτων vwscanf
 #define ευ_λ_διάβ vwscanf
+#define διάβασε_ευρεία_va vwscanf
 
-/* wprintf — Γράφει μορφοποιημένη wide-character έξοδο. */
+/* wprintf — Γράφει μορφοποιημένο κείμενο ευρέων χαρακτήρων στην τυπική έξοδο. */
 #define εμφάνισε_ευρεία wprintf
 #define ευ_εμφ wprintf
 
-/* wscanf — Διαβάζει μορφοποιημένη wide-character είσοδο. */
+/* wscanf — Διαβάζει μορφοποιημένο κείμενο ευρέων χαρακτήρων από την τυπική είσοδο. */
 #define διάβασε_ευρεία wscanf
 #define ευ_διάβ wscanf
 
-/* fwide — Εξετάζει ή ορίζει τον προσανατολισμό byte/wide ενός stream. */
+/* fwide — Ελέγχει τον προσανατολισμό μιας ροής ή προσπαθεί να τον καθορίσει. */
 #define προσανατολισμός_ευρείας_ροής fwide
 #define ευ_ροή fwide
 
-/* getwc — Διαβάζει έναν wide character από stream. */
+/* getwc — Διαβάζει έναν ευρύ χαρακτήρα από ροή. Μπορεί να υλοποιείται ως μακροεντολή. */
 #define διάβασε_ευρύ_χαρακτήρα_ροής getwc
 #define ευ_πάρεχ getwc
 
-/* putwc — Γράφει έναν wide character σε stream. */
+/* putwc — Γράφει έναν ευρύ χαρακτήρα σε ροή. Μπορεί να υλοποιείται ως μακροεντολή. */
 #define γράψε_ευρύ_χαρακτήρα_ροής putwc
 #define ευ_βάλεχ putwc
 
-/* ungetwc — Επιστρέφει έναν wide character στην είσοδο stream. */
+/* ungetwc — Επαναφέρει έναν ευρύ χαρακτήρα στη ροή ώστε να διαβαστεί ξανά. */
 #define επέστρεψε_ευρύ_χαρακτήρα_στη_ροή ungetwc
 #define ευ_επανχ ungetwc
 
-/* wcstof — Μετατρέπει wide string σε `float`. */
-#define ευρύ_κείμενο_σε_float wcstof
+/* wcstof — Μετατρέπει το αρχικό τμήμα μιας συμβολοσειράς ευρέων χαρακτήρων σε τιμή τύπου `float`. */
+#define ευρύ_κείμενο_σε_απλή_ακρίβεια wcstof
 #define ευ_κσε_α wcstof
+#define ευρύ_κείμενο_σε_float wcstof
 
-/* wcstold — Μετατρέπει wide string σε `long double`. */
-#define ευρύ_κείμενο_σε_μακρύ_double wcstold
+/* wcstold — Μετατρέπει το αρχικό τμήμα μιας συμβολοσειράς ευρέων χαρακτήρων σε τιμή τύπου `long double`. */
+#define ευρύ_κείμενο_σε_εκτεταμένη_ακρίβεια wcstold
 #define ευ_κσε_ε wcstold
+#define ευρύ_κείμενο_σε_μακρύ_double wcstold
 
-/* wcstoul — Μετατρέπει wide string σε `unsigned long`. */
+/* wcstoul — Μετατρέπει το αρχικό τμήμα μιας συμβολοσειράς ευρέων χαρακτήρων σε τιμή τύπου `unsigned long`. */
 #define ευρύ_κείμενο_σε_απρόσημο_μακρύ wcstoul
 #define ευ_κσε_αμ wcstoul
 
-/* wcstoull — Μετατρέπει wide string σε `unsigned long long`. */
+/* wcstoull — Μετατρέπει το αρχικό τμήμα μιας συμβολοσειράς ευρέων χαρακτήρων σε τιμή τύπου `unsigned long long`. */
 #define ευρύ_κείμενο_σε_απρόσημο_πολύ_μακρύ wcstoull
 #define ευ_κσε_αμμ wcstoull
 
-/* wcsncat — Προσθέτει έως n wide characters στο τέλος wide string. */
+/* wcsncat — Προσθέτει μέχρι το καθορισμένο πλήθος ευρέων χαρακτήρων στο τέλος της συμβολοσειράς και γράφει το τελικό μηδέν. */
 #define πρόσθεσε_ευρύ_κείμενο_περιορισμένα wcsncat
 #define ευ_έν_κν wcsncat
 
-/* wcscoll — Συγκρίνει wide strings σύμφωνα με το ενεργό locale. */
-#define σύγκρινε_ευρύ_κατά_locale wcscoll
+/* wcscoll — Συγκρίνει συμβολοσειρές ευρέων χαρακτήρων με τους κανόνες ταξινόμησης των τοπικών ρυθμίσεων. */
+#define σύγκρινε_ευρύ_κατά_τοπική_ρύθμιση wcscoll
 #define ευ_τοπ_συγκ wcscoll
+#define σύγκρινε_ευρύ_κατά_locale wcscoll
 
-/* wcsxfrm — Μετασχηματίζει wide string για locale-aware σύγκριση. */
-#define μετασχημάτισε_ευρύ_για_locale wcsxfrm
+/* wcsxfrm — Μετασχηματίζει συμβολοσειρά ευρέων χαρακτήρων για σύγκριση με βάση τις τοπικές ρυθμίσεις. */
+#define μετασχημάτισε_ευρύ_για_τοπική_ρύθμιση wcsxfrm
 #define ευ_μετ_συγκ wcsxfrm
+#define μετασχημάτισε_ευρύ_για_locale wcsxfrm
 
-/* wcsspn — Μετρά αρχικό τμήμα που αποτελείται μόνο από χαρακτήρες ενός συνόλου. */
+/* wcsspn — Μετρά πόσοι διαδοχικοί ευρείς χαρακτήρες από την αρχή της συμβολοσειράς ανήκουν στο επιτρεπόμενο σύνολο. */
 #define μήκος_αρχικού_συνόλου_ευρέος wcsspn
 #define ευ_μήκ_προθ wcsspn
 
-/* wcscspn — Μετρά αρχικό τμήμα χωρίς χαρακτήρες ενός συνόλου. */
+/* wcscspn — Μετρά τους αρχικούς ευρείς χαρακτήρες μέχρι να βρει χαρακτήρα του αποκλεισμένου συνόλου. */
 #define μήκος_αρχικού_εκτός_συνόλου_ευρέος wcscspn
 #define ευ_μήκ_εκτός wcscspn
 
-/* wcspbrk — Βρίσκει τον πρώτο wide character που ανήκει σε δοσμένο σύνολο. */
+/* wcspbrk — Βρίσκει τον πρώτο ευρύ χαρακτήρα που ανήκει στο δοσμένο σύνολο. */
 #define βρες_οποιονδήποτε_ευρύ_χαρακτήρα wcspbrk
 #define ευ_βρες_χσ wcspbrk
 
-/* wmemcpy — Αντιγράφει wide-character στοιχεία μεταξύ μη επικαλυπτόμενων περιοχών. */
+/* wmemcpy — Αντιγράφει στοιχεία τύπου `wchar_t` μεταξύ περιοχών που δεν επικαλύπτονται. */
 #define αντέγραψε_ευρεία_μνήμη wmemcpy
 #define ευ_αντ_μν wmemcpy
 
-/* wmemmove — Μετακινεί wide-character στοιχεία επιτρέποντας επικάλυψη. */
+/* wmemmove — Αντιγράφει στοιχεία τύπου `wchar_t` ακόμη και όταν οι περιοχές επικαλύπτονται. */
 #define μετακίνησε_ευρεία_μνήμη wmemmove
 #define ευ_μετ_μν wmemmove
 
-/* wmemcmp — Συγκρίνει wide-character arrays. */
+/* wmemcmp — Συγκρίνει δύο πίνακες ευρέων χαρακτήρων. */
 #define σύγκρινε_ευρεία_μνήμη wmemcmp
 #define ευ_συγκ_μν wmemcmp
 
-/* wmemchr — Βρίσκει wide character σε array δεδομένου μήκους. */
+/* wmemchr — Αναζητά μια τιμή σε καθορισμένο πλήθος στοιχείων τύπου `wchar_t`. */
 #define βρες_σε_ευρεία_μνήμη wmemchr
 #define ευ_βρες_μν wmemchr
 
-/* wmemset — Γεμίζει wide-character array με δεδομένη τιμή. */
+/* wmemset — Γεμίζει έναν πίνακα ευρέων χαρακτήρων με την καθορισμένη τιμή. */
 #define γέμισε_ευρεία_μνήμη wmemset
 #define ευ_γέμ_μν wmemset
 
-/* wcsftime — Μορφοποιεί ημερολογιακό χρόνο σε wide string. */
+/* wcsftime — Μορφοποιεί την ημερομηνία και την ώρα σε συμβολοσειρά ευρέων χαρακτήρων. */
 #define μορφοποίησε_χρόνο_σε_ευρύ wcsftime
 #define ευ_μορφ_χρ wcsftime
 
-/* btowc — Μετατρέπει single-byte character σε wide character όταν είναι έγκυρο. */
-#define byte_σε_ευρύ btowc
+/* btowc — Μετατρέπει έναν έγκυρο χαρακτήρα ενός μπάιτ σε ευρύ χαρακτήρα. */
+#define μπάιτ_σε_ευρύ btowc
 #define β_ευ btowc
+#define byte_σε_ευρύ btowc
 
-/* wctob — Μετατρέπει wide character σε single-byte character όταν είναι δυνατό. */
-#define ευρύ_σε_byte wctob
+/* wctob — Μετατρέπει έναν ευρύ χαρακτήρα σε χαρακτήρα ενός byte, αν γίνεται. */
+#define ευρύ_σε_μπάιτ wctob
 #define ευ_β wctob
+#define ευρύ_σε_byte wctob
 
-/* mbsinit — Ελέγχει αν ένα `mbstate_t` είναι στην αρχική κατάσταση. */
-#define είναι_αρχική_κατάσταση_πολυbyte mbsinit
+/* mbsinit — Ελέγχει αν το αντικείμενο κατάστασης μετατροπής βρίσκεται στην αρχική του κατάσταση. */
+#define είναι_αρχική_κατάσταση_πολυμπάιτης_μετατροπής mbsinit
 #define πβ_αρχ mbsinit
+#define είναι_αρχική_κατάσταση_πολυbyte mbsinit
 
-/* mbrlen — Υπολογίζει το μήκος της επόμενης multibyte ακολουθίας με state. */
-#define μήκος_επόμενου_πολυbyte mbrlen
+/* mbrlen — Βρίσκει το μήκος του επόμενου χαρακτήρα σε μπάιτ με βάση την κατάσταση μετατροπής. */
+#define μήκος_επόμενου_πολυμπάιτου_χαρακτήρα mbrlen
 #define μήκ_πβρ mbrlen
+#define μήκος_επόμενου_πολυbyte mbrlen
 
-/* wcsnlen — Μετρά wide string έως καθορισμένο μέγιστο αριθμό χαρακτήρων. */
+/* wcsnlen — Μετρά τα στοιχεία μιας συμβολοσειράς ευρέων χαρακτήρων μέχρι το καθορισμένο όριο. */
 #define μήκος_ευρέος_κειμένου_περιορισμένο wcsnlen
 #define ευ_μήκ_κν wcsnlen
 
-/* MB_UTF8 — Δηλώνει ότι η multibyte κωδικοποίηση έχει ιδιότητες UTF-8 όταν ορίζεται. */
+/* MB_UTF8 — Όταν ορίζεται, δηλώνει την αντίστοιχη ιδιότητα της κωδικοποίησης UTF-8 για χαρακτήρες πολλαπλών μπάιτ. */
+#define πολυμπάιτη_κωδικοποίηση_γιούνικοντ8 MB_UTF8
 #define πολυbyte_είναι_utf8 MB_UTF8
 
-/* MB_UTF16 — Δηλώνει ιδιότητες UTF-16 για multibyte encoding όταν ορίζεται. */
+/* MB_UTF16 — Όταν ορίζεται, δηλώνει την αντίστοιχη ιδιότητα της κωδικοποίησης UTF-16 για χαρακτήρες πολλαπλών μπάιτ. */
+#define πολυμπάιτη_κωδικοποίηση_γιούνικοντ16 MB_UTF16
 #define πολυbyte_είναι_utf16 MB_UTF16
 
-/* MB_UTF32 — Δηλώνει ιδιότητες UTF-32 για multibyte encoding όταν ορίζεται. */
+/* MB_UTF32 — Όταν ορίζεται, δηλώνει την αντίστοιχη ιδιότητα της κωδικοποίησης UTF-32 για χαρακτήρες πολλαπλών μπάιτ. */
+#define πολυμπάιτη_κωδικοποίηση_γιούνικοντ32 MB_UTF32
 #define πολυbyte_είναι_utf32 MB_UTF32
 
-/* WCHAR_UTF8 — Δηλώνει σχετική ιδιότητα UTF-8 για `wchar_t` όταν ορίζεται. */
+/* WCHAR_UTF8 — Όταν ορίζεται, δηλώνει την αντίστοιχη ιδιότητα της κωδικοποίησης UTF-8 για τον τύπο `wchar_t`. */
+#define ευρεία_κωδικοποίηση_γιούνικοντ8 WCHAR_UTF8
 #define ευρύς_είναι_utf8 WCHAR_UTF8
 
-/* WCHAR_UTF16 — Δηλώνει ότι `wchar_t` αντιστοιχεί στην UTF-16 ιδιότητα όταν ορίζεται. */
+/* WCHAR_UTF16 — Όταν ορίζεται, δηλώνει την αντίστοιχη ιδιότητα της κωδικοποίησης UTF-16 για τον τύπο `wchar_t`. */
+#define ευρεία_κωδικοποίηση_γιούνικοντ16 WCHAR_UTF16
 #define ευρύς_είναι_utf16 WCHAR_UTF16
 
-/* WCHAR_UTF32 — Δηλώνει ότι `wchar_t` αντιστοιχεί στην UTF-32 ιδιότητα όταν ορίζεται. */
+/* WCHAR_UTF32 — Όταν ορίζεται, δηλώνει την αντίστοιχη ιδιότητα της κωδικοποίησης UTF-32 για τον τύπο `wchar_t`. */
+#define ευρεία_κωδικοποίηση_γιούνικοντ32 WCHAR_UTF32
 #define ευρύς_είναι_utf32 WCHAR_UTF32
 
-/* __STDC_VERSION_WCHAR_H__ — Feature-test macro για την έκδοση του `<wchar.h>`. */
+/* __STDC_VERSION_WCHAR_H__ — Δηλώνει την έκδοση της κεφαλίδας `<wchar.h>` που παρέχει η υλοποίηση. */
+#define έκδοση_κεφαλίδας_ευρέων_χαρακτήρων __STDC_VERSION_WCHAR_H__
 #define έκδοση_wchar __STDC_VERSION_WCHAR_H__
 
 #endif /* ELLINIKA_C_ELLINIKA_WCHAR_H */

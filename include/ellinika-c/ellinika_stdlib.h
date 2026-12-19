@@ -12,36 +12,40 @@
 #define ταξινόμησε qsort
 #define ταξ qsort
 
-/* atof — Μετατρέπει C string σε `double` χωρίς αξιόπιστη αναφορά σφάλματος. */
+/* atof — Μετατρέπει συμβολοσειρά της C σε `double` χωρίς αξιόπιστη αναφορά σφάλματος. */
 #define κείμενο_σε_πραγματικό_απλά atof
 #define κ_πρ atof
 
-/* atoi — Μετατρέπει C string σε `int` χωρίς αξιόπιστη αναφορά σφάλματος. */
+/* atoi — Μετατρέπει συμβολοσειρά της C σε `int` χωρίς αξιόπιστη αναφορά σφάλματος. */
 #define κείμενο_σε_ακέραιο_απλά atoi
 #define κ_ακ atoi
 
-/* atol — Μετατρέπει C string σε `long` χωρίς αξιόπιστη αναφορά σφάλματος. */
+/* atol — Μετατρέπει συμβολοσειρά της C σε `long` χωρίς αξιόπιστη αναφορά σφάλματος. */
 #define κείμενο_σε_μακρύ_απλά atol
 #define κ_μακ atol
 
-/* atoll — Μετατρέπει C string σε `long long` χωρίς αξιόπιστη αναφορά σφάλματος. */
+/* atoll — Μετατρέπει συμβολοσειρά της C σε `long long` χωρίς αξιόπιστη αναφορά σφάλματος. */
 #define κείμενο_σε_πολύ_μακρύ_απλά atoll
 #define κ_μμακ atoll
 
-/* MB_CUR_MAX — Μέγιστο πλήθος bytes ενός multibyte χαρακτήρα στο τρέχον locale. */
+/* MB_CUR_MAX — Μέγιστο πλήθος μπάιτ ενός χαρακτήρα στην τρέχουσα τοπική ρύθμιση. */
+#define μέγιστο_μήκος_πολυμπάιτου_στην_τρέχουσα_τοπική_ρύθμιση MB_CUR_MAX
 #define μέγιστο_multibyte_τρέχοντος_locale MB_CUR_MAX
 
-/* mblen — Εξετάζει μήκος της επόμενης multibyte ακολουθίας στην τρέχουσα locale. */
-#define μήκος_πολυbyte_χαρακτήρα mblen
+/* mblen — Υπολογίζει το μήκος σε μπάιτ του επόμενου χαρακτήρα στην τρέχουσα κωδικοποίηση. */
+#define μήκος_πολυμπάιτου_χαρακτήρα mblen
 #define μήκ_πβ mblen
+#define μήκος_πολυbyte_χαρακτήρα mblen
 
-/* mbstowcs — Μετατρέπει multibyte string σε wide-character string. */
-#define πολυbyte_κείμενο_σε_ευρύ mbstowcs
+/* mbstowcs — Μετατρέπει συμβολοσειρά πολλαπλών μπάιτ σε συμβολοσειρά ευρέων χαρακτήρων. */
+#define πολυμπάιτο_κείμενο_σε_ευρύ mbstowcs
 #define πβ_ευκ mbstowcs
+#define πολυbyte_κείμενο_σε_ευρύ mbstowcs
 
-/* mbtowc — Μετατρέπει μία multibyte ακολουθία σε wide character. */
-#define πολυbyte_σε_ευρύ mbtowc
+/* mbtowc — Μετατρέπει μια ακολουθία από μπάιτ σε ευρύ χαρακτήρα. */
+#define πολυμπάιτο_σε_ευρύ mbtowc
 #define πβ_ευ mbtowc
+#define πολυbyte_σε_ευρύ mbtowc
 
 /* strfromd — Μετατρέπει `double` σε byte string με περιορισμένη printf-like μορφή. */
 #define μορφοποίησε_διπλό strfromd
@@ -59,9 +63,10 @@
 #define κείμενο_σε_διπλό strtod
 #define κσε_δ strtod
 
-/* strtof — Μετατρέπει C string σε `float` και επιτρέπει έλεγχο του σημείου όπου σταμάτησε η μετατροπή. */
-#define κείμενο_σε_float strtof
+/* strtof — Μετατρέπει την αρχή μιας συμβολοσειράς σε τιμή τύπου `float` και μπορεί να δείξει πού σταμάτησε η μετατροπή. */
+#define κείμενο_σε_απλή_ακρίβεια strtof
 #define κσε_α strtof
+#define κείμενο_σε_float strtof
 
 /* strtol — Μετατρέπει κείμενο σε `long` με έλεγχο βάσης και θέσης λήξης. */
 #define κείμενο_σε_μακρύ strtol
@@ -83,13 +88,15 @@
 #define κείμενο_σε_απρόσημο_πολύ_μακρύ strtoull
 #define κσε_αμμ strtoull
 
-/* wcstombs — Μετατρέπει wide-character string σε multibyte string. */
-#define ευρύ_κείμενο_σε_πολυbyte wcstombs
+/* wcstombs — Μετατρέπει συμβολοσειρά ευρέων χαρακτήρων σε συμβολοσειρά πολλαπλών μπάιτ. */
+#define ευρύ_κείμενο_σε_πολυμπάιτο wcstombs
 #define ευκ_πβ wcstombs
+#define ευρύ_κείμενο_σε_πολυbyte wcstombs
 
-/* wctomb — Μετατρέπει wide character σε multibyte ακολουθία. */
-#define ευρύ_σε_πολυbyte wctomb
+/* wctomb — Μετατρέπει έναν ευρύ χαρακτήρα σε ακολουθία από μπάιτ. */
+#define ευρύ_σε_πολυμπάιτο wctomb
 #define ευ_πβ wctomb
+#define ευρύ_σε_πολυbyte wctomb
 
 /* abs — Υπολογίζει την απόλυτη τιμή ενός int όταν το αποτέλεσμα χωρά στον τύπο. */
 #define απόλυτο abs
@@ -147,7 +154,7 @@
 #define αποδέσμευσε_με_μέγεθος free_sized
 #define αποδ_μεγ free_sized
 
-/* malloc — Δεσμεύει ακατέργαστη δυναμική μνήμη συγκεκριμένου αριθμού bytes. */
+/* malloc — Δεσμεύει ένα τμήμα μνήμης χωρίς να αρχικοποιεί το περιεχόμενό του. */
 #define δέσμευσε malloc
 #define δέσμ malloc
 
@@ -208,7 +215,8 @@
 #define όρισε_σπόρο srand
 #define σπ_τυχ srand
 
-/* __STDC_VERSION_STDLIB_H__ — Version macro του C23 header `<stdlib.h>`. */
+/* __STDC_VERSION_STDLIB_H__ — Δηλώνει την έκδοση της κεφαλίδας `<stdlib.h>` που παρέχει η υλοποίηση. */
+#define έκδοση_κεφαλίδας_τυπικών_βοηθημάτων __STDC_VERSION_STDLIB_H__
 #define έκδοση_προτύπου_stdlib __STDC_VERSION_STDLIB_H__
 
 #endif /* ELLINIKA_C_ELLINIKA_STDLIB_H */

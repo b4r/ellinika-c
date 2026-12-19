@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0 — Greek names and release version checks
+
+- Added 258 all-Greek spellings and seven bitwise abbreviations, preserving all 2,688 earlier aliases. Six additional reference-only terms now have all-Greek names.
+- Updated the bilingual reference, bitwise examples, search, translation and editor support. Header generation now stages files before replacement.
+- Unified the version shown by the executable, offline manuals and editor packages. Numbered GitHub release tags must agree with the catalog, including any prerelease suffix.
+
+## 1.0.0 — Published GitHub baseline
+
+The project owner published this version on GitHub. Earlier source snapshots
+still displayed 0.25.0. Their original test records and historical versions
+are preserved below and in the archived status and validation files.
+
 ## 0.25.0 — Historical C profiles + pre-C99 Greek source bridge
 
 - Added shared first-class profiles for K&R, C89, C90, C95, C99, C11, C17 and C23; C2y is explicitly draft/work-in-progress.

@@ -1,4 +1,4 @@
-# Ελληνικά-C — Current status
+# Ελληνικά-C — Archived status
 
 **Version target:** 0.25.0
 **Date:** 2026-09-02

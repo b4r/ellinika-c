@@ -1,7 +1,7 @@
 # Ελληνικά-C Vim / Neovim support
 
 Generated from the same `docs/catalog.json` that drives the Ελληνικά-C reference.
-This package contains 2,397 usable Greek aliases and deliberately reuses
+This package contains 2,953 usable Greek aliases and deliberately reuses
 Vim's normal C syntax/indentation before layering Greek vocabulary on top.
 
 ## Install with Ελληνικά-C

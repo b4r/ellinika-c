@@ -4,6 +4,6 @@
 #include <stdio.h>
 ακέραιος κύρια(κενό) {
     unsigned long value = (unsigned long)(8);
-    εμφάνισε("%llu\n", (unsigned long long)έχει_ένα_bit_απρόσημου_μακρού(value));
+    εμφάνισε("%llu\n", (unsigned long long)έχει_ένα_μπιτ_απρόσημου_μακρού(value));
     επέστρεψε 0;
 }

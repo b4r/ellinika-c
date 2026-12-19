@@ -1,6 +1,6 @@
 # Ελληνικά-C bilingual executable examples / Δίγλωσσα εκτελέσιμα παραδείγματα
 
-These examples were generated using the *existing* catalog's Greek aliases from the recovered v0.25.0 source. Each `*-el.c` program uses Ελληνικά-C and the standard C counterpart is `*-c.c`. The examples are supplied as educational documentation; they do not change C semantics or alias definitions.
+These examples use the Greek names in `docs/catalog.json`. Each `*-el.c` program uses Ελληνικά-C and the standard C counterpart is `*-c.c`. The examples are supplied as educational documentation; they do not change C semantics or alias definitions.
 
 **Build conventional C:** `cc -std=c17 -Wall -Wextra -Wpedantic 10-printf-c.c -o /tmp/printf-c`
 

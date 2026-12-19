@@ -18,12 +18,14 @@
 
 /* va_list — Τύπος κατάστασης για διάσχιση μεταβλητών ορισμάτων. */
 #define λίστα_μεταβλητών_ορισμάτων va_list
+#define λιστ_ορ va_list
 
 /* va_start — Αρχικοποιεί `va_list` για ανάγνωση variadic arguments. */
 #define έναρξη_μεταβλητών_ορισμάτων va_start
 #define λ_αρχ va_start
 
-/* __STDC_VERSION_STDARG_H__ — Δηλώνει την έκδοση C23 της διεπαφής <stdarg.h> όταν το header την υποστηρίζει. */
+/* __STDC_VERSION_STDARG_H__ — Δηλώνει την έκδοση της κεφαλίδας `<stdarg.h>` που παρέχει η υλοποίηση. */
+#define έκδοση_κεφαλίδας_μεταβλητών_ορισμάτων __STDC_VERSION_STDARG_H__
 #define έκδοση_προτύπου_stdarg __STDC_VERSION_STDARG_H__
 
 #endif /* ELLINIKA_C_ELLINIKA_STDARG_H */

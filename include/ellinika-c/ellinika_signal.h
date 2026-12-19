@@ -10,6 +10,7 @@
 
 /* sig_atomic_t — Ακέραιος τύπος που μπορεί να προσπελαστεί ατομικά από signal handler. */
 #define ατομικός_τύπος_σήματος sig_atomic_t
+#define ση_ατ sig_atomic_t
 
 /* SIG_DFL — Ειδική τιμή για default signal handling. */
 #define προεπιλεγμένος_χειριστής_σήματος SIG_DFL

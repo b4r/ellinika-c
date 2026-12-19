@@ -17,11 +17,14 @@
 
 /* nullptr_t — Τύπος του C23 `nullptr`. */
 #define τύπος_ουδένα nullptr_t
+#define τυπ_κενδ nullptr_t
 
 /* max_align_t — Τύπος με απαίτηση στοίχισης τουλάχιστον τόσο αυστηρή όσο κάθε scalar type. */
 #define τύπος_μέγιστης_στοίχισης max_align_t
+#define μεγ_στοιχ max_align_t
 
-/* __STDC_VERSION_STDDEF_H__ — Feature-test macro έκδοσης του `<stddef.h>` στην C23. */
+/* __STDC_VERSION_STDDEF_H__ — Δηλώνει την έκδοση της κεφαλίδας `<stddef.h>` που παρέχει η υλοποίηση. */
+#define έκδοση_κεφαλίδας_βασικών_ορισμών __STDC_VERSION_STDDEF_H__
 #define έκδοση_stddef __STDC_VERSION_STDDEF_H__
 
 /* offsetof — Υπολογίζει τη μετατόπιση byte ενός μέλους μέσα σε struct/union type. */

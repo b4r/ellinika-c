@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import html, json, pathlib, re, subprocess, sys
+import html, json, pathlib, re, subprocess, sys, tempfile
 from collections import Counter, defaultdict
 
 from vocabulary import validate_shorts, spellings
+from project_version import project_version
 from manual_model import sections, english_summary, slug
 from standard_profiles import PROFILES, STANDARD_KEYS, PROFILE_BY_KEY, profile_label
 
@@ -1083,6 +1084,7 @@ def validate_diagnostics(diag):
 
 def validate_catalog(data):
     """Fail the maintainer build on ambiguous generated reference keys."""
+    project_version(data)
     validate_shorts(data['entries'])
     paths = [slug(e).casefold() for e in data['entries']]
     if len(set(paths)) != len(paths):
@@ -1125,8 +1127,23 @@ def emit_alias_lines(entries):
 
 def generate_headers(data):
     inc=ROOT/'include'/'ellinika-c'; inc.mkdir(parents=True, exist_ok=True)
-    # Remove stale generated wrappers while retaining directory itself.
-    for p in inc.glob('*.h'): p.unlink()
+    # Stage beside the destination so each replacement stays on one filesystem.
+    # Readers compiling against the previous headers never see a missing or
+    # truncated file. Unchanged headers retain their timestamps.
+    with tempfile.TemporaryDirectory(dir=inc.parent) as tmp:
+        staged = pathlib.Path(tmp)
+        write_headers(data, staged)
+        names = {p.name for p in staged.iterdir()}
+        for name in sorted(names, key=lambda n: n in ('ellinika.h', 'ελληνικά.h')):
+            source, target = staged/name, inc/name
+            if not target.is_file() or source.read_bytes() != target.read_bytes():
+                source.replace(target)
+        for old in inc.glob('ellinika_*.h'):
+            if old.name not in names and '/* Generated Ελληνικά-C aliases for <'.encode('utf-8') in old.read_bytes():
+                old.unlink(missing_ok=True)
+
+
+def write_headers(data, inc):
     entries=data['entries']
 
     core=[e for e in entries if aliasable(e) and not e.get('header')]
@@ -1239,16 +1256,16 @@ def nav(data, rel=''):
           f'<a href="{rel}community.html">Community notes</a>',
           f'<a href="{rel}editor.html">Editors</a>',
           f'<a href="{rel}project.html">Project state</a>',
-          f'<a href="{rel}progress.html">Πρόοδος προς 1.0</a>',
+          f'<a href="{rel}progress.html">Πρόοδος έργου</a>',
           f'<a href="{rel}language.html">Γλώσσα & έννοιες</a>',
           f'<a href="{rel}library.html">Τυπική βιβλιοθήκη</a>',
           f'<a href="{rel}headers.html">Headers</a>',
           f'<a href="{rel}coverage.html">Κάλυψη</a>',
           f'<a href="{rel}search.html">Αναζήτηση <kbd>/</kbd></a>',
           '<div class="nav-heading">Πυρήνας</div>']
-    for k in core_keys: rows.append(f'<a href="{rel}index.html#{esc(k)}">{esc(cats[k])}</a>')
+    for k in core_keys: rows.append(f'<a href="{rel}legacy.html#{esc(k)}">{esc(cats[k])}</a>')
     rows.append('<div class="nav-heading">Βιβλιοθήκη</div>')
-    for k in lib_keys: rows.append(f'<a href="{rel}index.html#{esc(k)}">{esc(cats[k])}</a>')
+    for k in lib_keys: rows.append(f'<a href="{rel}legacy.html#{esc(k)}">{esc(cats[k])}</a>')
     return '\n'.join(rows)
 
 def page_shell(title, body, data, rel='', toc='', target=''):
@@ -1261,7 +1278,7 @@ def page_shell(title, body, data, rel='', toc='', target=''):
 <link rel="stylesheet" href="{rel}style.css"></head>
 <body{target_attr}><header class="top"><a class="top-brand" href="{rel}index.html">Ελληνικά-C <small>manual</small></a><span class="top-tagline">Ελληνική ορολογία · πραγματικό ISO C</span><div class="top-actions"><a class="top-search" href="{rel}search.html">Αναζήτηση <kbd>/</kbd></a><label class="theme-control">Θέμα <select id="theme-select" aria-label="Θέμα εμφάνισης"><option value="system">Σύστημα</option><option value="light">Φωτεινό</option><option value="dark">Σκοτεινό</option></select></label></div></header>
 <div class="layout"><aside>{nav(data,rel)}</aside><main>{body}</main>{toc_html}</div>
-<footer>Ελληνικά-C · πρωτότυπη εκπαιδευτική τεκμηρίωση · η σημασιολογία, το ABI και η undefined behavior παραμένουν της C.</footer>
+<footer>Ελληνικά-C {esc(data['project']['version'])} · πρωτότυπη εκπαιδευτική τεκμηρίωση · η σημασιολογία, το ABI και η undefined behavior παραμένουν της C.</footer>
 <script src="{rel}search-index.js"></script><script src="{rel}community-data.js"></script><script src="{rel}search.js"></script><script src="{rel}theme.js"></script><script src="{rel}community.js"></script></body></html>'''
 
 def badge(text, cls=''):
@@ -1285,7 +1302,7 @@ def generate_site(data):
     hdrdir.mkdir(parents=True,exist_ok=True)
     entries=data['entries']; cats=data['categories']; cov=coverage(data); diag=load_diagnostics(); validate_diagnostics(diag)
     aliases=sum(aliasable(e) for e in entries); docs_only=len(entries)-aliases
-    aliases+=sum(bool(e.get('short')) for e in entries)
+    aliases=sum(1 for e in entries for name in spellings(e))
     headers=len({e.get('header') for e in entries if e.get('header')})
 
     hero=f'''<section class="hero"><p class="eyebrow">OFFLINE C REFERENCE</p><h1>Ελληνικά-C</h1><p class="lead">Μάθε και γράψε πραγματικό C με ελληνική ορολογία. Κάθε λήμμα κρατά ορατό το κανονικό όνομα της C ώστε η μετάβαση στην αγγλική τεκμηρίωση να είναι άμεση.</p>
@@ -1297,7 +1314,7 @@ def generate_site(data):
         subset=[e for e in entries if e['category']==key]
         if subset: sections.append(section(key,label,'<div class="cards">'+''.join(entry_card(e) for e in subset)+'</div>'))
     editions='<section class="notice"><strong>Manual editions / Εκδόσεις εγχειριδίου:</strong> <a href="en/index.html" lang="en">English</a> · <a href="el/index.html" lang="el">Ελληνικά</a></section>'
-    (site/'index.html').write_text(page_shell('Αναφορά',editions+hero+notice+''.join(sections),data),encoding='utf-8')
+    (site/'legacy.html').write_text(page_shell('Αναφορά',editions+hero+notice+''.join(sections),data),encoding='utf-8')
 
     core=[e for e in entries if not e['category'].startswith('library/')]
     groups=[]
@@ -1315,6 +1332,7 @@ def generate_site(data):
         return f'<section id="{sid}" class="lesson"><h2>{esc(title)}</h2>{body_html}</section>'
     learn='''<p class="eyebrow">LEARN C</p><h1>Μάθε C μέσα από τα Ελληνικά-C</h1>
 <p class="lead">Η ενότητα αυτή εξηγεί πρώτα την ιδέα και μετά δείχνει τη σύνταξη. Το κανονικό όνομα της C παραμένει πάντα ορατό στις σελίδες αναφοράς, ώστε να μαθαίνεις μία γλώσσα — όχι δύο ασύνδετες διαλέκτους.</p>
+<p><a href="el/learn.html#first">Μαθήματα με αναλυτικά παραδείγματα</a> · <a href="en/learn.html#first" lang="en">Step-by-step lessons in English</a></p>
 <section class="notice"><strong>Προτεινόμενη σειρά:</strong> τιμές και τύποι → έλεγχος ροής → συναρτήσεις → pointers/μνήμη → δομές → strings/bytes → σφάλματα και undefined behavior.</section>'''
     learn += lesson('first','1. Πρώτο πρόγραμμα',r'''<p>Κάθε κανονικό C πρόγραμμα έχει σημείο εισόδου. Στο Ελληνικά-C το <code>κύρια</code> αντιστοιχεί στο <code>main</code>, ενώ <code>ακέραιος</code> είναι το πραγματικό C <code>int</code>.</p>
 <pre class="example"><code>#include &lt;ellinika-c/ελληνικά.h&gt;
@@ -1377,7 +1395,7 @@ def generate_site(data):
 <pre class="example"><code>διπλός x = 1.0;
 διπλός επόμενο = επόμενος_προς(x, 2.0);
 
-εμφάνισε("epsilon = %.17g\n", έψιλον_double);
+εμφάνισε("epsilon = %.17g\n", έψιλον_διπλής_ακρίβειας);
 εμφάνισε("next = %.17g\n", επόμενο);</code></pre>
 <p>Το <code>DBL_EPSILON</code> περιγράφει το βήμα γύρω από το 1, όχι ένα παγκόσμιο tolerance. Τα <code>nextafter</code>/<code>nextup</code> σε βοηθούν να δεις τις πραγματικές γειτονικές αναπαραστάσιμες τιμές.</p>
 <p>Το C23 προσθέτει families όπως <code>roundeven</code>, <code>fromfp</code>, τις συναρτήσεις σε μονάδες π (<code>sinpi</code>, <code>acospi</code> κ.ά.) και mixed-precision operations. Το Ελληνικά-C τις τεκμηριώνει αλλά δεν υποθέτει ότι η τοπική libc τις έχει ήδη υλοποιήσει.</p>
@@ -1395,7 +1413,7 @@ def generate_site(data):
 <p>Η <code>σειρά_χαλαρή</code> εγγυάται atomicity για την ίδια πράξη, όχι γενική ordering άλλων φορτώσεων/αποθηκεύσεων. Για concurrent algorithms διάβαζε πάντα τη σελίδα της συγκεκριμένης memory order πριν τη χρησιμοποιήσεις.</p>''')
     learn += lesson('bits','13. C23 bits και ελεγμένη ακέραια αριθμητική',r'''<p>Το C23 προσθέτει το <code>&lt;stdbit.h&gt;</code> για portable bit operations και το <code>&lt;stdckdint.h&gt;</code> για αριθμητική που αναφέρει overflow αντί να σε αναγκάζει να το ανακαλύψεις μετά.</p>
 <pre class="example"><code>απρόσημος ακέραιος x = 0x2D;
-εμφάνισε("ones = %u\n", πλήθος_μονάδων_bit(x));
+εμφάνισε("ones = %u\n", πλήθος_μονάδων_μπιτ(x));
 
 ακέραιος αποτέλεσμα;
 λογικός υπερχείλιση = ελεγχόμενη_πρόσθεση(&amp;αποτέλεσμα, a, b);</code></pre>
@@ -1415,7 +1433,7 @@ long double ρβ = ρίζα(β);    /* επιλέγει sqrtl */</code></pre>
 <p>Το linter ελέγχει UTF-8, NFC normalization, ανάμιξη Ελληνικών/Λατινικών/Κυριλλικών, επιλεγμένα οπτικά confusables, bidi controls, zero-width/format characters και Unicode punctuation που μοιάζει με C syntax.</p>
 <div class="warning"><strong>Δεν αλλάζει το source.</strong> Το linter αναφέρει το πρόβλημα και, όπου μπορεί, προτείνει NFC γραφή. Η απόφαση παραμένει στον προγραμματιστή.</div>
 <p>Η Unicode Annex #31 προτείνει normalization για identifiers· για case-sensitive γλώσσες το NFC είναι η συνήθης κατάλληλη μορφή. Η UTS #39 ορίζει μηχανισμούς για mixed-script/confusable detection. Το Ελληνικά-C χρησιμοποιεί πλήρη NFC normalization tables αλλά το confusable subset είναι σκόπιμα συντηρητικό και εστιασμένο σε Greek/Latin/Cyrillic hazards, όχι πλήρης UTS #39 implementation.</p>
-<p>Τα επίσημα Ελληνικά-C aliases θεωρούνται trusted vocabulary ακόμη όταν περιέχουν καθιερωμένο διεθνή τεχνικό όρο όπως <code>bit</code> ή <code>float</code>. Τα δικά σου mixed-script identifiers εξακολουθούν να επισημαίνονται.</p>''')
+<p>Γράψε τα ελληνικά ονόματα με ελληνικά γράμματα. Ο έλεγχος δέχεται και τις καταγεγραμμένες παλαιότερες γραφές για συμβατότητα.</p>''')
     learn += lesson('diagnostics','16. Compiler diagnostics: διάβασε πρώτα το πραγματικό μήνυμα',r'''<p>Το Ελληνικά-C δεν κρύβει τα diagnostics του GCC/Clang/MSVC. Όταν το <code>compile</code> αναγνωρίζει ένα συνηθισμένο error ή warning, εμφανίζει πρώτα αυτούσιο το μήνυμα του compiler και μετά ξεχωριστή ελληνική επεξήγηση με stable <code>ELDxxx</code> rule ID.</p>
 <pre class="example"><code>ellinika-c compile πρόγραμμα.c -o πρόγραμμα
 # μόνο το raw compiler output:
@@ -1551,7 +1569,7 @@ ellinika-c lint --rules</code></pre>
 <h2>Γιατί NFC;</h2><p>Η Unicode Annex #31 εξηγεί ότι normalization αποφεύγει identifiers που φαίνονται ισοδύναμα αλλά συγκρίνονται διαφορετικά. Σε case-sensitive identifier systems το NFC είναι η συνήθης επιλογή. Το Ελληνικά-C δεν κάνει αυτόματη διόρθωση: αναφέρει τη διαφορά και δείχνει την προτεινόμενη γραφή.</p>
 <h2>Mixed scripts και confusables</h2><p>Η Unicode UTS #39 διακρίνει mixed-script και whole-script confusables. Το Ελληνικά-C ανιχνεύει mixing Greek/Latin/Cyrillic και ένα συντηρητικό σύνολο ιδιαίτερα ορατών lookalikes. <strong>Δεν ισχυρίζεται πλήρη UTS #39 confusable conformance.</strong> Αυτό κρατά τα warnings κατανοητά και αποφεύγει να παρουσιάσει μια μερική skeleton table ως κάτι πληρέστερο.</p>
 <h2>Exit status</h2><p>Καθαρό source επιστρέφει 0. Findings επιστρέφουν 1. I/O/usage failure επιστρέφει 2. Με <code>--warnings-ok</code> τα warnings εξακολουθούν να εμφανίζονται αλλά δεν αποτυγχάνει η εντολή, εκτός αν υπάρχει error.</p>
-<h2>Επίσημο vocabulary</h2><p>Τα γνωστά aliases του Ελληνικά-C είναι trusted από τον mixed-script έλεγχο. Αυτό είναι σημαντικό για ήδη καθιερωμένες ονομασίες όπως <code>πλάτος_bit</code>. Η επιλογή αυτή δεν εμποδίζει μελλοντικό γλωσσικό audit του vocabulary· απλώς το source linter δεν κατηγορεί τον χρήστη για ορθογραφία που το ίδιο το project του έδωσε.</p>'''
+<h2>Ελληνικές γραφές</h2><p>Προτίμησε το <code>πλάτος_μπιτ</code> ή το <code>δυφ_πλ</code>. Ο έλεγχος δέχεται και την ακριβή παλαιότερη γραφή για συμβατότητα. Εξακολουθεί να επισημαίνει την ανάμειξη αλφαβήτων σε δικά σου ονόματα.</p>'''
     (site/'lint.html').write_text(page_shell('Unicode lint',lint_body,data),encoding='utf-8')
 
     diag_sections=[]
@@ -1620,15 +1638,15 @@ ellinika-c docs trust clear</code></pre>
 <h2>Αρχεία συνέχειας</h2><table><tr><th>Αρχείο</th><th>Ρόλος</th></tr>
 <tr><td><code>START-HERE.txt</code></td><td>Συνοπτικός οδηγός για τη συντήρηση του έργου.</td></tr>
 <tr><td><code>PHILOSOPHY.md</code></td><td>Γιατί υπάρχει το project και ποιοι κανόνες καθοδηγούν τις αποφάσεις.</td></tr>
-<tr><td><code>STATUS.md</code></td><td>Τι δουλεύει τώρα και ποιοι περιορισμοί παραμένουν.</td></tr>
+<tr><td><code>PROGRESS.md</code></td><td>Τρέχουσα κατάσταση, δοκιμές και περιορισμοί.</td></tr>
 <tr><td><code>ROADMAP.md</code></td><td>Τι ακολουθεί, με προτεραιότητες και λόγους.</td></tr>
 <tr><td><code>DECISIONS.md</code></td><td>Σημαντικές αρχιτεκτονικές/γλωσσικές αποφάσεις και rationale.</td></tr>
-<tr><td><code>TESTING.md</code> / <code>TEST-RESULTS.md</code></td><td>Regression policy, validation και τελευταία καταγεγραμμένα αποτελέσματα.</td></tr>
+<tr><td><code>TESTING.md</code> / <code>TEST-RESULTS.md</code></td><td>Μεθοδολογία δοκιμών και παλαιότερα αποτελέσματα.</td></tr>
 <tr><td><code>TERMINOLOGY.md</code></td><td>Αποφάσεις για ελληνικούς όρους και γιατί επιλέχθηκαν.</td></tr>
 <tr><td><code>COVERAGE.md</code></td><td>Machine-audited coverage και ερμηνεία των ποσοστών.</td></tr></table>'''
     (site/'project.html').write_text(page_shell('Project state', project_body, data), encoding='utf-8')
     progress_text=(ROOT/'PROGRESS.md').read_text(encoding='utf-8') if (ROOT/'PROGRESS.md').is_file() else ''
-    progress_body='<p class="eyebrow">ROAD TO 1.0</p><h1>Πρόοδος project</h1><p class="lead">Κάλυψη τεκμηρίωσης, δοκιμές και εκκρεμότητες πριν την έκδοση.</p><pre><code>'+esc(progress_text)+'</code></pre>'
+    progress_body='<p class="eyebrow">PROJECT STATUS</p><h1>Πρόοδος έργου</h1><p class="lead">Κάλυψη τεκμηρίωσης, δοκιμές και εκκρεμότητες του έργου.</p><pre><code>'+esc(progress_text)+'</code></pre>'
     (site/'progress.html').write_text(page_shell('Πρόοδος',progress_body,data),encoding='utf-8')
     platform_text=(ROOT/'PLATFORM-STATUS.md').read_text(encoding='utf-8') if (ROOT/'PLATFORM-STATUS.md').is_file() else ''
     platform_body='<p class="eyebrow">NATIVE EVIDENCE</p><h1>Platform validation</h1><p class="lead">Validated σημαίνει build + execution πάνω στο πραγματικό target, όχι απλώς cross-target compiler detection.</p><section class="notice"><strong>Dependency-free baseline validation (v0.21+):</strong><pre><code>ellinika-c platform validate --output PLATFORM-VALIDATION.json --text PLATFORM-VALIDATION.txt\nellinika-c πλατφόρμα επικύρωση --έξοδος PLATFORM-VALIDATION.json --κείμενο PLATFORM-VALIDATION.txt</code></pre>Το exact native binary κάνει hash τον εαυτό του και τρέχει το baseline smoke matrix χωρίς να απαιτεί Python στο target.</section><section><h2>Portable validation kit</h2><pre><code>ellinika-c platform kit ./validation-kit\nellinika-c πλατφόρμα κιτ ./validation-kit</code></pre><p>Τα shell/PowerShell launchers καλούν τον built-in validator. Το bundled Python harness παραμένει προαιρετικό independent maintainer cross-check.</p></section><pre><code>'+esc(platform_text)+'</code></pre>'
@@ -1663,7 +1681,7 @@ ellinika-c editor all ./all-editors</code></pre>
 <h2>TextMate</h2><p>Το generated <code>Ellinika-C.tmbundle</code> περιέχει εννέα plist grammars κάτω από <code>source.c.*</code>, ώστε τα συνηθισμένα C scope selectors να παραμένουν σχετικά. Τα dedicated Ελληνικά-C filenames ενεργοποιούν το C23 profile· K&R/C89/C90/C95/C99/C11/C17/C2y επιλέγονται χειροκίνητα.</p>
 <h2>Runtime evidence</h2><pre><code>ellinika-c editor test all
 ellinika-c editor test vim
-ellinika-c editor test nvim</code></pre><p>Το binary-side runtime test αφορά σήμερα Vim-family editors. Η v0.25 release suite κάνει parser/structure/export/regex validation για Kate, VS Code, Sublime και TextMate, αλλά δεν ονομάζει GUI editor runtime PASS χωρίς να έχει εκτελεστεί ο πραγματικός editor.</p>
+ellinika-c editor test nvim</code></pre><p>Το εκτελέσιμο ελέγχει τη λειτουργία του Vim και του Neovim. Για τα Kate, VS Code, Sublime Text και TextMate οι αυτοματοποιημένες δοκιμές ελέγχουν τη δομή και τους κανόνες των πακέτων. Η λειτουργία τους μέσα σε κάθε εφαρμογή απαιτεί ξεχωριστή δοκιμή.</p>
 <section class="warning subtle"><strong>Evidence rule:</strong> generated + structurally validated δεν σημαίνει native editor runtime validated. Στο τρέχον Linux host, Vim 9.1 έχει πραγματικό runtime evidence· Neovim και τα νέα GUI targets παραμένουν ξεχωριστό feedback/evidence track μέχρι να εκτελεστούν.</section>'''
     (site/'editor.html').write_text(page_shell('Editor syntax ecosystem',editor_body,data),encoding='utf-8')
 
@@ -1857,6 +1875,8 @@ ellinika-c editor test nvim</code></pre><p>Το binary-side runtime test αφο�
                 ('<p><strong>EN:</strong> '+inline(e.get('exercises_en',''))+'</p>' if e.get('exercises_en') else ''))
         if e.get('portability_el') or e.get('portability_en'): content+=addsec('Portability / Φορητότητα', ''.join(f'<p lang="{lang}">{inline(e.get("portability_"+lang,""))}</p>' for lang in ('el','en') if e.get('portability_'+lang)))
         aliases=e.get('c_aliases') or []
+        if e.get('legacy_greek'):
+            content+=addsec('Παλαιότερη γραφή', '<code>'+esc(e['legacy_greek'])+'</code>')
         if e.get('short'):
             content+=addsec('Σύντομη γραφή',f'<pre><code>#define {esc(e["short"])} {esc(e["c"])}</code></pre>')
         if aliasable(e):
@@ -1869,17 +1889,16 @@ ellinika-c editor test nvim</code></pre><p>Το binary-side runtime test αφο�
         toc=''.join(f'<a href="#{sid}">{esc(label)}</a>' for sid,label in ids) + '<a href="#community">Community / local</a>'
         alias_badge=badge('alias διαθέσιμο','alias') if aliasable(e) else badge('τεκμηρίωση μόνο','doc')
         alt_c=''.join(f'<code>{esc(x)}</code>' for x in aliases)
-        body=f'''<p class="crumb"><a href="../index.html">Αναφορά</a> / {esc(cats.get(e['category'],e['category']))}</p>
+        body=f'''<p class="crumb"><a href="../legacy.html">Αναφορά</a> / {esc(cats.get(e['category'],e['category']))}</p>
 <div class="entry-head"><div><h1><code>{esc(e['greek'])}</code> <span class="arrow">→</span> <code>{esc(e['c'])}</code></h1><div class="badges">{badge(e['standard'],'std')}{alias_badge}{badge('<'+e['header']+'>','header') if e.get('header') else ''}</div></div></div>
 {('<p class="alternate-c">Επίσης στη C: '+alt_c+'</p>') if alt_c else ''}{content}
 <section id="community" class="manual-section community-section"><h2>Community & τοπικές σημειώσεις</h2><div id="community-notes"><p class="muted">Δεν έχουν φορτωθεί εξωτερικές σημειώσεις για αυτό το λήμμα.</p></div></section>
 <div class="warning subtle"><strong>Κανόνας:</strong> το Ελληνικά-C δεν αλλάζει τη σημασιολογία, τα όρια, το memory model ή την undefined behavior του αντίστοιχου C construct/function.</div>'''
         (ref/slug(e)).write_text(page_shell(e['greek'],body,data,rel='../',toc=toc,target=e['c']),encoding='utf-8')
 
-    (site/'sources.html').write_text(page_shell('References / Πηγές', '<h1>References / Πηγές</h1><pre>'+esc((ROOT/'docs'/'SOURCES.md').read_text(encoding='utf-8'))+'</pre>',data),encoding='utf-8')
     idx=[]
     for e in entries:
-        idx.append({'greek':e['greek'],'c':e['c'],'short':e.get('short',''),'aliases':(e.get('c_aliases') or [])+([e['short']] if e.get('short') else []),'category':cats.get(e['category'],e['category']),'category_key':e['category'],'summary':e['summary_el'],'summary_en':english_summary(e),'header':e.get('header') or '', 'standard':e['standard'],'kind':e['kind'],'url':'reference/'+slug(e)})
+        idx.append({'greek':e['greek'],'c':e['c'],'short':e.get('short',''),'aliases':(e.get('c_aliases') or [])+[e[k] for k in ('short','legacy_greek') if e.get(k)],'category':cats.get(e['category'],e['category']),'category_key':e['category'],'summary':e['summary_el'],'summary_en':english_summary(e),'header':e.get('header') or '', 'standard':e['standard'],'kind':e['kind'],'url':'reference/'+slug(e)})
     (site/'search-index.js').write_text('window.ELLINIKA_SEARCH_INDEX = '+json.dumps(idx,ensure_ascii=False)+';\n',encoding='utf-8')
     (site/'search-index.json').write_text(json.dumps(idx,ensure_ascii=False,indent=2),encoding='utf-8')
     (site/'search.js').write_text(r'''(() => {
@@ -2023,7 +2042,8 @@ def generate_guide(data):
 
 Για το πλήρες tutorial με παραδείγματα, τρέξε:
   ellinika-c docs ./reference
-και άνοιξε reference/learn.html και reference/examples.html.
+και άνοιξε reference/el/learn.html ή reference/en/learn.html.
+Για περισσότερα παραδείγματα, άνοιξε reference/examples.html.
 '''
     (ROOT/'docs'/'learn.txt').write_text(text,encoding='utf-8')
 
@@ -2093,9 +2113,9 @@ def generate_standards(data):
     for key,lines in docs.items():
         (ROOT/'docs'/f'standards-{key}.txt').write_text('\n'.join(lines),encoding='utf-8')
 
-def generate_diagnostics():
+def generate_diagnostics(data):
     diag=load_diagnostics(); validate_diagnostics(diag)
-    lines=['Ελληνικά-C — compiler diagnostic teaching rules','',
+    lines=[f"Ελληνικά-C {data['project']['version']} — compiler diagnostic teaching rules",'',
            'Το πραγματικό diagnostic του host compiler παραμένει αυτούσιο. Οι κανόνες ELDxxx',
            'προσθέτουν μόνο ξεχωριστή ελληνική επεξήγηση όταν ένα γνωστό pattern ταιριάξει.','']
     for r in diag.get('rules',[]):
@@ -2110,7 +2130,7 @@ def generate_man(data):
     man=ROOT/'man'; man.mkdir(exist_ok=True)
     for p in man.glob('*'): p.unlink()
     e=data['entries']; cats=data['categories']; version=data['project']['version']; cov=coverage(data)
-    one=rf'''.TH ELLINIKA-C 1 "September 2026" "Ελληνικά-C {version}" "User Commands"
+    one=rf'''.TH ELLINIKA-C 1 "" "Ελληνικά-C {version}" "User Commands"
 .SH NAME
 ellinika-c \- self-contained Greek-C reference, exporter, and native compiler helper
 .SH SYNOPSIS
@@ -2239,7 +2259,7 @@ None are required for Ελληνικά-C itself. A native C compiler is required
 .BR ellinika-c-reference (7)
 '''
     (man/'ellinika-c.1').write_text(one,encoding='utf-8')
-    lines=[f'.TH ELLINIKA-C-REFERENCE 7 "September 2026" "Ελληνικά-C {version}" "Ελληνικά-C Reference"', '.SH NAME','ellinika-c-reference \\- Greek terminology and aliases for ISO C', '.SH DESCRIPTION','Compact generated index. Use \\fBellinika-c show NAME\\fR for the manual-style detailed entry, or generate the searchable HTML reference with \\fBellinika-c docs\\fR.']
+    lines=[f'.TH ELLINIKA-C-REFERENCE 7 "" "Ελληνικά-C {version}" "Ελληνικά-C Reference"', '.SH NAME','ellinika-c-reference \\- Greek terminology and aliases for ISO C', '.SH DESCRIPTION','Compact generated index. Use \\fBellinika-c show NAME\\fR for the manual-style detailed entry, or generate the searchable HTML reference with \\fBellinika-c docs\\fR.']
     for key,label in cats.items():
         subset=[x for x in e if x['category']==key]
         if not subset: continue
@@ -2260,12 +2280,16 @@ None are required for Ελληνικά-C itself. A native C compiler is required
 
 
 def main():
+    data = load()
+    validate_catalog(data)
+    validate_diagnostics(load_diagnostics())
     subprocess.run([sys.executable,str(ROOT/'tools'/'build_vim.py')],cwd=ROOT,check=True)
     subprocess.run([sys.executable,str(ROOT/'tools'/'build_editors.py')],cwd=ROOT,check=True)
-    data=load(); validate_catalog(data); validate_diagnostics(load_diagnostics()); generate_headers(data); generate_site(data);
+    generate_headers(data)
+    generate_site(data)
     from localized_manual import generate as generate_localized
     generate_localized(data, ROOT/'docs'/'site')
-    generate_guide(data); generate_history(data); generate_standards(data); generate_diagnostics(); generate_man(data)
+    generate_guide(data); generate_history(data); generate_standards(data); generate_diagnostics(data); generate_man(data)
     cov=coverage(data)
     print(f"generated {len(data['entries'])} reference entries")
     print(f"C23 keyword coverage {cov['keywords']['covered']}/{cov['keywords']['total']}; preprocessor {cov['preprocessor']['covered']}/{cov['preprocessor']['total']}")

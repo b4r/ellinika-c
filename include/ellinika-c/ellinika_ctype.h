@@ -16,7 +16,7 @@
 #define είναι_οριζόντιο_κενό isblank
 #define είν_κεν isblank
 
-/* iscntrl — Ελέγχει αν ο χαρακτήρας ανήκει στην κατηγορία control characters. */
+/* iscntrl — Ελέγχει αν ο χαρακτήρας είναι χαρακτήρας ελέγχου. */
 #define είναι_ελέγχου iscntrl
 #define είν_ελ iscntrl
 

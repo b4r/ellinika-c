@@ -14,6 +14,7 @@
 
 /* clock_t — Τύπος τιμής που επιστρέφει `clock`. */
 #define τύπος_ρολογιού clock_t
+#define τυπ_ρολ clock_t
 
 /* CLOCKS_PER_SEC — Συντελεστής μετατροπής τιμών `clock_t` σε δευτερόλεπτα. */
 #define χτύποι_ανά_δευτερόλεπτο CLOCKS_PER_SEC
@@ -48,12 +49,15 @@
 
 /* time_t — Αριθμητικός/υλοποίηση-καθορισμένος τύπος ημερολογιακού χρόνου. */
 #define τύπος_χρόνου time_t
+#define τυπ_χρ time_t
 
 /* TIME_UTC — Time base identifier για `timespec_get`. */
+#define βάση_παγκόσμιου_συντονισμένου_χρόνου TIME_UTC
 #define βάση_χρόνου_utc TIME_UTC
 
 /* timespec — Δομή με δευτερόλεπτα και nanoseconds. */
 #define δομή_χρόνου_υψηλής_ανάλυσης timespec
+#define χρ_νανο timespec
 
 /* timespec_get — Λαμβάνει ημερολογιακό χρόνο σε `struct timespec` για υποστηριζόμενη time base. */
 #define πάρε_χρόνο_υψηλής_ανάλυσης timespec_get
@@ -65,6 +69,7 @@
 
 /* tm — Δομή broken-down ημερολογιακού χρόνου. */
 #define ημερολογιακή_δομή tm
+#define ημερ_δομ tm
 
 /* gmtime_r — Μετατρέπει χρόνο epoch σε UTC γράφοντας το αποτέλεσμα σε buffer του καλούντος. */
 #define παγκόσμιος_χρόνος_ασφαλής_επανεισόδου gmtime_r
@@ -75,8 +80,9 @@
 #define τοπ_χρρ localtime_r
 
 /* timegm — Μετατρέπει `struct tm` που ερμηνεύεται ως UTC σε `time_t`. */
-#define utc_ημερομηνία_σε_χρόνο timegm
+#define ημερομηνία_παγκόσμιου_συντονισμένου_χρόνου_σε_χρόνο timegm
 #define παγ_ημχρ timegm
+#define utc_ημερομηνία_σε_χρόνο timegm
 
 /* TIME_MONOTONIC — Προαιρετική μονότονη βάση χρόνου όταν υποστηρίζεται από την υλοποίηση. */
 #define βάση_χρόνου_μονότονη TIME_MONOTONIC
@@ -87,7 +93,8 @@
 /* TIME_THREAD_ACTIVE — Προαιρετική βάση ενεργού χρόνου νήματος όταν υποστηρίζεται. */
 #define βάση_χρόνου_ενεργού_νήματος TIME_THREAD_ACTIVE
 
-/* __STDC_VERSION_TIME_H__ — Feature-test macro για την έκδοση του `<time.h>`. */
+/* __STDC_VERSION_TIME_H__ — Δηλώνει την έκδοση της κεφαλίδας `<time.h>` που παρέχει η υλοποίηση. */
+#define έκδοση_κεφαλίδας_χρόνου __STDC_VERSION_TIME_H__
 #define έκδοση_time __STDC_VERSION_TIME_H__
 
 #endif /* ELLINIKA_C_ELLINIKA_TIME_H */

@@ -4,82 +4,84 @@
 /* Generated Ελληνικά-C aliases for <wctype.h>. */
 #include <wctype.h>
 
-/* iswalnum — Ελέγχει wide alphanumeric character. */
+/* iswalnum — Ελέγχει αν ένας ευρύς χαρακτήρας είναι γράμμα ή ψηφίο. */
 #define είναι_ευρύ_αλφαριθμητικό iswalnum
 #define ευ_είν_αλν iswalnum
 
-/* iswalpha — Ελέγχει wide alphabetic character. */
+/* iswalpha — Ελέγχει αν ένας ευρύς χαρακτήρας είναι γράμμα. */
 #define είναι_ευρύ_γράμμα iswalpha
 #define ευ_είν_γρ iswalpha
 
-/* iswblank — Ελέγχει wide blank character. */
+/* iswblank — Ελέγχει αν ένας ευρύς χαρακτήρας είναι χαρακτήρας οριζόντιου διαστήματος. */
 #define είναι_ευρύ_οριζόντιο_κενό iswblank
 #define ευ_είν_κεν iswblank
 
-/* iswcntrl — Ελέγχει wide control character. */
+/* iswcntrl — Ελέγχει αν ένας ευρύς χαρακτήρας είναι χαρακτήρας ελέγχου. */
 #define είναι_ευρύ_ελέγχου iswcntrl
 #define ευ_είν_ελ iswcntrl
 
-/* iswctype — Ελέγχει wide character έναντι descriptor class. */
+/* iswctype — Ελέγχει αν ένας ευρύς χαρακτήρας ανήκει στην κατηγορία που καθορίζει ο περιγραφέας. */
 #define έλεγξε_κατηγορία_ευρέος iswctype
 #define ευ_είντ iswctype
 
-/* iswdigit — Ελέγχει wide decimal digit. */
+/* iswdigit — Ελέγχει αν ένας ευρύς χαρακτήρας είναι δεκαδικό ψηφίο. */
 #define είναι_ευρύ_ψηφίο iswdigit
 #define ευ_είν_ψηφ iswdigit
 
-/* iswgraph — Ελέγχει wide graphical character. */
+/* iswgraph — Ελέγχει αν ένας ευρύς χαρακτήρας είναι εκτυπώσιμος χαρακτήρας εκτός διαστήματος. */
 #define είναι_ευρύ_γραφικό iswgraph
 #define ευ_είν_γραφ iswgraph
 
-/* iswlower — Ελέγχει wide lowercase character. */
+/* iswlower — Ελέγχει αν ένας ευρύς χαρακτήρας είναι πεζό γράμμα. */
 #define είναι_ευρύ_πεζό iswlower
 #define ευ_είν_πεζ iswlower
 
-/* iswprint — Ελέγχει wide printable character. */
+/* iswprint — Ελέγχει αν ένας ευρύς χαρακτήρας είναι εκτυπώσιμος. */
 #define είναι_ευρύ_εκτυπώσιμο iswprint
 #define ευ_είν_εκτ iswprint
 
-/* iswpunct — Ελέγχει wide punctuation character. */
+/* iswpunct — Ελέγχει αν ένας ευρύς χαρακτήρας είναι σημείο στίξης. */
 #define είναι_ευρύ_στίξη iswpunct
 #define ευ_είν_στιξ iswpunct
 
-/* iswspace — Ελέγχει wide whitespace character. */
+/* iswspace — Ελέγχει αν ένας ευρύς χαρακτήρας είναι χαρακτήρας κενού διαστήματος. */
 #define είναι_ευρύ_κενό iswspace
 #define ευ_είν_λευκ iswspace
 
-/* iswupper — Ελέγχει wide uppercase character. */
+/* iswupper — Ελέγχει αν ένας ευρύς χαρακτήρας είναι κεφαλαίο γράμμα. */
 #define είναι_ευρύ_κεφαλαίο iswupper
 #define ευ_είν_κεφ iswupper
 
-/* iswxdigit — Ελέγχει wide hexadecimal digit. */
+/* iswxdigit — Ελέγχει αν ένας ευρύς χαρακτήρας είναι δεκαεξαδικό ψηφίο. */
 #define είναι_ευρύ_δεκαεξαδικό iswxdigit
 #define ευ_είν_εξψ iswxdigit
 
-/* towctrans — Εφαρμόζει wide-character mapping descriptor. */
+/* towctrans — Εφαρμόζει τον μετασχηματισμό ευρέων χαρακτήρων που ορίζει ο περιγραφέας. */
 #define εφάρμοσε_μετασχηματισμό_ευρέος towctrans
 #define ευ_μετ towctrans
 
-/* towlower — Μετατρέπει wide character σε lowercase όπου υπάρχει mapping. */
+/* towlower — Μετατρέπει έναν ευρύ χαρακτήρα στο αντίστοιχο πεζό γράμμα, αν υπάρχει. */
 #define ευρύ_σε_πεζό towlower
 #define ευ_σε_πεζ towlower
 
-/* towupper — Μετατρέπει wide character σε uppercase όπου υπάρχει mapping. */
+/* towupper — Μετατρέπει έναν ευρύ χαρακτήρα στο αντίστοιχο κεφαλαίο γράμμα, αν υπάρχει. */
 #define ευρύ_σε_κεφαλαίο towupper
 #define ευ_σε_κεφ towupper
 
-/* wctrans — Λαμβάνει descriptor wide-character mapping. */
+/* wctrans — Αναζητά με το όνομά του έναν μετασχηματισμό ευρέων χαρακτήρων και επιστρέφει τον περιγραφέα του. */
 #define βρες_μετασχηματισμό_ευρέος wctrans
 #define ευ_χάρτ wctrans
 
-/* wctrans_t — Τύπος descriptor για wide-character mapping. */
+/* wctrans_t — Τύπος περιγραφέα μετασχηματισμού ευρέων χαρακτήρων. */
 #define τύπος_μετασχηματισμού_ευρέος wctrans_t
+#define εχαρ_μετ wctrans_t
 
-/* wctype — Λαμβάνει descriptor wide character class από όνομα. */
+/* wctype — Επιστρέφει τον περιγραφέα μιας κατηγορίας ευρέων χαρακτήρων με βάση το όνομά της. */
 #define βρες_κατηγορία_ευρέος wctype
 #define ευ_τύπ wctype
 
-/* wctype_t — Τύπος descriptor για locale-specific wide character class. */
+/* wctype_t — Τύπος περιγραφέα κατηγορίας ευρέων χαρακτήρων που εξαρτάται από τις τοπικές ρυθμίσεις. */
 #define τύπος_κατηγορίας_ευρέος_χαρακτήρα wctype_t
+#define εχαρ_κατ wctype_t
 
 #endif /* ELLINIKA_C_ELLINIKA_WCTYPE_H */

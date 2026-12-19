@@ -78,7 +78,7 @@ import json,re,sys
 cat=json.load(open(sys.argv[1],encoding='utf-8'))
 syntax=open(sys.argv[2],encoding='utf-8').read().splitlines()
 manifest=json.load(open(sys.argv[3],encoding='utf-8'))
-expected={g for e in cat['entries'] if e.get('aliasable',True) for g in (e['greek'],e.get('short')) if g}
+expected={g for e in cat['entries'] if e.get('aliasable',True) for g in (e['greek'],e.get('short'),e.get('legacy_greek')) if g}
 base_groups={
     'ellinikaCConditional','ellinikaCRepeat','ellinikaCStatement','ellinikaCType',
     'ellinikaCStorageClass','ellinikaCStructure','ellinikaCKeyword','ellinikaCFunction',
@@ -96,14 +96,15 @@ for line in syntax:
         if m:
             seen.append(m.group(1).replace(r'\\/', '/').replace(r'\\\\','\\'))
 assert set(seen)==expected, (len(set(seen)),len(expected),sorted(expected-set(seen))[:10],sorted(set(seen)-expected)[:10])
-assert len(seen)==len(expected)==manifest['alias_count']==2397
-assert manifest['vim_keyword_alias_count']==2272
-assert manifest['vim_regex_alias_count']==125
+assert len(seen)==len(expected)==manifest['alias_count']==2953
+long_names={g for g in expected if len(g.encode('utf-8'))>80}
+assert manifest['vim_keyword_alias_count']==len(expected - long_names)
+assert manifest['vim_regex_alias_count']==len(long_names)
 assert manifest['vim_keyword_max_bytes']==80
-assert manifest['max_alias_utf8_bytes']>80
-assert manifest['lifecycle']['c17']=={'deprecated':2,'removed':0,'unavailable':742}
-assert manifest['lifecycle']['c23']=={'deprecated':10,'removed':2,'unavailable':24}
-assert manifest['lifecycle']['c2y']=={'deprecated':10,'removed':2,'unavailable':0}
+assert manifest['max_alias_utf8_bytes']==max(len(g.encode('utf-8')) for g in expected)>80
+assert manifest['lifecycle']['c17']=={'deprecated':2,'removed':0,'unavailable':961}
+assert manifest['lifecycle']['c23']=={'deprecated':17,'removed':2,'unavailable':36}
+assert manifest['lifecycle']['c2y']=={'deprecated':17,'removed':2,'unavailable':0}
 assert manifest['standards']==['knr','c89','c90','c95','c99','c11','c17','c23','c2y']
 assert manifest['lifecycle']['c90']['unavailable']>manifest['lifecycle']['c99']['unavailable']>manifest['lifecycle']['c11']['unavailable']
 PYVIMCAT
@@ -183,7 +184,7 @@ VIMHOMEFALLBACK
   python3 - "$ROOT/docs/catalog.json" "$TMP/vim-all-aliases.c" <<'PYVIMALLSRC'
 import json,sys
 cat=json.load(open(sys.argv[1],encoding='utf-8'))
-aliases=[g for e in cat['entries'] if e.get('aliasable',True) for g in (e['greek'],e.get('short')) if g]
+aliases=[g for e in cat['entries'] if e.get('aliasable',True) for g in (e['greek'],e.get('short'),e.get('legacy_greek')) if g]
 with open(sys.argv[2],'w',encoding='utf-8') as f:
     f.write('#include <ellinika-c/ελληνικά.h>\n')
     for alias in aliases:f.write(alias+'\n')
@@ -549,7 +550,7 @@ header_out="$(./ellinika-c header '<wchar.h>')"
 grep -q 'Primary audit: 76/76' <<<"$header_out" || fail 'header CLI angle-bracket parsing regression'
 header_out="$(./ellinika-c header float.h)"
 grep -q 'Primary audit: 52/52' <<<"$header_out" || fail 'header CLI float audit regression'
-./ellinika-c show ελάχιστο_θετικό_μη_μηδενικό_float | grep 'FLT_TRUE_MIN' >/dev/null || fail 'float.h vocabulary regression'
+./ellinika-c show ελάχιστο_θετικό_μη_μηδενικό_απλής_ακρίβειας | grep 'FLT_TRUE_MIN' >/dev/null || fail 'float.h vocabulary regression'
 header_out="$(./ellinika-c header stdbit.h)"
 grep -q 'Primary audit: 88/88' <<<"$header_out" || fail 'header CLI stdbit audit regression'
 header_out="$(./ellinika-c header stdatomic.h)"
@@ -559,8 +560,8 @@ grep -q 'Primary audit: 102/102' <<<"$header_out" || fail 'header CLI tgmath aud
 header_out="$(./ellinika-c header stdalign.h)"
 grep -q 'Primary audit: 0/0' <<<"$header_out" || fail 'header CLI stdalign audit regression'
 ./ellinika-c show γενική_πρόσθεση_σε_διπλή | grep 'dadd' >/dev/null || fail 'tgmath dadd vocabulary regression'
-./ellinika-c show περιστροφή_bit_αριστερά | grep 'stdc_rotate_left' >/dev/null || fail 'stdbit vocabulary regression'
-./ellinika-c show έκδοση_προτύπου_stdarg | grep '__STDC_VERSION_STDARG_H__' >/dev/null || fail 'stdarg version macro regression'
+./ellinika-c show περιστροφή_μπιτ_αριστερά | grep 'stdc_rotate_left' >/dev/null || fail 'stdbit vocabulary regression'
+./ellinika-c show έκδοση_κεφαλίδας_μεταβλητών_ορισμάτων | grep '__STDC_VERSION_STDARG_H__' >/dev/null || fail 'stdarg version macro regression'
 ./ellinika-c show είναι_ατομικό_χωρίς_κλείδωμα | grep 'atomic_is_lock_free' >/dev/null || fail 'stdatomic vocabulary regression'
 ./ellinika-c show αρχική_τιμή_ατομικού | grep 'ATOMIC_VAR_INIT' >/dev/null || fail 'historical ATOMIC_VAR_INIT vocabulary regression'
 pass 'machine-audited core/header coverage'
@@ -727,6 +728,10 @@ else
   ./ellinika-c docs trust clear >/dev/null
 fi
 ./ellinika-c docs html >/dev/null
+grep -q 'href="manual.css"' html/sources.html || fail 'old layout in exported source register'
+for edition in en el; do
+    grep -q 'id="platform"' "html/$edition/sources.html" || fail "incomplete $edition source register"
+done
 ./ellinika-c man man >/dev/null
 ./ellinika-c headers include >/dev/null
 ./ellinika-c catalog catalog.json >/dev/null

@@ -59,6 +59,7 @@
 
 /* fenv_t — Τύπος που μπορεί να αποθηκεύσει floating-point environment. */
 #define περιβάλλον_κινητής fenv_t
+#define περ_κιν fenv_t
 
 /* feraiseexcept — Εγείρει επιλεγμένες floating-point exceptions. */
 #define σήκωσε_εξαιρέσεις_κινητής feraiseexcept
@@ -86,9 +87,11 @@
 
 /* fexcept_t — Τύπος που μπορεί να αποθηκεύσει floating-point exception flags. */
 #define κατάσταση_εξαίρεσης_κινητής fexcept_t
+#define εξ_κιν fexcept_t
 
 /* femode_t — Τύπος αποθήκευσης των ρυθμίσεων κινητής υποδιαστολής χωρίς τις σημαίες εξαιρέσεων. */
 #define τύπος_κατάστασης_λειτουργίας_κινητής femode_t
+#define ρυθ_κιν femode_t
 
 /* FE_DFL_MODE — Δείκτης στις προεπιλεγμένες ρυθμίσεις κινητής υποδιαστολής για τη fesetmode. */
 #define προεπιλεγμένη_κατάσταση_λειτουργίας_κινητής FE_DFL_MODE
@@ -101,10 +104,12 @@
 #define όρισε_κατάσταση_λειτουργίας_κινητής fesetmode
 #define κδ_θτρ fesetmode
 
-/* __STDC_VERSION_FENV_H__ — Δηλώνει την υποστηριζόμενη έκδοση της κεφαλίδας <fenv.h>. */
+/* __STDC_VERSION_FENV_H__ — Δηλώνει την έκδοση της κεφαλίδας `<fenv.h>` που παρέχει η υλοποίηση. */
+#define έκδοση_κεφαλίδας_περιβάλλοντος_κινητής_υποδιαστολής __STDC_VERSION_FENV_H__
 #define έκδοση_προτύπου_fenv __STDC_VERSION_FENV_H__
 
-/* FE_TONEARESTFROMZERO — Κατεύθυνση στρογγύλευσης: στον πλησιέστερο αριθμό, με ισοπαλία μακριά από το μηδέν. */
+/* FE_TONEARESTFROMZERO — Στρογγυλοποιεί στον πλησιέστερο αριθμό και, σε περίπτωση ισοπαλίας, μακριά από το μηδέν. */
+#define στρογγύλευση_στο_πλησιέστερο_με_ισοπαλία_μακριά_από_το_μηδέν FE_TONEARESTFROMZERO
 #define στρογγύλευση_στο_πλησιέστερο_μακριά_από_μηδέν_fenv FE_TONEARESTFROMZERO
 
 /* fesetexcept — Θέτει συγκεκριμένες floating-point exception flags χωρίς να απαιτείται η ίδια συμπεριφορά με την πρόκληση της εξαίρεσης. */

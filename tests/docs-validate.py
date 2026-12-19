@@ -7,6 +7,7 @@ import json,sys,subprocess,re
 root=Path(__file__).resolve().parents[1];site=root/'docs/site';man=root/'man'
 sys.path.insert(0,str(root/'tools'))
 from manual_model import english_summary,sections,slug
+from vocabulary import abbreviated
 class Links(HTMLParser):
     def __init__(self):super().__init__();self.links=[];self.ids=set()
     def handle_starttag(self,tag,attrs):
@@ -46,6 +47,8 @@ for edition, names in {
         assert by_name[name]['standard'] == edition, (name, edition)
 assert len({slug(e).casefold() for e in entries}) == len(entries), 'Duplicate reference paths'
 for e in entries:
+    if e['kind'] in {'keyword','type-alias','typedef-alias','tag-alias'}:
+        assert e.get('examples'), ('missing type or keyword example',e['c'])
     for field in ('summary', 'history', 'notes', 'warning', 'portability', 'returns', 'exercises'):
         assert bool(e.get(field+'_en')) == bool(e.get(field+'_el')), (e['id'], field)
     path = man / ('ellinika-c-' + slug(e)[:-5] + '.7')
@@ -68,8 +71,70 @@ report['callable_macros_in_scope'] = sum(bool(e.get('callable_macro')) for e in 
 report['paired_examples_pending_native_execution'] = sum(not x.get('expected_verified') for e in entries for x in e.get('examples',[]))
 from html import unescape, escape
 
+# Check the generated reading order and links independently of the catalog.
+def edition_page(lang, relative):
+    file = site/lang/relative
+    html = file.read_text(encoding='utf-8')
+    other = 'en' if lang == 'el' else 'el'
+    ids = re.findall(r' id="([^"]+)"',html)
+    assert len(set(ids)) == len(ids), (file,'duplicate anchor')
+    alternate = re.search(r'<a id="language-switch" hreflang="(.*?)" lang="(.*?)" href="(.*?)">',html)
+    assert alternate and alternate.groups()[:2] == (other,other),file
+    assert (file.parent/alternate[3]).resolve() == site/other/relative, file
+    assert f'<link rel="alternate" hreflang="{other}" href="{alternate[3]}">' in html, file
+    assert html.count('type="search"') == 1, file
+    assert 'manual.css"' in html and 'manual-navigation.js"' in html, file
+    headings = re.findall(r'<h([1-6])>',html)
+    assert headings[0] == '1' and headings.count('1') == 1, file
+    assert all(int(b) <= int(a)+1 for a,b in zip(headings,headings[1:])),file
+    sections_on_page = re.findall(r'<section id="([^"]+)">',html)
+    if len(sections_on_page)>1:
+        for tag in ('aside','details'):
+            outline = html.split('<'+tag,1)[1].split('</'+tag+'>',1)[0]
+            assert re.findall(r'href="#([^"]+)"',outline) == sections_on_page, file
+    # Compare paths in order, ignoring only the destination language.
+    targets = [re.sub(r'/(en|el)/','/LANG/',v) for v in pages[file].links]
+    blocks = re.findall(r'<pre[^>]*>.*?</pre>',html,re.S)
+    symbols = re.findall(r'<(?:h1|code class="alias")>([^<]*)</',html) if relative.parts[0]=='reference' else []
+    return (headings,ids,targets,blocks,symbols)
+
+edition_paths = [{p.relative_to(site/lang) for p in (site/lang).rglob('*.html')} for lang in ('en','el')]
+assert edition_paths[0] == edition_paths[1]
+for relative in sorted(edition_paths[0]):
+    assert edition_page('en',relative) == edition_page('el',relative),relative
+landing = (site/'index.html').read_text(encoding='utf-8')
+assert all(f'href="{name}.html"' in landing for name in ['en/index','el/index','legacy'])
+# Old bookmarks use the root URL. It must include the complete manual, with
+# paths relative to the export directory, even when opened without JavaScript.
+register = (root/'docs/SOURCES.md').read_text(encoding='utf-8')
+citations = re.findall(r'\]\((https://[^)]+)\)', register)
+assert len(citations) >= 27
+for folder in ('', 'en', 'el'):
+    file = site/folder/'sources.html'
+    html = file.read_text(encoding='utf-8')
+    assets = '../' if folder else ''
+    edition = '' if folder else 'en/'
+    assert f'href="{assets}manual.css"' in html and '<pre' not in html, file
+    assert f'action="{edition}search.html"' in html, file
+    assert [u for u in pages[file].links if u.startswith('https://')] == citations, file
+    assert 'id="standards"' in html and 'id="platform"' in html, file
+    if not folder:
+        assert 'id="language-switch" hreflang="el" lang="el" href="el/sources.html"' in html
+        english = (site/'en/sources.html').read_text(encoding='utf-8')
+        assert html.split('<main')[1].split('</main>')[0] == english.split('<main')[1].split('</main>')[0]
+report['citations_per_register'] = len(citations)
+
+report['matched_edition_pages'] = len(edition_paths[0])
+
+
 for lang,other in [('en','el'),('el','en')]:
+    type_index = (site/lang/'categories/types.html').read_text(encoding='utf-8')
+    total = type_index.count('.html#examples"')
+    assert total >= 134
+    assert f'({total})</small>' in (site/lang/'language.html').read_text(encoding='utf-8')
     for e in entries:
+        if e['kind'] in ('type-alias','typedef-alias','tag-alias') or e['c'] in ('int','char','float','double','long','short','void','pointer'):
+            assert 'href="../reference/'+slug(e)+'#examples"' in type_index, (lang,e['c'])
         p=site/lang/'reference'/slug(e)
         html=p.read_text(encoding='utf-8')
         assert f'<html lang="{lang}"' in html,(lang,e['id'])
@@ -82,6 +147,8 @@ for lang,other in [('en','el'),('el','en')]:
             r'<pre class="code"><code>(.*?)</code></pre>', html, re.S)]
         for ex in e.get('examples', []):
             assert ex['code'] in code_blocks and ex['c_code'] in code_blocks, (p,ex['lab'])
+            if e.get('short'):
+                assert abbreviated(ex['code'],e['greek'],e['short']) in code_blocks, (p,ex['lab'])
             for key in ('stdin','expected'):
                 if ex.get(key):
                     assert '<pre class="output">'+escape(ex[key])+'</pre>' in html, (p, key)

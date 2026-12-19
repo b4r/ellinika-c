@@ -26,6 +26,7 @@
 
 /* cnd_t — Τύπος μεταβλητής συνθήκης για συγχρονισμό νημάτων. */
 #define τύπος_συνθήκης_νήματος cnd_t
+#define συνθ_νημ cnd_t
 
 /* cnd_timedwait — Αναμονή μεταβλητής συνθήκης με χρονικό όριο. */
 #define περίμενε_συνθήκη_μέχρι cnd_timedwait
@@ -35,44 +36,55 @@
 #define περίμενε_συνθήκη cnd_wait
 #define σθ_αν cnd_wait
 
-/* mtx_destroy — Καταστρέφει αρχικοποιημένο mutex. */
-#define κατάστρεψε_mutex mtx_destroy
+/* mtx_destroy — Καταστρέφει ένα αρχικοποιημένο αντικείμενο αμοιβαίου αποκλεισμού. */
+#define κατάστρεψε_κλείδωμα mtx_destroy
 #define κλδ_τέλ mtx_destroy
+#define κατάστρεψε_mutex mtx_destroy
 
-/* mtx_init — Αρχικοποιεί mutex. */
-#define αρχικοποίησε_mutex mtx_init
+/* mtx_init — Αρχικοποιεί ένα αντικείμενο αμοιβαίου αποκλεισμού. */
+#define αρχικοποίησε_κλείδωμα mtx_init
 #define κλδ_αρχ mtx_init
+#define αρχικοποίησε_mutex mtx_init
 
-/* mtx_lock — Αποκτά mutex, περιμένοντας αν χρειάζεται. */
-#define κλείδωσε_mutex mtx_lock
+/* mtx_lock — Αποκτά το κλείδωμα και περιμένει αν το κατέχει ήδη άλλο νήμα. */
+#define κλείδωσε_αμοιβαία mtx_lock
 #define κλδ_κλ mtx_lock
+#define κλείδωσε_mutex mtx_lock
 
-/* mtx_plain — Flag για απλό mutex χωρίς ειδική recursive/timed συμπεριφορά. */
+/* mtx_plain — Επιλέγει απλό κλείδωμα χωρίς αναδρομή ή χρονικό όριο. */
+#define απλό_κλείδωμα mtx_plain
 #define απλό_mutex mtx_plain
 
-/* mtx_recursive — Flag που ζητά recursive mutex, όπου υποστηρίζεται από τη C thread library. */
+/* mtx_recursive — Επιτρέπει στο ίδιο νήμα να αποκτήσει το ίδιο κλείδωμα περισσότερες από μία φορές. */
+#define αναδρομικό_κλείδωμα mtx_recursive
 #define αναδρομικό_mutex mtx_recursive
 
 /* mtx_t — Τύπος κλειδώματος αμοιβαίου αποκλεισμού. */
 #define τύπος_αμοιβαίου_αποκλεισμού mtx_t
+#define κλειδ_νημ mtx_t
 
-/* mtx_timed — Flag που ζητά mutex κατάλληλο για timed locking. */
+/* mtx_timed — Επιτρέπει την αναμονή για κλείδωμα με χρονικό όριο. */
+#define κλείδωμα_με_χρονικό_όριο mtx_timed
 #define χρονομετρημένο_mutex mtx_timed
 
-/* mtx_timedlock — Προσπαθεί να αποκτήσει timed mutex μέχρι absolute time. */
-#define κλείδωσε_mutex_μέχρι mtx_timedlock
+/* mtx_timedlock — Περιμένει να αποκτήσει το κλείδωμα το αργότερο μέχρι την καθορισμένη χρονική στιγμή. */
+#define κλείδωσε_αμοιβαία_μέχρι mtx_timedlock
 #define κλδ_χρ mtx_timedlock
+#define κλείδωσε_mutex_μέχρι mtx_timedlock
 
-/* mtx_trylock — Προσπαθεί να αποκτήσει mutex χωρίς blocking. */
-#define δοκίμασε_mutex mtx_trylock
+/* mtx_trylock — Προσπαθεί να αποκτήσει το κλείδωμα χωρίς αναμονή. */
+#define δοκίμασε_κλείδωμα mtx_trylock
 #define κλδ_δοκ mtx_trylock
+#define δοκίμασε_mutex mtx_trylock
 
-/* mtx_unlock — Απελευθερώνει mutex που κατέχει το thread. */
-#define ξεκλείδωσε_mutex mtx_unlock
+/* mtx_unlock — Απελευθερώνει κλείδωμα που κατέχει το τρέχον νήμα. */
+#define ξεκλείδωσε_αμοιβαία mtx_unlock
 #define κλδ_άφ mtx_unlock
+#define ξεκλείδωσε_mutex mtx_unlock
 
 /* once_flag — State type για one-time initialization. */
 #define σημαία_μίας_φοράς once_flag
+#define σημ_μια once_flag
 
 /* ONCE_FLAG_INIT — Initializer για `once_flag`, για εκτέλεση αρχικοποίησης ακριβώς μία φορά. */
 #define αρχικοποίηση_σημαίας_άπαξ ONCE_FLAG_INIT
@@ -119,6 +131,7 @@
 
 /* thrd_t — Handle/type που αναπαριστά C thread. */
 #define τύπος_νήματος thrd_t
+#define τυπ_νημ thrd_t
 
 /* thrd_timedout — Κωδικός που δηλώνει ότι έληξε ένα χρονικό όριο αναμονής. */
 #define λήξη_χρόνου_νήματος thrd_timedout
@@ -148,11 +161,14 @@
 
 /* tss_t — Τύπος κλειδιού αποθήκευσης ανά νήμα. */
 #define τύπος_τοπικής_αποθήκευσης_νήματος tss_t
+#define κλειδι_νημ tss_t
 
-/* thrd_start_t — Τύπος δείκτη συνάρτησης `int (*)(void *)` που χρησιμοποιείται ως entry point νέου νήματος. */
+/* thrd_start_t — Τύπος δείκτη στη συνάρτηση από την οποία αρχίζει η εκτέλεση του νήματος. */
 #define τύπος_έναρξης_νήματος thrd_start_t
+#define αρχ_νημ thrd_start_t
 
-/* tss_dtor_t — Τύπος callback καταστροφέα για thread-specific storage. */
+/* tss_dtor_t — Τύπος δείκτη σε συνάρτηση καταστροφής δεδομένων που ανήκουν σε συγκεκριμένο νήμα. */
 #define τύπος_καταστροφέα_τοπικού_νήματος tss_dtor_t
+#define τελ_νημ tss_dtor_t
 
 #endif /* ELLINIKA_C_ELLINIKA_THREADS_H */

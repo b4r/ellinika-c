@@ -4,6 +4,6 @@
 #include <stdio.h>
 ακέραιος κύρια(κενό) {
     unsigned short value = (unsigned short)(8);
-    εμφάνισε("%llu\n", (unsigned long long)πρώτη_τελική_μονάδα_bit_απρόσημου_βραχέος(value));
+    εμφάνισε("%llu\n", (unsigned long long)πρώτη_τελική_μονάδα_μπιτ_απρόσημου_βραχέος(value));
     επέστρεψε 0;
 }

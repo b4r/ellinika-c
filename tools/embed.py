@@ -59,7 +59,7 @@ for bucket in ('reference','history'):
     for q in sorted((ROOT/'docs'/'maintainer'/bucket).glob('*')):
         if q.is_file() and q.suffix in ('.md','.txt'):
             resources.append((f'project/{q.name}',q.read_text(encoding='utf-8')))
-for name in ['DESIGN.md','SOURCES.md']:
+for name in ['DESIGN.md','SOURCES.md','SOURCES.el.md']:
     q=ROOT/'docs'/name
     if q.is_file(): resources.append((f'project/{name}',q.read_text(encoding='utf-8')))
 
@@ -128,8 +128,8 @@ lines.append('#define DIAGNOSTIC_RULE_COUNT (sizeof(DIAGNOSTIC_RULES)/sizeof(DIA
 
 lines.append('static const struct Entry ENTRIES[] = {')
 for e in d['entries']:
-    hay=' '.join([field(e,'greek'),field(e,'short'),field(e,'c'),aliases_text(e),field(e,'id'),field(e,'category'),field(e,'header'),field(e,'standard'),field(e,'kind'),field(e,'summary_el'),field(e,'summary_en'),field(e,'notes_el'),field(e,'warning_el'),field(e,'portability_el')])
-    vals=[field(e,'id'),field(e,'greek'),field(e,'short'),field(e,'c'),aliases_text(e),field(e,'category'),field(e,'kind'),field(e,'summary_el'),field(e,'summary_en'),field(e,'header'),field(e,'standard'),field(e,'syntax'),field(e,'notes_el'),field(e,'returns_el'),params_text(e),field(e,'example'),field(e,'warning_el'),field(e,'portability_el'),norm(hay),manual_text(e)]
+    hay=' '.join([field(e,'greek'),field(e,'short'),field(e,'legacy_greek'),field(e,'c'),aliases_text(e),field(e,'id'),field(e,'category'),field(e,'header'),field(e,'standard'),field(e,'kind'),field(e,'summary_el'),field(e,'summary_en'),field(e,'notes_el'),field(e,'warning_el'),field(e,'portability_el')])
+    vals=[field(e,'id'),field(e,'greek'),field(e,'short'),field(e,'legacy_greek'),field(e,'c'),aliases_text(e),field(e,'category'),field(e,'kind'),field(e,'summary_el'),field(e,'summary_en'),field(e,'header'),field(e,'standard'),field(e,'syntax'),field(e,'notes_el'),field(e,'returns_el'),params_text(e),field(e,'example'),field(e,'warning_el'),field(e,'portability_el'),norm(hay),manual_text(e)]
     lines.append('  {'+', '.join(cstr(v) for v in vals)+f', {1 if e.get("aliasable",True) else 0}'+'},')
 lines.append('};')
 lines.append('#define ENTRY_COUNT (sizeof(ENTRIES)/sizeof(ENTRIES[0]))\n')

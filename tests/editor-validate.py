@@ -23,9 +23,9 @@ def main():
     ap.add_argument('root',type=pathlib.Path,help='exported editor root containing vim/kate/vscode/sublime/textmate')
     ns=ap.parse_args(); root=ns.root
     cat=load_json(ns.catalog)
-    aliases=[g for e in cat['entries'] if e.get('aliasable',True) for g in (e['greek'],e.get('short')) if g]
+    aliases=[g for e in cat['entries'] if e.get('aliasable',True) for g in (e['greek'],e.get('short'),e.get('legacy_greek')) if g]
     aset=set(aliases)
-    assert len(aset)==len(aliases)==2397
+    assert len(aset)==len(aliases)==2953
 
     top=load_json(root/'manifest.json')
     assert top['alias_count']==len(aliases)
@@ -88,8 +88,8 @@ def main():
     assert len(top['lifecycle']['c90']['unavailable']) > len(top['lifecycle']['c99']['unavailable']) > len(top['lifecycle']['c11']['unavailable'])
     assert 'ενσωματωμένος' in top['lifecycle']['c90']['unavailable']
     assert top['lifecycle']['knr']['unavailable']==top['lifecycle']['c90']['unavailable']
-    assert len(top['lifecycle']['c23']['deprecated'])==10
-    assert len(top['lifecycle']['c23']['removed'])==2 and len(top['lifecycle']['c23']['unavailable'])==24
+    assert len(top['lifecycle']['c23']['deprecated'])==17
+    assert len(top['lifecycle']['c23']['removed'])==2 and len(top['lifecycle']['c23']['unavailable'])==36
     assert top['lifecycle']['c2y']['unavailable']==[]
     assert top['standards']==list(STANDARDS)
     print(f'PASS editor packages: {len(aliases)} aliases across Kate, VS Code, Sublime Text, TextMate')

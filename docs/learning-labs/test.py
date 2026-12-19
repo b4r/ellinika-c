@@ -4,7 +4,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
-import re
+import sys
 from pathlib import Path
 import shutil
 import subprocess
@@ -12,6 +12,8 @@ from tempfile import TemporaryDirectory
 
 LABS = Path(__file__).resolve().parent
 ROOT = LABS.parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+from vocabulary import abbreviated
 
 
 def examples():
@@ -76,17 +78,6 @@ ADAPTERS = {
 }
 
 
-def abbreviated(spec):
-    # Replace the featured identifier only, never strings or comments.
-    def replace(m):
-        return spec['short'] if m.group()==spec['full'] else m.group()
-    tokens = r"""//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b[^\W\d]\w*"""
-    result = re.sub(tokens, replace, spec['code'])
-    if result == spec['code']:
-        raise RuntimeError(f"No executable occurrence of {spec['full']} in {spec['lab']}")
-    return result
-
-
 def check(compiler, name, spec, with_adapters=False, shorts=False):
     standard, reason = select_standard(compiler, spec)
     adapter = None
@@ -115,7 +106,7 @@ def check(compiler, name, spec, with_adapters=False, shorts=False):
                 extra = ['-iquote', str(ROOT/'tests/gcc-labs'), '-include', str(header)]
             if flavour=='short':
                 source = work / (name+'-short.c')
-                source.write_text(abbreviated(spec),encoding='utf-8')
+                source.write_text(abbreviated(spec['code'], spec['full'], spec['short']),encoding='utf-8')
             exe = work / 'program' 
             cmd = [compiler, '-std='+standard, '-O1', '-Wall', '-Wextra', '-Wpedantic',
                    '-Werror', *extra, '-I'+str(ROOT/'include'), str(source), '-lm', '-pthread',

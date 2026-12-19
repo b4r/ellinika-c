@@ -19,7 +19,8 @@ Read README.md and PROGRESS.md first. See TESTING.md for reproducibility,
 optional dependencies and test scope. The current open items are in TODO.md.
 The longer LLM-CONTINUITY.md preserves earlier implementation decisions.
 
-The canonical version remains 0.25.0. The implementation is in src/ellinika_c.c
+Run make version to read project.version from docs/catalog.json.
+The implementation is in src/ellinika_c.c
 and src/*.inc. Edit docs/catalog.json and docs/header-guides.json together with
 the paired sources in docs/learning-labs. Regenerate with make. Distribute the
 source using make source-archive. Keep the generated site and reports separate.

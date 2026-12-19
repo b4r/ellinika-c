@@ -24,6 +24,7 @@
 
 /* lconv — Δομή με locale-specific numeric και monetary formatting fields. */
 #define δομή_τοπικών_ρυθμίσεων lconv
+#define τοπ_ρυθμ lconv
 
 /* localeconv — Επιστρέφει `struct lconv` με numeric/monetary formatting information. */
 #define στοιχεία_τοπικών_ρυθμίσεων localeconv

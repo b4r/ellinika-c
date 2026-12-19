@@ -28,12 +28,14 @@
 #define γέμισε_μνήμη_ρητά memset_explicit
 #define γέμ_μνρ memset_explicit
 
-/* __STDC_VERSION_STRING_H__ — Version macro του C23 header `<string.h>`. */
+/* __STDC_VERSION_STRING_H__ — Δηλώνει την έκδοση της κεφαλίδας `<string.h>` που παρέχει η υλοποίηση. */
+#define έκδοση_κεφαλίδας_συμβολοσειρών __STDC_VERSION_STRING_H__
 #define έκδοση_προτύπου_string __STDC_VERSION_STRING_H__
 
-/* memchr — Βρίσκει το πρώτο byte με συγκεκριμένη τιμή μέσα σε περιοχή μνήμης. */
-#define βρες_byte memchr
+/* memchr — Βρίσκει το πρώτο μπάιτ με συγκεκριμένη τιμή μέσα σε περιοχή μνήμης. */
+#define βρες_μπάιτ memchr
 #define βρες_μν memchr
+#define βρες_byte memchr
 
 /* strcat — Προσθέτει τα byte της πηγής στο τέλος της συμβολοσειράς προορισμού, με νέο τερματικό μηδέν. */
 #define συνένωσε_κείμενο strcat

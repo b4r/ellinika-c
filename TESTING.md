@@ -137,14 +137,14 @@ A hard reset to the signed commit must restore verification.
 
 The isolated executable must export complete `vim` and `nvim` runtime trees. A Python regression
 compares the base generated alias rules against the aliasable entries in `docs/catalog.json` and
-requires exact set equality: currently 2,397 aliases. It understands both the normal
+requires exact set equality: currently 2,953 aliases. It understands both the normal
 `:syntax keyword` fast path and the long-alias `:syntax match` fallback. The syntax file is rejected
 if it contains hard-coded foreground/background color directives.
 
 Generated presence is not sufficient. When `vim` is available, the suite creates a source corpus
 containing every usable alias on its own line, opens it under real Vim with only the exported runtime
 prepended to `runtimepath`, and asks Vim's syntax engine for the group at every alias. All
-**2,397/2,397** must resolve to an `ellinikaC*` group. This specifically protects the 125 UTF-8
+**2,953/2,953** must resolve to an `ellinikaC*` group. This specifically protects the 191 UTF-8
 aliases that exceed Vim's practical 80-byte `:syntax keyword` boundary and therefore use
 boundary-safe regex rules.
 
@@ -163,7 +163,7 @@ exporting the same runtime is not sufficient to claim it tested when `nvim` is a
 
 The isolated executable exports `editor all` and the release suite validates the resulting Kate, VS
 Code, Sublime Text and TextMate packages against the authoritative catalog. Every standard profile
-must contain all **2,397 usable aliases**, carry the expected C17/C23 lifecycle overlays, and layer
+must contain all **2,953 usable aliases**, carry the expected C17/C23 lifecycle overlays, and layer
 over ordinary C rather than replacing C semantics.
 
 Kate XML and TextMate plists must parse; VS Code JSON must parse; Sublime/VS Code helper scripts are
@@ -181,7 +181,7 @@ The isolated binary must report C11 15/15 major edition changes, C17 54/54 incor
 reports with zero major edition changes, C23 54/54 major edition changes, and the C23 lifecycle
 cross-check at 8/8 removed plus 9/9 deprecated groups. The Greek `πρότυπα` command is exercised.
 
-The catalog must contain 1,593 entries / 2,397 usable aliases and retain
+The catalog must contain 1,593 entries / 2,953 usable aliases and retain
 `αρχική_τιμή_ατομικού → ATOMIC_VAR_INIT` in the historical `<stdatomic.h>` 1/1 profile while the
 primary C23 profile stays 88/88. C11 feature JSON must not expose `<stdbit.h>`, `<stdckdint.h>`,
 `stdc_count_ones`, or `ckd_add`, and C11 portability analysis is regression-tested.
@@ -208,7 +208,7 @@ ellinika-c πλατφόρμα επικύρωση --έξοδος REPORT.json --κ
 ```
 
 The regression computes the SHA-256 of the exact isolated executable independently and requires
-both the stdout JSON and saved JSON report to name that same hash, schema 1, version 0.25.0 and
+both the stdout JSON and saved JSON report to name that same hash, schema 1, the version in `docs/catalog.json` and
 `passed=true`. The report must contain the `installed Vim/Neovim runtime self-test` result. This
 protects the new requirement that baseline target validation needs no Python interpreter.
 
@@ -328,3 +328,10 @@ Run `python3 tests/shorthand.py` after building to compare all abbreviated macro
 expansions with the originals, check translated tokens, verify lookup and run
 the mixed example in both languages. `python3 tests/manual-colors.py` checks color
 contrast against declared CSS backgrounds and verifies the bilingual name layout.
+
+
+## Types, limits and layout
+
+The reference validator checks every keyword, type and structure tag for paired examples. The count of folded examples on each page must match the catalog, and the text inside each one must match the abbreviated source used by the GCC runner. The C17 type demo mixes long and short forms in one translation unit. GCC runs the original and the translated version and checks for `3 1`. The optional imaginary-type example prints `unsupported` on GCC and `1` on a system with imaginary support.
+
+For a visual check, open `docs/site/en/reference/wint-max.html` and switch to Greek. At 320, 390, 768 and 1297 CSS pixels check that the search button stays on one line, the field fits, the history table remains within the page and the short form expands. Check both themes and the coverage table. The CSS tests cover layout rules and palette contrast. They do not measure browser rendering.

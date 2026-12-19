@@ -8,7 +8,8 @@
 #define βεβαίωσε assert
 #define έλεγξ assert
 
-/* __STDC_VERSION_ASSERT_H__ — Δηλώνει έκδοση C23 της διεπαφής <assert.h> όταν το header είναι C23-conforming. */
+/* __STDC_VERSION_ASSERT_H__ — Δηλώνει την έκδοση της κεφαλίδας `<assert.h>` που παρέχει η υλοποίηση. */
+#define έκδοση_κεφαλίδας_διαβεβαιώσεων __STDC_VERSION_ASSERT_H__
 #define έκδοση_προτύπου_assert __STDC_VERSION_ASSERT_H__
 
 #endif /* ELLINIKA_C_ELLINIKA_ASSERT_H */

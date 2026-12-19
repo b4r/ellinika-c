@@ -5,8 +5,9 @@ This guide connects the design principles in `PHILOSOPHY.md` to the implementati
 ## Short names and GCC checks
 
 Use the optional `short` field on an existing catalog entry. It inherits the
-original alias semantics and lifecycle. Preserve the `greek` field and never
-create a second reference page for the same symbol. Keep the 854 short names
+original alias semantics and lifecycle. Use Greek letters in `greek` and `short`. The `legacy_greek` field
+keeps previously published mixed-script names working. It follows the original
+entry's availability and never creates a second page or enables a reference-only term. Keep the 1,152 short names
 and 1,543 full names distinct in counts. Test with `make gcc-examples` and
 report native and adapter results separately. Clang is optional.
 
@@ -16,12 +17,11 @@ Read PROGRESS.md, TODO.md and TESTING.md for the current inventory. Earlier date
 counts below document prior checkpoints. All 1,593 entries have notes, history
 and related references. The field audit covers 844 callable interfaces including
 68 entries marked callable_macro. Its zero counts measure presence alone.
-The 862 reference pairs, 31 header pairs and nine lessons have different test
+The 1,206 reference pairs, 31 header pairs and 16 lessons have different test
 paths. Only promote an expected output to verified after running both variants.
 Retain input, alternate outputs, feature requirements and bilingual output scope.
 The Node checks do not replace browser or editor validation. Never claim a complete
-signing run if the restricted-host option was used. Keep version 0.25.0 until
-an explicit release decision.
+signing run if the restricted-host option was used. The project owner published 1.0.0. Preserve that release and its tag.
 
 ## 1. Identity and non-negotiable aim
 
@@ -37,11 +37,11 @@ For example, `αν` maps to `if`, `για` to `for`, `ακέραιος` to `int`
 
 ## 2. Consolidated distribution and version policy
 
-The single source distribution contains the implementation and documentation for the version in `docs/catalog.json` under `project.version`. The current baseline is **`0.25.0`**. Documentation updates alone do not change that version. The `make source-archive` target creates `ellinika-c-source.zip` from this tree.
+The single source distribution contains the implementation and documentation for the version in `docs/catalog.json` under `project.version`. Use `make version` to read the current value. The project follows semantic versioning. The Git tag adds a leading `v` to the exact catalog version. The `make source-archive` target creates `ellinika-c-source.zip` from this tree.
 
 The selectable labels **K&R compatibility, C89, C90, C95, C99, C11, C17, C23**, and **C2y draft/WIP** refer to C language/history **profiles**, not multiple versions of Ελληνικά-C. Distinguish edition-level standards claims, GNU/Clang compiler flags, host implementation support and the actual Ελληνικά-C project version. K&R does not have a genuine ISO `-std=knr` mode: `gnu89` is a compatibility bridge, not exact K&R conformance. Do not promise full C2y support.
 
-Record meaningful changes in `docs/maintainer/history/CHANGELOG.md` and update the version only after release qualification. Keep current build instructions in the README.
+Record meaningful changes in `docs/maintainer/history/CHANGELOG.md` and set the catalog version before building the release candidate. Confirm it with `make check-version TAG=vX.Y.Z` using the proposed tag. Keep current build instructions in the README.
 
 ## 3. Authoritative sources and architecture
 
@@ -189,7 +189,7 @@ Produce one source archive with the C sources, catalog, header guides, paired la
 
 ## December 16, 2026 documentation development snapshot
 
-Keep `project.version` at 0.25.0 until an explicit release decision. All catalog summaries are now distinct EN/EL text; math-family signatures and parameters have been expanded. This is coverage of reference summaries and selected structured fields, not complete technical review of all C APIs. `tools/manual_model.py` renders CLI/man sections; HTML has the same structured catalog inputs and header/source links. `tests/docs-validate.py` audits generated local navigation and bilingual summary presence. The paired lab harness validates expected stdout and stderr conditions, isolates executions, and tests both C23 header examples where available. See `TODO.md` for unfinished technical depth, standards audits, platform checks and browser/editor review.
+At this historical checkpoint the catalog still reported 0.25.0. All catalog summaries are now distinct EN/EL text; math-family signatures and parameters have been expanded. This is coverage of reference summaries and selected structured fields, not complete technical review of all C APIs. `tools/manual_model.py` renders CLI/man sections; HTML has the same structured catalog inputs and header/source links. `tests/docs-validate.py` audits generated local navigation and bilingual summary presence. The paired lab harness validates expected stdout and stderr conditions, isolates executions, and tests both C23 header examples where available. See `TODO.md` for unfinished technical depth, standards audits, platform checks and browser/editor review.
 
 ## December 17, 2026: localized manual milestone
 

@@ -17,8 +17,8 @@ than rediscovering old discussions.
 | `self`-like conceptual wording | `εαυτός` | Used only in teaching contexts where it clarifies ownership/object relation; C itself has no `self`. |
 | `sqrtf` | `ρίζα_απλής_ακρίβειας` | Makes the `float` precision distinction explicit. |
 | `sqrtl` | `ρίζα_εκτεταμένης_ακρίβειας` | Makes the `long double` precision distinction explicit. |
-| `FLT_TRUE_MIN` | `ελάχιστο_θετικό_μη_μηδενικό_float` | Avoids the misleading literal phrase “true minimum”; states what the macro actually denotes. |
-| `FLT_DECIMAL_DIG` | `ψηφία_δεκαδικής_επανάκτησης_float` | Emphasizes round-trip recovery/serialization rather than generic “precision.” |
+| `FLT_TRUE_MIN` | `ελάχιστο_θετικό_μη_μηδενικό_απλής_ακρίβειας` | Avoids the misleading literal phrase “true minimum”; states what the macro actually denotes. |
+| `FLT_DECIMAL_DIG` | `ψηφία_δεκαδικής_επανάκτησης_απλής_ακρίβειας` | Emphasizes round-trip recovery/serialization rather than generic “precision.” |
 
 ## Review rules
 
@@ -45,17 +45,17 @@ than rediscovering old discussions.
 
 | C | Ελληνικά-C | Rationale |
 |---|---|---|
-| `__STDC_ENDIAN_LITTLE__` | `σειρά_byte_χαμηλού_πρώτα` | Describes least-significant-byte-first ordering rather than merely transliterating “little endian”. |
-| `__STDC_ENDIAN_BIG__` | `σειρά_byte_υψηλού_πρώτα` | Describes most-significant-byte-first ordering. |
+| `__STDC_ENDIAN_LITTLE__` | `λιγότερο_σημαντικό_μπάιτ_πρώτα` | Describes least-significant-byte-first ordering rather than merely transliterating “little endian”. |
+| `__STDC_ENDIAN_BIG__` | `περισσότερο_σημαντικό_μπάιτ_πρώτα` | Describes most-significant-byte-first ordering. |
 | `atomic_is_lock_free` | `είναι_ατομικό_χωρίς_κλείδωμα` | Makes the queried property explicit. |
 | `memory_order_relaxed` | `σειρά_χαλαρή` | Compact name, but documentation explicitly warns that relaxed atomicity is not general synchronization. |
 | `ckd_add` | `ελεγχόμενη_πρόσθεση` | The important teaching point is that overflow is reported by the operation. |
-| `stdc_count_ones` | `πλήθος_μονάδων_bit` | States the operation (population count) without relying on English jargon. |
+| `stdc_count_ones` | `πλήθος_μονάδων_μπιτ` | States the operation (population count) without relying on English jargon. |
 
 
 ## v0.12 operator/compatibility vocabulary
 
-The C95 `<iso646.h>` words are treated as historical spellings of operators, not as a second conceptual vocabulary. Ελληνικά-C therefore uses useful Greek forms such as `κατά_bit_και`, `κατά_bit_ή`, `κατά_bit_αποκλειστικό_ή`, `συμπλήρωμα_bit`, and `όχι_ίσο`, while recording `bitand`, `bitor`, `xor`, `compl`, and `not_eq` as C aliases.
+The C95 `<iso646.h>` words are treated as historical spellings of operators, not as a second conceptual vocabulary. Ελληνικά-C therefore uses useful Greek forms such as `κατά_μπιτ_και`, `κατά_μπιτ_ή`, `κατά_μπιτ_αποκλειστικό_ή`, `συμπλήρωμα_μπιτ`, and `όχι_ίσο`, while recording `bitand`, `bitor`, `xor`, `compl`, and `not_eq` as C aliases.
 
 For `<tgmath.h>`, generic-only narrowing names use explicit result precision, e.g. `γενική_πρόσθεση_σε_διπλή` → `dadd`, because the otherwise cryptic leading `d` encodes a real result-type property.
 
@@ -77,10 +77,17 @@ Examples:
 
 ## Unicode identifiers and technical substrings
 
-The source linter treats official Ελληνικά-C aliases as trusted vocabulary for
-mixed-script/confusable checks. This is a tooling exception, not a linguistic claim
-that every mixed Greek/Latin technical compound is ideal forever. Terminology audits
-may still replace such aliases through the normal documented-change process.
+Write new full names and abbreviations in NFC with Greek letters, ASCII
+digits and underscores. The documented preprocessor directives also have
+a leading `#`. Keep C names, standard symbols and header paths in their
+original spelling. Use `μπιτ` for a single binary digit and `μπάιτ` for a byte.
+In operator names, `δυφ` abbreviates δυαδικό ψηφίο, `αή` abbreviates
+αποκλειστικό Ή, and a final `_α` marks assignment.
+
+The catalog keeps 264 earlier spellings in `legacy_greek`. Of these, 258 are
+usable macros and six are reference-only search terms. The linter recognizes
+exact registered macros. Unrelated mixed-script identifiers still trigger
+ELU003. Use `python3 tests/shorthand.py` after rebuilding to check compatibility.
 
 For programmer-owned identifiers, natural single-script Greek is preferred where it
 communicates the concept clearly. NFC is the project's canonical comparison form for
