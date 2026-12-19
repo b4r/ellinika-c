@@ -1,7 +1,7 @@
 {
   "project": {
     "name": "Ελληνικά-C",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "description_el": "Ελληνικό λεξιλόγιο πάνω από πραγματικό ISO C μέσω του προεπεξεργαστή.",
     "description_en": "A Greek vocabulary layer over real ISO C using the preprocessor.",
     "description": "Ελληνικό λεξιλόγιο και εκπαιδευτική αναφορά για ISO C με πλήρη primary header audits, διατηρημένη ιστορική τεκμηρίωση, host feature probes και Unicode-aware Greek source linting.",

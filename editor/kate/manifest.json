@@ -2,7 +2,7 @@
   "schema": 1,
   "editor": "kate",
   "generated_from": "docs/catalog.json",
-  "ellinika_c_version": "1.1.0",
+  "ellinika_c_version": "1.1.1",
   "alias_count": 2953,
   "groups": {
     "Conditional": 5,
