@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.6.0 — Release helpers and C++ examples
+
+- Added `make help` and a short command guide after a default build. `make bump` previews versions. Explicit bumps update the catalog and regenerate resources.
+- Added optional Git reminders for the staged version and mismatched tags. `make tag-preview` checks the committed version and `make tag` creates a local annotated tag.
+- Added 25 C++ library names with full and short Greek spellings and nine paired examples. These cover bit sets, numeric limits, fractions, variant values and algorithms.
+- Added release workflow tests in a temporary Git repository and release instructions in both languages.
+
+## 1.5.0 — Full and short Greek C++ names
+
+- Added 62 standard library names for a total of 85, each with a full and a short spelling. Both namespace forms combine with either spelling. Unqualified names remain available.
+- Added 13 C keyword shortcuts, 12 of them shared with C++, and 10 additional C++ keyword and specifier shortcuts.
+- Added English and Greek member pages with independent spelling selectors, a lesson mixing all four forms of `std::cout` and 22 more runnable example pairs.
+- Updated CLI lookup and offline search. Tests cover each qualified combination and both versions of each example.
+
+## 1.4.0 — Greek namespace and numeric literals
+
+- Added `τυπ::` and `τυπική_βιβλιοθήκη::` for C++ library names, with 12 additional library mappings and three new paired examples. The earlier unqualified spellings continue to work.
+- Added Greek spellings for hexadecimal, octal and binary integers in C and C++, plus the optional C decimal suffixes DF, DD and DL. Added CLI lookup and a bilingual guide.
+- Updated 19 Greek examples and expanded the `quantum` example to compare the scale of `1.0DD` and `1.00DD`.
+
+## 1.3.0 — C++ starter vocabulary and one bilingual manual
+
+- Added separate Greek C++ headers with 89 mappings and 46 short forms. The driver selects C++17 by suffix and accepts explicit C++17, C++20 and C++23 modes.
+- Added five paired examples in both languages and a searchable C++ vocabulary. The C tools and 3,315 C spellings retain their existing scope.
+- Removed the duplicate HTML generator, obsolete root pages and two superseded validation reports. Both localized editions, the source register, the changelog and C standards history remain available.
+
 ## 1.2.0 — Short names and worked examples
 
 - Added 362 Greek shorthand aliases while preserving the previous 2,953 spellings. All 196 integer format macros have short names, including `διάβ_16_γ32` for `SCNxFAST32`.
@@ -18,8 +44,7 @@
 ## 1.0.0 — Published GitHub baseline
 
 The project owner published this version on GitHub. Earlier source snapshots
-still displayed 0.25.0. Their original test records and historical versions
-are preserved below and in the archived status and validation files.
+still displayed 0.25.0. Earlier changes are listed below.
 
 ## 0.25.0 — Historical C profiles + pre-C99 Greek source bridge
 

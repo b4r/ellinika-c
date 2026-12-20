@@ -28,10 +28,14 @@
       <item>ατ_τιμ</item>
     </list>
     <list name="Conditional">
+      <item>αλλ</item>
       <item>αλλιώς</item>
       <item>αν</item>
+      <item>επίλ</item>
       <item>επίλεξε</item>
+      <item>περ</item>
       <item>περίπτωση</item>
+      <item>προεπ</item>
       <item>προεπιλογή</item>
     </list>
     <list name="Repeat">
@@ -42,9 +46,13 @@
     <list name="Statement">
       <item>διακοπή</item>
       <item>επέστρεψε</item>
+      <item>επίστ</item>
+      <item>πήγ</item>
       <item>πήγαινε</item>
+      <item>σπάσε</item>
       <item>στ_βεβ</item>
       <item>στατική_βεβαίωση</item>
+      <item>συνέχ</item>
       <item>συνέχισε</item>
     </list>
     <list name="Type">
@@ -306,12 +314,15 @@
     <list name="StorageClass">
       <item>αποκλ_δ</item>
       <item>αποκλειστικός</item>
+      <item>αυτ</item>
       <item>αυτόματος</item>
       <item>ενσωμ</item>
       <item>ενσωματωμένος</item>
+      <item>εξωτ</item>
       <item>εξωτερικός</item>
       <item>ευμετ</item>
       <item>ευμετάβλητος</item>
+      <item>καταχ</item>
       <item>καταχωρητή</item>
       <item>ορ_τυπ</item>
       <item>ορισμός_τύπου</item>
@@ -319,6 +330,7 @@
       <item>σταθ_έκφρ</item>
       <item>σταθερή_έκφραση</item>
       <item>σταθερός</item>
+      <item>στατ</item>
       <item>στατικός</item>
       <item>τοπ_νημ</item>
       <item>τοπικός_νήματος</item>
@@ -2215,6 +2227,7 @@
       <item>κατά_μπιτ_και</item>
       <item>κατά_μπιτ_και_ανάθεση</item>
       <item>μέγεθος</item>
+      <item>μγθ</item>
       <item>οδηγ_υλ</item>
       <item>οδηγία_pragma</item>
       <item>στοίχ_του</item>

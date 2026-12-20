@@ -278,6 +278,10 @@ static int lint_identifiers_and_punctuation(LintContext *ctx,const char *src,siz
             if(cp=='/'&&p+1<end&&p[1]=='/'){p+=2;col+=2;st=LL_LINE_COMMENT;continue;}
             if(cp=='/'&&p+1<end&&p[1]=='*'){p+=2;col+=2;st=LL_BLOCK_COMMENT;continue;}
             if(cp=='"'){p+=n;col++;st=LL_STRING;continue;}
+            if(cp>='0' && cp<='9'){
+                size_t bytes=pp_number_end((const char*)p,(size_t)(end-p),0);
+                p+=bytes;col+=bytes;continue;
+            }
             if(cp=='\''){p+=n;col++;st=LL_CHAR;continue;}
             const char *hint=lint_punctuation_hint(cp);if(hint)lint_diag(ctx,false,line,col,"ELU009","%s",hint);
             bool start=(cp=='_')||(cp<128&&(isalpha((unsigned char)cp)))||(cp>=128&&unicode_xid_start(cp));

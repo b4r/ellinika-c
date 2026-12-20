@@ -1,0 +1,24 @@
+Ελληνικά-C   |   Build and test
+  make                  build and show a short guide
+  make build            build the CLI, headers and offline manual
+  make docs             export both manuals to build/generated-html
+  make test             run regression tests
+  make test-cpp         run C++ tests with CXX
+  make gcc-examples     test C examples including compatibility cases
+  make install          install the CLI under PREFIX
+  make uninstall        remove the installed CLI
+  make clean            remove generated build files
+
+Version and release
+  make version          print just the catalog version
+  make bump             preview the options below
+  make install-hooks    enable local commit and tag reminders
+  make uninstall-hooks  remove those reminders
+  make tag-preview      check the proposed tag against committed HEAD
+  make tag              create a local annotated tag for committed HEAD
+  make test-version     test version helpers in a temporary Git repository
+  make source-archive   package source files
+  make release-check    run extended validation
+
+Release order    bump once → make test → review and commit → make tag
+Pushing to a remote is always a separate step.

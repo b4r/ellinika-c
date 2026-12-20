@@ -12,14 +12,34 @@ From this directory on Linux run
     ./build/ellinika-c show αποκ_ε
 
 The sample prints 233168. Open docs/site/el/index.html or docs/site/en/index.html
-after building. The separately generated offline manual opens at el/index.html
-or en/index.html after extraction.
+after building. To export both editions, choose a fresh directory and run
+
+    ./build/ellinika-c docs ./ellinika-c-docs
+
+For C++17 install a C++ compiler and its standard library, then run
+
+    ./build/ellinika-c compile examples/cpp-vector.cpp -o build/vector
+    ./build/vector
+    ./build/ellinika-c cpp τυπ::διάνυσμα
+    make test-cpp
+
+For Greek numeric spellings run ./build/ellinika-c literals and open
+docs/site/en/numbers.html or docs/site/el/numbers.html.
+
+The vector example prints 12. Read docs/site/en/cpp.html or docs/site/el/cpp.html.
+Use CC to select a C compiler and CXX to select a C++ compiler.
 
 Read README.md and PROGRESS.md first. See TESTING.md for reproducibility,
 optional dependencies and test scope. The current open items are in TODO.md.
 The longer LLM-CONTINUITY.md preserves earlier implementation decisions.
 
-Run make version to read project.version from docs/catalog.json.
+Run make help for the command list and make version to read project.version.
+Run make bump for a preview. Choose one of make bump-patch, make bump-minor
+or make bump-major before a release commit if the version needs to change.
+Review the generated files, run make test, then stage and commit your changes.
+Use make tag-preview to check the committed version. Use make tag to create
+its local annotated tag. To enable reminders in a clone, run make install-hooks.
+Remove them with make uninstall-hooks.
 The implementation is in src/ellinika_c.c
 and src/*.inc. Edit docs/catalog.json and docs/header-guides.json together with
 the paired sources in docs/learning-labs. Regenerate with make. Distribute the

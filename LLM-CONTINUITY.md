@@ -7,14 +7,13 @@ This guide connects the design principles in `PHILOSOPHY.md` to the implementati
 Use the optional `short` field on an existing catalog entry. It inherits the
 original alias semantics and lifecycle. Use Greek letters in `greek` and `short`. The `legacy_greek` field
 keeps previously published mixed-script names working. It follows the original
-entry's availability and never creates a second page or enables a reference-only term. Keep the 1,514 short names
+entry's availability and never creates a second page or enables a reference-only term. Keep the 1,527 short names
 and 1,543 full names distinct in counts. Test with `make gcc-examples` and
 report native and adapter results separately. Clang is optional.
 
 ## Current handoff for the expanded manual
 
-Read PROGRESS.md, TODO.md and TESTING.md for the current inventory. Earlier dated
-counts below document prior checkpoints. All 1,593 entries have notes, history
+Read PROGRESS.md, TODO.md and TESTING.md for the current inventory. All 1,593 entries have notes, history
 and related references. The field audit covers 844 callable interfaces including
 68 entries marked callable_macro. Its zero counts measure presence alone.
 The 1,558 reference pairs, 31 header pairs and 16 lessons have different test
@@ -41,7 +40,7 @@ The single source distribution contains the implementation and documentation for
 
 The selectable labels **K&R compatibility, C89, C90, C95, C99, C11, C17, C23**, and **C2y draft/WIP** refer to C language/history **profiles**, not multiple versions of Ελληνικά-C. Distinguish edition-level standards claims, GNU/Clang compiler flags, host implementation support and the actual Ελληνικά-C project version. K&R does not have a genuine ISO `-std=knr` mode: `gnu89` is a compatibility bridge, not exact K&R conformance. Do not promise full C2y support.
 
-Record meaningful changes in `docs/maintainer/history/CHANGELOG.md` and set the catalog version before building the release candidate. Confirm it with `make check-version TAG=vX.Y.Z` using the proposed tag. Keep current build instructions in the README.
+Record meaningful changes in `docs/maintainer/history/CHANGELOG.md`. Use `make bump` for a preview and choose one bump command before the release commit. The bump regenerates the embedded resources. After testing and committing, use `make tag-preview` to check HEAD. The optional Git reminders are installed only by `make install-hooks`. The helpers in `tools/release.py` never push changes. Keep current build instructions in the README.
 
 ## 3. Authoritative sources and architecture
 
@@ -153,16 +152,9 @@ When changing catalog or generator source:
 6. Update `README.md`, this continuity file, `TODO.md`, `PROGRESS.md` and recorded test evidence; report failures/untested areas. Do not imply a release bump unless authorized and qualified.
 7. Package using the deterministic source archiver, inspect ZIP contents for no executable binaries, no redundant source archives, and presence of `src/`, `docs/catalog.json`, `include/`, `editor/vim/`, `tools/`, `tests/`.
 
-## 7. Evidence and known limits at this checkpoint
+## 7. C++ and verification
 
-Evidence recovered from the previous worktree (historical, **not automatically a test pass of this exact archive**):
-
-- Core recovered compiler baseline: version `0.25.0` and source-side target profile support to C23, with C2y marked WIP.
-- Latest reported source/documentation worktree: **70** improved library entries, **31** header guides, and **206 paired GCC/Clang lab checks / 412 compilations** with corresponding Ελληνικά-C vs conventional C outputs matching. Native Linux x86-64 build reported successful.
-- A wider `make test` run did not finish in the **previous** allotted execution time; **the clean extracted consolidated source archive was subsequently retested and all 27 native self-contained test checkpoints passed on Linux x86-64**, along with 206 paired GCC/Clang lab checks. This does not prove any other platform.
-- C23-only header demos needing newer libc/compiler support were labeled pending. No native Windows, macOS or ARM64 evidence is established by these documentation checks; runtime editor validation beyond Vim requires real target editors.
-
-Never report a successful build, platform check, reproducibility audit, docs equality check or release status without evidence from the appropriate run. For verification history details see `docs/maintainer/history/` and `PLATFORM-STATUS.md`; that history predates this consolidated archive and must be described accordingly.
+The `cpp` and `literals` sections of the catalog hold C++ and numeric spellings. Run `make test-literals` for the C bridge and numeric examples. Update `tools/cpp_vocabulary.py`, `tools/cpp_manual.py`, `tools/cpp_reference.py` and the examples together. Each standard library member needs two Greek spellings, a header, two summaries and an example ID. Include its short name with `τυπ::` in the corresponding example so the offline spelling controls can switch both parts independently. The native CLI remains C17. A C++ compiler is needed to compile C++ programs and run `make test-cpp`. See `TESTING.md` for the separate test scopes and `PLATFORM-STATUS.md` for platform evidence.
 
 ## 8. Future development priorities and open questions
 
@@ -185,14 +177,3 @@ Produce one source archive with the C sources, catalog, header guides, paired la
 ## 10. Philosophy in a sentence
 
 **Ελληνικά-C succeeds when Greek-speaking learners can learn and write real C in Greek, see the equivalent conventional C, understand the underlying semantics and historical evolution, and compile reliably—without the tooling concealing the risks and richness of the original language.**
-
-
-## December 16, 2026 documentation development snapshot
-
-At this historical checkpoint the catalog still reported 0.25.0. All catalog summaries are now distinct EN/EL text; math-family signatures and parameters have been expanded. This is coverage of reference summaries and selected structured fields, not complete technical review of all C APIs. `tools/manual_model.py` renders CLI/man sections; HTML has the same structured catalog inputs and header/source links. `tests/docs-validate.py` audits generated local navigation and bilingual summary presence. The paired lab harness validates expected stdout and stderr conditions, isolates executions, and tests both C23 header examples where available. See `TODO.md` for unfinished technical depth, standards audits, platform checks and browser/editor review.
-
-## December 17, 2026: localized manual milestone
-
-The manual follows the PHP manual layout. It has separate language editions, compact indexes for categories, headers and functions, a contextual sidebar, breadcrumbs, previous and next links, and numbered example pairs with output. Omit the issue-reporting panel. Optional local and community notes retain their original attribution. Preserve ISO C semantics and existing aliases. Linux remains the primary qualification target. The automated release workflow publishes the six-platform bundle only after all build jobs pass.
-
-The offline editions use `tools/localized_manual.py`, `tools/manual_lessons.py` and `docs/manual-assets/`. Run `tests/manual-lessons.py` to check the examples and `tests/docs-validate.py` to check navigation and symmetry across editions. The generated `manual-coverage.json` tracks missing fields. Full technical review is still pending.

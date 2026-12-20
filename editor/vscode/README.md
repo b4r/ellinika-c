@@ -1,11 +1,11 @@
 # Ελληνικά-C for Visual Studio Code
 
-Generated from `docs/catalog.json` (3,315 usable Greek aliases).
+Generated from `docs/catalog.json` (3,328 usable Greek aliases).
 The extension layers Ελληνικά-C scopes over VS Code's ordinary C TextMate grammar and does not hard-code colors.
 
 ## Install
 
-Copy this folder to a VS Code extension directory (for example `~/.vscode/extensions/ellinika-c-1.2.0` on desktop VS Code), then restart VS Code.
+Copy this folder to a VS Code extension directory (for example `~/.vscode/extensions/ellinika-c-1.6.0` on desktop VS Code), then restart VS Code.
 
 Files named `*.ellinika.c` and `*.ελληνικά.c` select Ελληνικά-C directly.  The small extension host also inspects the first 120 lines of ordinary `.c` documents and switches them when it finds an Ελληνικά-C include.
 

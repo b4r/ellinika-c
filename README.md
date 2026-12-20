@@ -1,8 +1,8 @@
 # Ελληνικά-C — one source tree
 
-**Greek on the surface; genuine ISO C underneath.** Ελληνικά-C is a Greek-language vocabulary, learning and reference layer over the ordinary C language and its standard library. It is **not** a new compiler, VM, garbage collector, replacement libc, or new dialect with changed semantics.
+Ελληνικά-C lets you write C with Greek names and compile it with a native C compiler. It also offers a starter vocabulary for C++17 and later. Both use the standard preprocessor. The offline manual includes Greek and English editions.
 
-The CLI, manuals, editor packages and release builds share one project version in [docs/catalog.json](docs/catalog.json) under `project.version`. Run `make version` to print it. See the [changelog](docs/maintainer/history/CHANGELOG.md) for the published baseline and subsequent changes. K&R, C89 through C23 and draft C2y identify C language profiles.
+The CLI, manuals, editor packages and release builds share one project version in [docs/catalog.json](docs/catalog.json) under `project.version`. Run `make help` to see commands, `make version` to print the version or `make bump` to preview [release options](#versioning). See the [changelog](docs/maintainer/history/CHANGELOG.md) for the published baseline and subsequent changes. K&R, C89 through C23 and draft C2y identify C language profiles.
 
 ```c
 #include <ellinika-c/ελληνικά.h>
@@ -19,6 +19,76 @@ The CLI, manuals, editor packages and release builds share one project version i
 ```
 
 Output: `233168`. The actual compiler is the host's GCC, Clang or another supported C toolchain; Ελληνικά-C provides the vocabulary, reference, diagnostics, translation bridge and compiler driver.
+
+## Start with C++ · Πρώτα βήματα στη C++
+
+Use a C++ compiler and standard library for C++ programs. The CLI itself still builds with a C compiler and Python. Reading the exported manual requires neither compiler.
+
+```cpp
+#include <iostream>
+#include <ellinika-c/ελληνικά.hpp>
+
+ακέραιος κύρια() {
+    τυπ::ροή_εξόδου << "Γεια σου, C++!\n";
+    επέστρεψε 0;
+}
+```
+
+```sh
+make -j"$(nproc)"
+./build/ellinika-c compile examples/cpp-hello.cpp -o build/hello
+./build/hello
+./build/ellinika-c cpp τυπ::διάνυσμα
+CXX=g++ ./build/ellinika-c compile examples/cpp-vector.cpp --std c++20 -o build/vector
+./build/vector
+```
+
+| English | Ελληνικά |
+|---|---|
+| Open `docs/site/en/cpp.html`. Nine introductory examples and 31 library examples pair Greek code with ordinary C++. | Άνοιξε το `docs/site/el/cpp.html`. Εννέα εισαγωγικά παραδείγματα και 31 παραδείγματα της βιβλιοθήκης παρουσιάζουν τον ίδιο κώδικα σε Ελληνικά-C++ και σε C++. |
+| Include the standard headers first, then `<ellinika-c/ελληνικά.hpp>` or `<ellinika-c/ellinika.hpp>`. Use the `.h` headers for C. | Βάλε πρώτα τις τυπικές κεφαλίδες και μετά την `<ellinika-c/ελληνικά.hpp>` ή την `<ellinika-c/ellinika.hpp>`. Οι κεφαλίδες `.h` προορίζονται για τη C. |
+| `compile` and `preprocess` select C++17 for `.cpp`, `.cc`, `.cxx` and `.C`. Choose `--std c++17`, `c++20` or `c++23` explicitly to override the suffix. | Οι εντολές `compile` και `preprocess` επιλέγουν C++17 για `.cpp`, `.cc`, `.cxx` και `.C`. Με την επιλογή `--std` μπορείς να ορίσεις `c++17`, `c++20` ή `c++23` ανεξάρτητα από την κατάληξη. |
+| Set `CXX` to one executable name or path. Pass extra flags to the command. MSVC uses `/std:c++latest` for `c++23`. | Η `CXX` δέχεται όνομα ή διαδρομή εκτελέσιμου. Δώσε επιπλέον επιλογές στην εντολή. Για `c++23` ο MSVC χρησιμοποιεί `/std:c++latest`. |
+
+### Mixing spellings · Συνδυασμός ονομάτων
+
+Choose either form on each side of `::`. All four lines in `examples/cpp-mixed.cpp` write to `std::cout`.
+Διάλεξε πλήρες ή σύντομο όνομα σε κάθε πλευρά του `::`. Και οι τέσσερις γραφές αντιστοιχούν στην ίδια ροή εξόδου.
+
+| Namespace · Χώρος ονομάτων | Full · Πλήρες | Short · Σύντομο |
+|---|---|---|
+| `τυπική_βιβλιοθήκη` | `τυπική_βιβλιοθήκη::ροή_εξόδου` | `τυπική_βιβλιοθήκη::έξ_κ` |
+| `τυπ` | `τυπ::ροή_εξόδου` | `τυπ::έξ_κ` |
+
+Use `ellinika-c cpp τυπική_βιβλιοθήκη::έξ_κ` to see all four. Browse `docs/site/en/cpp/cout.html` to change both parts in the example. The two unqualified names also work. Each Greek library macro includes `std::`, so use `std::cout` when writing the English prefix.
+
+Δοκίμασε την εντολή `ellinika-c cpp τυπική_βιβλιοθήκη::έξ_κ` ή άλλαξε τις δύο επιλογές στο `docs/site/el/cpp/cout.html`. Μπορείς επίσης να γράψεις `ροή_εξόδου` ή `έξ_κ` χωρίς πρόθεμα. Η ελληνική μακροεντολή περιλαμβάνει ήδη το `std::`.
+
+Run `ellinika-c cpp` to list 188 C++ mappings with 167 short forms, plus the Greek namespace. The C++ layer covers selected language and library names. The editor packages, teaching diagnostics, `translate`, `explain`, `lint`, `features` and `portability` still target C. The selected C++ compiler supplies C++ diagnostics.
+
+Use `τυπ::` or `τυπική_βιβλιοθήκη::` with Greek library names. For example, `τυπ::διάνυσμα<ακ>`, `τυπ::διάν<ακ>` and `διάνυσμα<ακ>` all refer to `std::vector<int>`. Native `std::vector<int>` still works. Keep `std::` for English names because the existing Greek macros already include it.
+
+## Numeric literals · Αριθμητικές σταθερές
+
+| Standard | Full form | Short form | Availability |
+|---|---|---|---|
+| `0x0ab3` | `δεκαεξαδικό(0ab3)` | `β16(0ab3)` | C and C++ |
+| `052` | `οκταδικό(52)` | `β8(52)` | C and C++ |
+| `0b101010` | `δυαδικό(101010)` | `β2(101010)` | C23 and C++14 onward |
+| `1.0DF` | `δεκαδική_σταθερά32(1.0)` | `δ32(1.0)` | C with decimal support |
+| `1.0DD` | `δεκαδική_σταθερά64(1.0)` | `δ64(1.0)` | C with decimal support |
+| `1.0DL` | `δεκαδική_σταθερά128(1.0)` | `δ128(1.0)` | C with decimal support |
+
+Supply a single literal token. Leave the base prefix or floating suffix to the helper. Write a minus sign outside the parentheses. `δ64(1.00)` produces `1.00DD` with the trailing zeros intact. A compiler can support the literal even if its C library lacks `quantum`. See `docs/site/en/numbers.html` for examples.
+
+Δώσε μία σταθερά χωρίς πρόθεμα βάσης ή κατάληξη τύπου και βάλε το αρνητικό πρόσημο έξω από τις παρενθέσεις. Το `δ64(1.00)` παράγει `1.00DD` και διατηρεί τα τελικά μηδενικά. Ο μεταγλωττιστής μπορεί να δέχεται τη σταθερά ακόμη και αν η βιβλιοθήκη C δεν παρέχει τη `quantum`. Δες τα παραδείγματα στο `docs/site/el/numbers.html`.
+
+```sh
+./build/ellinika-c literals
+./build/ellinika-c compile examples/numbers.c --std c23 -o build/numbers
+./build/numbers
+make test-literals
+```
 
 ## Binary downloads and GitHub Actions
 
@@ -54,7 +124,7 @@ The **Build Ελληνικά-C** workflow in `.github/workflows/build.yml` build
 eight targets. A numbered tag must match the catalog before any build starts.
 Each job checks the executable format, architecture and version,
 looks up a Greek abbreviation, exports both manuals, then compiles and runs
-a Greek C17 example in a temporary directory. Each passing job retains its
+Greek C17 and C++17 examples in a temporary directory using the runner’s host compilers. Linux glibc jobs also run `make test-cpp test-literals`. Each passing job retains its
 archive in **Actions** for seven days.
 
 | Event | Automatic publication after all eight builds pass |
@@ -66,15 +136,38 @@ archive in **Actions** for seven days.
 
 ### Versioning
 
-Use `MAJOR.MINOR.PATCH` in the catalog. Increment the patch number for
-compatible fixes, the minor number for compatible features, and the major
-number for breaking changes. Prefix the Git tag with `v` only. If the catalog
-includes a prerelease suffix, the tag must include the same suffix.
+Run `make help` for a list of commands. Plain `make` still builds the project and prints a short guide. If your shell already provides Make completion, type `make bump-` and press Tab twice.
 
-After editing the catalog, run `make` and `make test`. Commit the regenerated
-text files alongside the catalog. Check a proposed tag with
-`make check-version TAG=v1.2.0` before tagging the tested commit. Use a new
-tag for each release and preserve existing tags.
+| Command | Effect |
+|---|---|
+| `make version` | Print the current catalog version. |
+| `make bump` | Show the next patch, minor and major numbers without editing anything. `make version bump` and `make version-bump` also show this preview. |
+| `make bump-patch` | Increment the last number for compatible fixes. |
+| `make bump-minor` | Increment the middle number for a new feature and reset the patch to zero. |
+| `make bump-major` | Increment the first number for an incompatible change and reset the others to zero. |
+| `make bump VERSION=2.0.0-rc.1` | Set an explicit higher version, including a prerelease if needed. Omit the leading `v`. |
+| `make tag-preview` | Compare the catalog with committed HEAD and check that the tag is available locally. |
+| `make tag` | Create an annotated local tag for that commit. |
+
+**Once per clone**, run `make install-hooks` if you want reminders. An ordinary commit shows the staged version, including any difference from your working copy. A numbered tag that disagrees with its target commit prints a warning. These reminders allow Git to finish. They never stage, bump, commit, tag or push anything. Tag warnings use Git’s reference transaction hook and may also appear when fetching tags. Run `make uninstall-hooks` to remove the reminders. Both commands preserve unrelated hooks and respect a custom `core.hooksPath`. For an existing hook setup, the standalone scripts live in `tools/hooks/`.
+
+**For a release**, choose one bump command before the release commit. Skip the bump if the catalog already has the desired version. The bump updates `docs/catalog.json` and regenerates resources. For example, to prepare a compatible feature release, run
+
+```sh
+make bump-minor
+make test
+git status --short
+git diff --stat
+```
+
+Review and stage the intended source and generated changes, then commit. After committing, run
+
+```sh
+make tag-preview
+make tag
+```
+
+The tag helper requires a clean tracked tree and reads the committed version. It never replaces an existing tag. A catalog value of `1.6.0` gives `v1.6.0`. To check a proposed spelling against the working catalog alone, use `make check-version TAG=v1.6.0` with the appropriate number. Pushing is a separate step. For a remote named `origin` you can push the branch with `git push origin HEAD` and the specific tag with `git push origin "refs/tags/v$(make -s version)"`.
 
 Each publication includes the eight archives and `SHA256SUMS`.
 The release job alone requests `contents: write`. It uses the automatic
@@ -100,6 +193,14 @@ Windows σε AMD64 και ARM64. Κάθε αρχείο περιλαμβάνει 
 Η ετικέτα πρέπει να ταιριάζει ακριβώς με την έκδοση του καταλόγου, μαζί με
 τυχόν κατάληξη δοκιμαστικής έκδοσης όπως `-rc.1`. Τα αρχεία συνοδεύονται από
 το `SHA256SUMS`. Τα pull requests παράγουν αρχεία μόνο στην ενότητα **Actions**.
+
+### Αλλαγή έκδοσης
+
+Η εντολή `make help` εμφανίζει τις διαθέσιμες εντολές. Η `make bump` δείχνει τις επόμενες εκδόσεις χωρίς να αλλάζει αρχεία. Για διορθώσεις δώσε `make bump-patch`, για νέες δυνατότητες `make bump-minor` και για ασύμβατες αλλαγές `make bump-major`. Διάλεξε μία από αυτές πριν από την καταχώριση της έκδοσης. Αν ο κατάλογος έχει ήδη τη σωστή έκδοση, παράλειψε αυτό το βήμα.
+
+Εκτέλεσε `make test`, έλεγξε τις αλλαγές και καταχώρισέ τες στο Git. Στη συνέχεια η `make tag-preview` ελέγχει την τελευταία καταχώριση και η `make tag` δημιουργεί την αντίστοιχη τοπική ετικέτα. Η αποστολή στο αποθετήριο γίνεται χωριστά.
+
+Για προαιρετικές υπενθυμίσεις κατά την καταχώριση ή τη δημιουργία ετικέτας, εκτέλεσε μία φορά `make install-hooks` σε κάθε τοπικό αντίγραφο. Οι προειδοποιήσεις δεν εμποδίζουν το Git. Αφαιρούνται με `make uninstall-hooks`.
 
 ## Build from source
 
@@ -220,15 +321,16 @@ C17 remains the default portability target. A requested historical or newer C pr
 | Path | Purpose |
 |---|---|
 | `src/ellinika_c.c`, `src/*.inc` | **Actual native C implementation** (CLI, compiler bridge, translation, diagnostics, lint, etc.) |
-| `docs/catalog.json` | **Only authoritative Greek/C vocabulary and reference catalog** (1,593 entries, 1,543 full names, 1,514 short forms and 258 compatibility aliases) |
+| `docs/catalog.json` | **C and C++ vocabulary and reference catalog** (C has 1,593 entries, 1,543 full names, 1,527 short forms and 258 compatibility aliases) |
 | `docs/header-guides.json` | Bilingual purpose, background, history and example source for all 31 C23 standard headers |
 | `docs/learning-labs/` | Progressive executable English/Greek paired examples and tests |
 | `docs/diagnostics.json` | Compiler diagnostic explanation rules |
 | `tools/build.py` | Generate offline HTML docs, man pages and Greek header sources |
 | `tools/localized_manual.py`, `tools/manual_lessons.py`, `docs/manual-assets/` | Shared page structure, bilingual lessons, styling and offline navigation |
+| `tools/cpp_vocabulary.py`, `tools/cpp_manual.py`, `tools/cpp_reference.py` | Generate the C++ headers and guide from `cpp` in the catalog and `examples/cpp-*.cpp` |
 | `tools/build_vim.py`, `tools/build_editors.py` | Produce syntax/indent/filetype support from the catalog |
 | `tools/embed.py` | Create generated C resource section embedded in the native executable |
-| `include/ellinika-c/` | **Text C header sources** generated from the catalog; included for reading and direct use |
+| `include/ellinika-c/` | **C and C++ header sources** generated from the catalog; included for reading and direct use |
 | `editor/vim/` | **Vim/Neovim highlighting**, filetype detection, indentation, help, and plugin source |
 | `editor/kate/`, `editor/vscode/`, `editor/sublime/`, `editor/textmate/` | Other editor package sources (not compiled binaries) |
 | `tests/`, `platform-kit/` | Build, behavior, portability and native validation procedures |
@@ -256,15 +358,17 @@ The English and Greek editions each cover 1,593 entries. The reference has 844 d
 
 ### Offline manual / Εγχειρίδιο εκτός σύνδεσης
 
+When upgrading, export to a fresh directory. The exporter leaves unrelated files in place, including obsolete pages from older exports. The current editions live under `en/` and `el/`. The root `index.html` selects a language and `sources.html` opens the source register.
+
 | English | Ελληνικά |
 | --- | --- |
 | Open `docs/site/en/index.html` after building. | Μετά τη μεταγλώττιση άνοιξε το `docs/site/el/index.html`. |
 | Search by C name, full Greek name or short form. Try `dsqrt`, `γενική_ρίζα_σε_διπλή` or `ρίζα_δ`. | Αναζήτησε το όνομα στη C, την πλήρη ελληνική γραφή ή τη σύντομη μορφή. Δοκίμασε `dsqrt`, `γενική_ρίζα_σε_διπλή` ή `ρίζα_δ`. |
 | Use the language switch to open the corresponding page. With JavaScript enabled, it keeps the selected section or search term. | Άλλαξε γλώσσα για να ανοίξεις την αντίστοιχη σελίδα. Με ενεργοποιημένη τη JavaScript διατηρείται η επιλεγμένη ενότητα ή ο όρος αναζήτησης. |
 
-The executable can export both editions into a single directory. Open its index to select a language. Older resources are available from `legacy.html`.
+The executable can export both editions into a single directory. Open its index to select a language.
 
-Το εκτελέσιμο εξάγει και τις δύο εκδόσεις στον ίδιο κατάλογο. Άνοιξε την αρχική σελίδα για να επιλέξεις γλώσσα. Το παλαιότερο υλικό παραμένει διαθέσιμο στο `legacy.html`.
+Το εκτελέσιμο εξάγει και τις δύο εκδόσεις στον ίδιο κατάλογο. Άνοιξε την αρχική σελίδα για να επιλέξεις γλώσσα.
 
 ```sh
 ./build/ellinika-c docs ./manual

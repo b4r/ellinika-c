@@ -67,7 +67,7 @@ def main():
             check('compiled Ελληνικά-C program executes natively',False,'compile step failed')
         docs=td/'docs'
         rc,dout,derr=run([binary,'docs',docs])
-        check('offline HTML documentation export',rc==0 and (docs/'index.html').is_file() and (docs/'theme.js').is_file() and (docs/'editor.html').is_file(),dout+derr)
+        check('offline HTML documentation export',rc==0 and (docs/'index.html').is_file() and (docs/'theme.js').is_file() and all((docs/lang/page).is_file() for lang in ('en','el') for page in ('tools.html','cpp.html')),dout+derr)
         editor=td/'vim-runtime'
         rc,eout,eerr=run([binary,'editor','vim',editor])
         check('embedded Vim/Neovim editor package export',rc==0 and (editor/'syntax'/'ellinika-c.vim').is_file() and (editor/'indent'/'ellinika-c.vim').is_file() and (editor/'doc'/'ellinika-c.txt').is_file(),eout+eerr)

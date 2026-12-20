@@ -580,6 +580,11 @@ int main(void) {
         p(t('Compare the translation with the C version and look up printf.',
             'Σύγκρινε τη μετάφραση με την έκδοση σε C και αναζήτησε τη συνάρτηση printf.'))+
         block('./build/ellinika-c translate hello.c\n./build/ellinika-c show printf'))
+    tools += section('cpp',t('Optional C++ compiler','Προαιρετικός μεταγλωττιστής C++'),
+        p(t('Install a C++17 compiler and its standard library to run the C++ examples. Set CXX to select the compiler.',
+            'Για τα παραδείγματα της C++ εγκατάστησε μεταγλωττιστή C++17 και την τυπική βιβλιοθήκη του. Επίλεξε μεταγλωττιστή με τη μεταβλητή CXX.'))+
+        block('CXX=g++ ./build/ellinika-c compile examples/cpp-vector.cpp -o build/vector\n./build/vector\nmake test-cpp')+
+        '<p>'+link('cpp.html',t('Getting started with C++','Πρώτα βήματα στη C++'))+'</p>')
     tools += section('docs',t('Offline reference','Εγχειρίδιο εκτός σύνδεσης'),
         p(t('The executable includes both editions. Export them together and choose a language on the opening page.',
             'Το εκτελέσιμο περιέχει και τις δύο εκδόσεις. Εξήγαγέ τες μαζί και επίλεξε γλώσσα στην αρχική σελίδα.'))+
@@ -592,12 +597,23 @@ int main(void) {
     tools += section('editors',t('Editor support','Υποστήριξη επεξεργαστών κειμένου'),
         block('./build/ellinika-c editor vim\n./build/ellinika-c editor nvim'))
     tools += section('install',t('Optional system installation','Προαιρετική εγκατάσταση στο σύστημα'),
-        p(t('Install the command for all users. Compiling a program still requires a C compiler.',
-            'Εγκατάστησε την εντολή για όλους τους χρήστες. Για να μεταγλωττίσεις προγράμματα χρειάζεσαι μεταγλωττιστή C.'))+
+        p(t('Install the command for all users. Use a C compiler for C programs and a C++ compiler for C++ programs.',
+            'Εγκατάστησε την εντολή για όλους τους χρήστες. Χρησιμοποίησε μεταγλωττιστή C για τα προγράμματα C και μεταγλωττιστή C++ για τα προγράμματα C++.'))+
         block('sudo make install\nellinika-c version')+
         p(t('To remove the installation later, run this command from the same source directory.',
             'Για απεγκατάσταση εκτέλεσε αργότερα την εντολή από τον ίδιο κατάλογο πηγαίου κώδικα.'))+
         block('sudo make uninstall'))
+    tools += section('version', t('Version and Git reminders', 'Έκδοση και υπενθυμίσεις Git'),
+        p(t('In the source directory, preview the next versions without editing files.',
+            'Στον κατάλογο του πηγαίου κώδικα δες τις επόμενες εκδόσεις χωρίς να αλλάξεις αρχεία.')) +
+        block('make help\nmake version\nmake bump') +
+        p(t('Before a release commit, choose one command if the version needs to change. Use make bump-patch for fixes, make bump-minor for compatible features or make bump-major for incompatible changes. The command also regenerates the resources.',
+            'Πριν από την καταχώριση μιας νέας έκδοσης, διάλεξε μία εντολή αν χρειάζεται αλλαγή αριθμού. Χρησιμοποίησε make bump-patch για διορθώσεις, make bump-minor για συμβατές προσθήκες ή make bump-major για ασύμβατες αλλαγές. Η εντολή δημιουργεί ξανά και τα συνοδευτικά αρχεία.')) +
+        p(t('Run make test, review the changes and commit them. Then preview the tag and create it locally. Nothing is pushed.',
+            'Εκτέλεσε make test, έλεγξε τις αλλαγές και καταχώρισέ τες στο Git. Έπειτα έλεγξε την ετικέτα και δημιούργησέ την τοπικά. Δεν γίνεται αποστολή.')) +
+        block('make tag-preview\nmake tag') +
+        p(t('Run make install-hooks once per clone for reminders about the staged version and warnings about mismatched release tags. These messages allow Git to proceed. Run make uninstall-hooks to remove them.',
+            'Εκτέλεσε make install-hooks μία φορά σε κάθε τοπικό αντίγραφο για υπενθυμίσεις σχετικά με την έκδοση προς καταχώριση και για προειδοποιήσεις όταν η ετικέτα διαφέρει από την έκδοση. Το Git συνεχίζει κανονικά. Για αφαίρεση δώσε make uninstall-hooks.')))
     yield 'tools.html',t('Installation and tools on Linux','Εγκατάσταση και εργαλεία σε Linux'),tools
     editions=[('K&R',t('Pre-standard historical C, not an ISO edition.','Ιστορική C πριν από την τυποποίηση, όχι έκδοση ISO.')),('C89 / C90',t('The first ANSI/ISO standard baseline, including the classic standard library.','Η πρώτη βάση ANSI/ISO, με την κλασική τυπική βιβλιοθήκη.')),('C95',t('Amendment 1 to C90, with wide-character and alternative-token facilities.','Τροποποίηση 1 της C90, με δυνατότητες ευρέων χαρακτήρων και εναλλακτικών συμβόλων.')),('C99',t('Introduced features including declarations in for initializers, long long, designated initializers and complex arithmetic.','Εισήγαγε μεταξύ άλλων δηλώσεις στον αρχικοποιητή for, long long, καθορισμένους αρχικοποιητές και μιγαδική αριθμητική.')),('C11',t('Added atomic types, generic selection, static assertions and thread facilities, some conditionally supported.','Πρόσθεσε ατομικούς τύπους, γενική επιλογή, στατικές βεβαιώσεις και δυνατότητες νημάτων, ορισμένες υπό προϋποθέσεις.')),('C17',t('A corrective revision of C11 rather than a major new language feature release.','Διορθωτική αναθεώρηση της C11 και όχι έκδοση με μείζονες νέες δυνατότητες.')),('C23',t('Adds features including nullptr, typeof and bit/checked-arithmetic headers; also changes or removes historical facilities. Compiler and libc support must be checked separately.','Προσθέτει δυνατότητες όπως nullptr, typeof και κεφαλίδες bit/ελεγχόμενης αριθμητικής· επίσης αλλάζει ή αφαιρεί ιστορικές δυνατότητες. Ελέγξτε χωριστά μεταγλωττιστή και libc.')),('C2y',t('Working-draft material; do not treat as a published ISO edition.','Υλικό υπό διαμόρφωση· δεν αντιμετωπίζεται ως δημοσιευμένη έκδοση ISO.'))]
     yield 'standards.html',t('C standards and portability','Πρότυπα C και φορητότητα'),p(t('The catalog records the standard profile of each interface. A vocabulary alias does not implement a missing host library function. A successful compiler probe tests that configuration, not complete standards conformance.','Ο κατάλογος καταγράφει το προφίλ προτύπου κάθε διεπαφής. Ένα λεξιλογικό ψευδώνυμο δεν υλοποιεί συνάρτηση που λείπει από τη βιβλιοθήκη του συστήματος. Ένας επιτυχημένος έλεγχος αφορά τη συγκεκριμένη διαμόρφωση, όχι πλήρη συμμόρφωση.'))+'<dl>'+''.join('<dt>'+escape(v)+'</dt><dd>'+p(desc)+'</dd>' for v,desc in editions)+'</dl>'+section('probe',t('Check your host','Ελέγξτε το σύστημά σας'),block('ellinika-c features --std c17\nellinika-c features --std c23 --json')+p(t('The current compiler and headers decide which interfaces are available.','Ο τρέχων μεταγλωττιστής και οι κεφαλίδες καθορίζουν ποιες διεπαφές είναι διαθέσιμες.')))

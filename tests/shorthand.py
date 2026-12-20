@@ -15,7 +15,7 @@ binary = root/'build/ellinika-c'
 site = root/'docs/site'
 entries = json.loads((root/'docs/catalog.json').read_text())['entries']
 shorts = [e for e in entries if e.get('short')]
-assert len(shorts)==1514
+assert len(shorts)==1527
 assert sum(e.get('aliasable', True) for e in entries)==1543
 validate_shorts(entries)
 by_c={e['c']:e for e in entries}

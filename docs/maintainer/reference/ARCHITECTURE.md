@@ -6,7 +6,7 @@
 docs/catalog.json
       |
       +--> tools/build.py
-      |      +--> include/ellinika-c/*.h
+      |      +--> include/ellinika-c/*.h and *.hpp
       |      +--> docs/site/*
       |      +--> docs/learn.txt
       |      +--> docs/history.txt
@@ -78,7 +78,7 @@ programmer-owned Greek identifiers remain untouched.
 
 `tools/build.py` maintains an original project history timeline and compatibility
 notes. They generate both `docs/history.txt` for `ellinika-c history` and
-`docs/site/history.html`. Historical information is kept separate from current
+`docs/site/en/standards.html`. Historical information is kept separate from current
 primary coverage rather than deleted when C evolves.
 
 ## Host capability probe path (v0.13)
@@ -139,7 +139,7 @@ the build host's Unicode database.
 ## Diagnostic teaching architecture (v0.15)
 
 `docs/diagnostics.json` is the maintainer source for stable ELDxxx rules.
-`tools/build.py` turns it into `diagnostics.html`/`docs/diagnostics.txt`;
+`tools/build.py` generates `docs/diagnostics.txt` from it;
 `tools/embed.py` emits the same rule table into `src/generated.inc`. Runtime matching
 lives in `src/diagnostics.inc`.
 

@@ -28,7 +28,7 @@ entries=json.loads((root/'docs/catalog.json').read_text())['entries']
 assert len({e['id'] for e in entries})==len(entries)
 assert all(english_summary(e) and re.search(r'[\u0370-\u03ff]',e['summary_el']) and e['summary_el'] != e['summary_en'] for e in entries), 'Incomplete bilingual summary'
 for e in entries:
-    assert (site/'reference'/slug(e)).is_file()
+    assert all((site/lang/'reference'/slug(e)).is_file() for lang in ('en','el'))
     assert (man/('ellinika-c-'+slug(e)[:-5]+'.7')).is_file()
 report={'entries':len(entries),'english_summary_present':sum(bool(english_summary(e)) for e in entries),'greek_summary_present':sum(bool(re.search(r'[\u0370-\u03ff]',e['summary_el'])) for e in entries),'explicit_declarations':sum(bool(e.get('c_declaration')) for e in entries),'paired_examples':sum(bool(ex.get('c_code') and ex.get('code')) for e in entries for ex in e.get('examples',[])),'expected_output_declared':sum(bool(ex.get('expected_verified') or ex.get('expected')) for e in entries for ex in e.get('examples',[])),'html_pages':len(pages),'local_links_checked':count,'broken_links':broken}
 
@@ -102,8 +102,10 @@ edition_paths = [{p.relative_to(site/lang) for p in (site/lang).rglob('*.html')}
 assert edition_paths[0] == edition_paths[1]
 for relative in sorted(edition_paths[0]):
     assert edition_page('en',relative) == edition_page('el',relative),relative
+assert {p.name for p in site.glob('*.html')} == {'index.html','sources.html'}
+assert not any((site/name).exists() for name in ('reference','headers','style.css','search.js','community.js'))
 landing = (site/'index.html').read_text(encoding='utf-8')
-assert all(f'href="{name}.html"' in landing for name in ['en/index','el/index','legacy'])
+assert all(f'href="{name}.html"' in landing for name in ['en/index','el/index'])
 # Old bookmarks use the root URL. It must include the complete manual, with
 # paths relative to the export directory, even when opened without JavaScript.
 register = (root/'docs/SOURCES.md').read_text(encoding='utf-8')
@@ -153,7 +155,7 @@ for lang,other in [('en','el'),('el','en')]:
                 if ex.get(key):
                     assert '<pre class="output">'+escape(ex[key])+'</pre>' in html, (p, key)
         assert 'Found a problem?' not in html and 'Found A Problem?' not in html,(lang,e['id'])
-    for page in ('index','language','library','learn','standards','tools','sources','search','coverage'):
+    for page in ('index','language','library','learn','cpp','numbers','standards','tools','sources','search','coverage'):
         assert (site/lang/(page+'.html')).exists(),(lang,page)
 report['localized_entries_per_language']={lang:len(list((site/lang/'reference').glob('*.html'))) for lang in ('en','el')}
 report['localized_coverage']=json.loads((site/'manual-coverage.json').read_text(encoding='utf-8'))

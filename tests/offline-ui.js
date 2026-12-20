@@ -33,8 +33,30 @@ for (const lang of ['en', 'el']) {
   const run = name => vm.runInContext(read(name), context, {filename: name});
   run('search-index.js');
   const index = context.window.ELLINIKA_SEARCH_INDEX;
-  assert.equal(index.length, JSON.parse(read('manual-coverage.json'))[lang].entries);
+  const cpp = index.filter(row => row.category_key === 'cpp');
+  const catalog = JSON.parse(fs.readFileSync(path.resolve(site, '../catalog.json'), 'utf8'));
+  const nums = index.filter(row => row.category_key === 'numbers');
+  assert.equal(cpp.length, catalog.cpp.entries.length + 1);
+  assert.equal(nums.length, catalog.literals.length);
+  assert.equal(index.length - cpp.length - nums.length, JSON.parse(read('manual-coverage.json'))[lang].entries);
   for (const row of index) {
+    if (['cpp', 'numbers'].includes(row.category_key)) {
+      const [page, anchor] = row.url.split('#');
+      if (row.category_key === 'cpp' && row.header) {
+        assert.equal(page, 'cpp/' + row.c.slice(5) + '.html');
+        const html = read(lang + '/' + page);
+        for (const prefix of ['τυπ', 'τυπική_βιβλιοθήκη']) {
+          for (const name of [row.greek, row.short]) {
+            assert.ok(row.aliases.includes(prefix + '::' + name));
+            assert.ok(html.includes('>' + prefix + '::' + name + '</code>'));
+          }
+        }
+        continue;
+      }
+      assert.equal(page, row.category_key + '.html');
+      assert.ok(read(lang + '/' + page).includes('id="' + anchor + '"'));
+      continue;
+    }
     const target = path.resolve(site, lang, row.url);
     assert.ok(target.startsWith(path.join(site, lang, 'reference') + path.sep));
     assert.ok(fs.existsSync(target), row.url);
@@ -54,7 +76,7 @@ for (const lang of ['en', 'el']) {
   const input = elements['#manual-query'];
   const results = elements['#manual-results'];
   assert.equal(results.children[0].children[0].textContent, 'printf');
-  for (const [q,symbol] of [['ΕΜΦΑΝΙΣΕ','printf'],['δεσμευσε','malloc'],['wcsnlen','wcsnlen'],['ΡΙΖΑ_Δ','dsqrt'],['αποκ_ε','truncl'],['ημ','sin'],['ΕΑΚ_ΜΕΓ','WINT_MAX'],['ακ','int'],['εακ','wint_t'],['αακ32','uint32_t']]) {
+  for (const [q,symbol] of [['ΕΜΦΑΝΙΣΕ','printf'],['διάν','std::vector'],['τυπ::διάν','std::vector'],['τυπ::ροή_εξόδου','std::cout'],['τυπική_βιβλιοθήκη::έξ_κ','std::cout'],['τυπ::ουρά','std::queue'],['τυπ','std'],['β16','0x0ab3'],['DD','1.0DD'],['Δ64','1.0DD'],['δυαδικό','0b101010'],['πρότυπο','template'],['std::cout','std::cout'],['δεσμευσε','malloc'],['wcsnlen','wcsnlen'],['ΡΙΖΑ_Δ','dsqrt'],['αποκ_ε','truncl'],['ημ','sin'],['ΕΑΚ_ΜΕΓ','WINT_MAX'],['ακ','int'],['εακ','wint_t'],['αακ32','uint32_t']]) {
     input.value = q;
     input.events.input();
     const link = results.children[0].children[0];
@@ -63,6 +85,13 @@ for (const lang of ['en', 'el']) {
     assert.equal(alternate.href, destination+'?'+new URLSearchParams({q}));
     for (const part of results.children[0].children.at(-1).children) {
       assert.ok(!(typeof part === 'string' && part.includes(String.fromCharCode(96))));
+    }
+  }
+  for (const row of cpp.filter(row => row.header)) {
+    for (const alias of row.aliases.filter(name => name.includes('::'))) {
+      input.value = alias;
+      input.events.input();
+      assert.equal(results.children[0].children[0].href, row.url, alias);
     }
   }
   const course = read(lang + '/learn.html');
@@ -124,3 +153,28 @@ for (const lang of ['en', 'el']) {
   assert.equal(notes[1].children.at(-1).textContent, '<b>literal</b>');
 }
 console.log('PASS  offline search, language routing, themes and community filtering (Node fixtures)');
+
+{
+  const panel = new Element(), prefix = new Element(), spelling = new Element();
+  const labels = {'.cpp-choices': panel, '#cpp-prefix': prefix, '#cpp-spelling': spelling};
+  const scope = new Element(), stream = new Element(), vector = new Element();
+  stream.dataset = {short:'έξ_κ', long:'ροή_εξόδου'};
+  vector.dataset = {short:'διάν', long:'διάνυσμα'};
+  const tokens = {'[data-prefix]':[scope], '[data-short][data-long]':[stream, vector]};
+  const document = {querySelector:s => labels[s], querySelectorAll:s => tokens[s]};
+  prefix.value = 'τυπ';
+  spelling.value = 'short';
+  vm.runInNewContext(read('manual-cpp.js'), {document});
+  assert.equal(panel.hidden, false);
+  for (const ns of ['τυπική_βιβλιοθήκη','τυπ']) {
+    prefix.value = ns;
+    prefix.events.change();
+    assert.equal(scope.textContent, ns);
+    for (const form of ['short','long']) {
+      spelling.value = form;
+      spelling.events.change();
+      for (const elem of [stream,vector]) assert.equal(elem.textContent, elem.dataset[form]);
+    }
+  }
+  console.log('PASS  C++ namespace and library spelling controls');
+}

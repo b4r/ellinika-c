@@ -1,9 +1,9 @@
 {
   "project": {
     "name": "Ελληνικά-C",
-    "version": "1.2.0",
-    "description_el": "Ελληνικό λεξιλόγιο πάνω από πραγματικό ISO C μέσω του προεπεξεργαστή.",
-    "description_en": "A Greek vocabulary layer over real ISO C using the preprocessor.",
+    "version": "1.6.0",
+    "description_el": "Ελληνικά ονόματα για την ISO C και βασικό λεξιλόγιο για τη C++ από την έκδοση C++17.",
+    "description_en": "Greek names for ISO C and a starter vocabulary for C++17 and later.",
     "description": "Ελληνικό λεξιλόγιο και εκπαιδευτική αναφορά για ISO C με πλήρη primary header audits, διατηρημένη ιστορική τεκμηρίωση, host feature probes και Unicode-aware Greek source linting.",
     "tagline": "Ελληνικό λεξιλόγιο πάνω σε πραγματική ISO C — με αυτοτελή τεκμηρίωση και γέφυρα προς συμβατική C."
   },
@@ -954,7 +954,7 @@
         {
           "lab": "value-decimal128",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n\nακέραιος κύρια(κενό) {\n    δεκαδικός128 ποσότητα = 0.10DL + 0.20DL;\n    εμφάνισε(\"%d\\n\", ποσότητα == 0.30DL);\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n\nακέραιος κύρια(κενό) {\n    δεκαδικός128 ποσότητα = δ128(0.10) + δ128(0.20);\n    εμφάνισε(\"%d\\n\", ποσότητα == δ128(0.30));\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n\nint main(void) {\n    _Decimal128 amount = 0.10DL + 0.20DL;\n    printf(\"%d\\n\", amount == 0.30DL);\n    return 0;\n}\n",
           "expected": "1\n",
           "why_en": "On systems with decimal floating point, `DL` selects the decimal type. All three decimal fractions are exact.",
@@ -993,7 +993,7 @@
         {
           "lab": "value-decimal32",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n\nακέραιος κύρια(κενό) {\n    δεκαδικός32 ποσότητα = 0.10DF + 0.20DF;\n    εμφάνισε(\"%d\\n\", ποσότητα == 0.30DF);\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n\nακέραιος κύρια(κενό) {\n    δεκαδικός32 ποσότητα = δ32(0.10) + δ32(0.20);\n    εμφάνισε(\"%d\\n\", ποσότητα == δ32(0.30));\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n\nint main(void) {\n    _Decimal32 amount = 0.10DF + 0.20DF;\n    printf(\"%d\\n\", amount == 0.30DF);\n    return 0;\n}\n",
           "expected": "1\n",
           "why_en": "On systems with decimal floating point, `DF` selects the decimal type. All three decimal fractions are exact.",
@@ -1032,7 +1032,7 @@
         {
           "lab": "value-decimal64",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n\nακέραιος κύρια(κενό) {\n    δεκαδικός64 ποσότητα = 0.10DD + 0.20DD;\n    εμφάνισε(\"%d\\n\", ποσότητα == 0.30DD);\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n\nακέραιος κύρια(κενό) {\n    δεκαδικός64 ποσότητα = δ64(0.10) + δ64(0.20);\n    εμφάνισε(\"%d\\n\", ποσότητα == δ64(0.30));\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n\nint main(void) {\n    _Decimal64 amount = 0.10DD + 0.20DD;\n    printf(\"%d\\n\", amount == 0.30DD);\n    return 0;\n}\n",
           "expected": "1\n",
           "why_en": "On systems with decimal floating point, `DD` selects the decimal type. All three decimal fractions are exact.",
@@ -1279,7 +1279,8 @@
           "why_el": "Η δήλωση ορίζει ακέραιο αντικείμενο με αρχική τιμή 3. Η επόμενη εντολή ενημερώνει την τιμή του.",
           "expected_verified": true
         }
-      ]
+      ],
+      "short": "αυτ"
     },
     {
       "id": "break",
@@ -1314,7 +1315,8 @@
           "why_el": "Η εντολή διακόπτει τον πλησιέστερο βρόχο μόλις ο μετρητής φτάσει στο 3.",
           "expected_verified": true
         }
-      ]
+      ],
+      "short": "σπάσε"
     },
     {
       "id": "case",
@@ -1349,7 +1351,8 @@
           "why_el": "Ο αντίστοιχος κλάδος εμφανίζει το μήνυμα και τερματίζει την επιλογή. Αν καμία τιμή δεν ταιριάζει, εκτελείται ο προεπιλεγμένος κλάδος.",
           "expected_verified": true
         }
-      ]
+      ],
+      "short": "περ"
     },
     {
       "id": "char",
@@ -1489,7 +1492,8 @@
           "why_el": "Ο βρόχος παραλείπει τους περιττούς αριθμούς και προσθέτει μόνο το 2 και το 4.",
           "expected_verified": true
         }
-      ]
+      ],
+      "short": "συνέχ"
     },
     {
       "id": "default",
@@ -1524,7 +1528,8 @@
           "why_el": "Ο αντίστοιχος κλάδος εμφανίζει το μήνυμα και τερματίζει την επιλογή. Αν καμία τιμή δεν ταιριάζει, εκτελείται ο προεπιλεγμένος κλάδος.",
           "expected_verified": true
         }
-      ]
+      ],
+      "short": "προεπ"
     },
     {
       "id": "do",
@@ -1626,7 +1631,8 @@
           "why_el": "Η συνθήκη είναι ψευδής, οπότε εμφανίζεται μόνο το δεύτερο μήνυμα.",
           "expected_verified": true
         }
-      ]
+      ],
+      "short": "αλλ"
     },
     {
       "id": "enum",
@@ -1694,7 +1700,8 @@
           "why_el": "Η δήλωση μέσα στη συνάρτηση αναφέρεται στο ίδιο αντικείμενο με εξωτερική σύνδεση που ορίστηκε έξω από τη συνάρτηση.",
           "expected_verified": true
         }
-      ]
+      ],
+      "short": "εξωτ"
     },
     {
       "id": "float",
@@ -1818,7 +1825,8 @@
           "why_el": "Όταν βρεθεί η τιμή, ο έλεγχος μεταφέρεται στην ετικέτα της ίδιας συνάρτησης και παρακάμπτει την επιστροφή σφάλματος.",
           "expected_verified": true
         }
-      ]
+      ],
+      "short": "πήγ"
     },
     {
       "id": "if",
@@ -1992,7 +2000,8 @@
           "why_el": "Η δήλωση ορίζει ακέραιο αντικείμενο με αρχική τιμή 3. Η επόμενη εντολή ενημερώνει την τιμή του.",
           "expected_verified": true
         }
-      ]
+      ],
+      "short": "καταχ"
     },
     {
       "id": "restrict",
@@ -2058,7 +2067,8 @@
           "why_el": "Η πρώτη επιστροφή δίνει το τετράγωνο στον καλούντα. Το μηδέν που επιστρέφει η `main` δηλώνει επιτυχία.",
           "expected_verified": true
         }
-      ]
+      ],
+      "short": "επίστ"
     },
     {
       "id": "short",
@@ -2165,7 +2175,8 @@
           "why_el": "Η διαίρεση του μεγέθους του πίνακα με το μέγεθος ενός στοιχείου δίνει το μήκος του. Καμία παράσταση δεν διαβάζει τους μη αρχικοποιημένους ακεραίους.",
           "expected_verified": true
         }
-      ]
+      ],
+      "short": "μγθ"
     },
     {
       "id": "static",
@@ -2199,7 +2210,8 @@
           "why_el": "Ο τοπικός μετρητής διατηρεί την τιμή του μεταξύ κλήσεων. Οι χωριστές εντολές καθορίζουν τη σειρά των κλήσεων.",
           "expected_verified": true
         }
-      ]
+      ],
+      "short": "στατ"
     },
     {
       "id": "struct",
@@ -2266,7 +2278,8 @@
           "why_el": "Ο αντίστοιχος κλάδος εμφανίζει το μήνυμα και τερματίζει την επιλογή. Αν καμία τιμή δεν ταιριάζει, εκτελείται ο προεπιλεγμένος κλάδος.",
           "expected_verified": true
         }
-      ]
+      ],
+      "short": "επίλ"
     },
     {
       "id": "typedef",
@@ -68696,7 +68709,7 @@
         {
           "lab": "ref-d32add",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική32_πρόσθεση(4.0DL, 2.0DL) == 6)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική32_πρόσθεση(δ128(4.0), δ128(2.0)) == 6)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (!(d32add(4.0DL, 2.0DL) == 6)) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
           "expected": "ok\n",
           "expected_verified": false,
@@ -68752,7 +68765,7 @@
         {
           "lab": "ref-d32sub",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική32_αφαίρεση(4.0DL, 2.0DL) == 2)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική32_αφαίρεση(δ128(4.0), δ128(2.0)) == 2)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (!(d32sub(4.0DL, 2.0DL) == 2)) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
           "expected": "ok\n",
           "expected_verified": false,
@@ -68808,7 +68821,7 @@
         {
           "lab": "ref-d32mul",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική32_πολλαπλασιασμός(4.0DL, 2.0DL) == 8)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική32_πολλαπλασιασμός(δ128(4.0), δ128(2.0)) == 8)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (!(d32mul(4.0DL, 2.0DL) == 8)) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
           "expected": "ok\n",
           "expected_verified": false,
@@ -68864,7 +68877,7 @@
         {
           "lab": "ref-d32div",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική32_διαίρεση(4.0DL, 2.0DL) == 2)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική32_διαίρεση(δ128(4.0), δ128(2.0)) == 2)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (!(d32div(4.0DL, 2.0DL) == 2)) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
           "expected": "ok\n",
           "expected_verified": false,
@@ -68924,7 +68937,7 @@
         {
           "lab": "ref-d32fma",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενικός_δεκαδικός32_πολλαπλασιασμός_και_πρόσθεση(4.0DL, 2.0DL, 1.0DL) == 9)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενικός_δεκαδικός32_πολλαπλασιασμός_και_πρόσθεση(δ128(4.0), δ128(2.0), δ128(1.0)) == 9)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (!(d32fma(4.0DL, 2.0DL, 1.0DL) == 9)) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
           "expected": "ok\n",
           "expected_verified": false,
@@ -68977,7 +68990,7 @@
         {
           "lab": "ref-d32sqrt",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική32_ρίζα(4.0DL) == 2)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική32_ρίζα(δ128(4.0)) == 2)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (!(d32sqrt(4.0DL) == 2)) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
           "expected": "ok\n",
           "expected_verified": false,
@@ -69033,7 +69046,7 @@
         {
           "lab": "ref-d64add",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική64_πρόσθεση(4.0DL, 2.0DL) == 6)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική64_πρόσθεση(δ128(4.0), δ128(2.0)) == 6)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (!(d64add(4.0DL, 2.0DL) == 6)) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
           "expected": "ok\n",
           "expected_verified": false,
@@ -69089,7 +69102,7 @@
         {
           "lab": "ref-d64sub",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική64_αφαίρεση(4.0DL, 2.0DL) == 2)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική64_αφαίρεση(δ128(4.0), δ128(2.0)) == 2)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (!(d64sub(4.0DL, 2.0DL) == 2)) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
           "expected": "ok\n",
           "expected_verified": false,
@@ -69145,7 +69158,7 @@
         {
           "lab": "ref-d64mul",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική64_πολλαπλασιασμός(4.0DL, 2.0DL) == 8)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική64_πολλαπλασιασμός(δ128(4.0), δ128(2.0)) == 8)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (!(d64mul(4.0DL, 2.0DL) == 8)) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
           "expected": "ok\n",
           "expected_verified": false,
@@ -69201,7 +69214,7 @@
         {
           "lab": "ref-d64div",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική64_διαίρεση(4.0DL, 2.0DL) == 2)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική64_διαίρεση(δ128(4.0), δ128(2.0)) == 2)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (!(d64div(4.0DL, 2.0DL) == 2)) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
           "expected": "ok\n",
           "expected_verified": false,
@@ -69261,7 +69274,7 @@
         {
           "lab": "ref-d64fma",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενικός_δεκαδικός64_πολλαπλασιασμός_και_πρόσθεση(4.0DL, 2.0DL, 1.0DL) == 9)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενικός_δεκαδικός64_πολλαπλασιασμός_και_πρόσθεση(δ128(4.0), δ128(2.0), δ128(1.0)) == 9)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (!(d64fma(4.0DL, 2.0DL, 1.0DL) == 9)) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
           "expected": "ok\n",
           "expected_verified": false,
@@ -69314,7 +69327,7 @@
         {
           "lab": "ref-d64sqrt",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική64_ρίζα(4.0DL) == 2)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_δεκαδική64_ρίζα(δ128(4.0)) == 2)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (!(d64sqrt(4.0DL) == 2)) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
           "expected": "ok\n",
           "expected_verified": false,
@@ -69366,7 +69379,7 @@
         {
           "lab": "ref-llquantexp",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενικός_εκθέτης_κβάντου(1.0DD) == -1)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενικός_εκθέτης_κβάντου(δ64(1.0)) == -1)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (!(llquantexp(1.0DD) == -1)) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
           "expected": "ok\n",
           "expected_verified": false,
@@ -69421,7 +69434,7 @@
         {
           "lab": "ref-quantize",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_κβαντοποίηση(1.0DD, 2.0DD) == 1.0DD)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενική_κβαντοποίηση(δ64(1.0), δ64(2.0)) == δ64(1.0))) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (!(quantize(1.0DD, 2.0DD) == 1.0DD)) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
           "expected": "ok\n",
           "expected_verified": false,
@@ -69444,26 +69457,26 @@
       "c": "quantum",
       "category": "library/math",
       "kind": "macro-alias",
-      "summary_el": "Επιστρέφει το κβάντο μιας δεκαδικής τιμής κινητής υποδιαστολής.",
-      "summary_en": "Returns the quantum of a decimal floating-point value.",
+      "summary_el": "Επιστρέφει την αξία μιας μονάδας στην τελευταία θέση του δεκαδικού συντελεστή. Για πεπερασμένο αριθμό με εκθέτη κβάντου q, το αποτέλεσμα είναι 10 υψωμένο στη δύναμη q.",
+      "summary_en": "Returns the value of one unit in the last place of the decimal coefficient. For a finite number with quantum exponent q, the result is 10 raised to q.",
       "header": "tgmath.h",
       "standard": "C23 IEC 60559 DFP",
       "syntax": "γενικό_κβάντο(x)",
-      "notes_el": "Η μακροεντολή επιλέγει συνάρτηση ανάλογα με τους τύπους των δεκαδικών ορισμάτων.",
+      "notes_el": "Η κατάληξη `DD` δίνει στη σταθερά `1.0DD` τον τύπο `_Decimal64`. Στα ελληνικά γράψε `δ64(1.0)`. Παράγεται η ίδια σταθερά με το τελικό μηδέν. Οι τιμές `1.0DD` και `1.00DD` είναι ίσες, αλλά τα κβάντα τους είναι `0.1DD` και `0.01DD` αντίστοιχα. Η μετατροπή από `double` δεν ανακτά με αξιοπιστία την αρχική κλίμακα.",
       "related": [
         "tg-quantize",
         "tg-samequantum"
       ],
       "aliasable": true,
-      "portability_el": "Απαιτεί `__STDC_IEC_60559_DFP__`.",
-      "notes_en": "Use decimal operands with quantum and check for decimal floating-point support. Avoid implicit mixing of decimal and binary floating types.",
+      "portability_el": "Ο μεταγλωττιστής πρέπει να υποστηρίζει δεκαδικές σταθερές κινητής υποδιαστολής και η βιβλιοθήκη C να παρέχει τη `quantum` στην `<tgmath.h>`. Έλεγξε χωριστά τις δύο δυνατότητες. Η τυπική C++ δεν διαθέτει την κατάληξη `DD`.",
+      "notes_en": "The suffix `DD` makes `1.0DD` a `_Decimal64` constant. Write `δ64(1.0)` in Greek. It produces the same token, including the trailing zero. The two values `1.0DD` and `1.00DD` compare equal, but their quanta are `0.1DD` and `0.01DD`. A cast from `double` cannot reliably recover the written scale.",
       "history_en": "C99 introduced type-generic mathematics. C23 expanded it with narrowing operations and conditional decimal facilities.",
       "history_el": "Η C99 εισήγαγε τις μαθηματικές πράξεις γενικού τύπου. Η C23 πρόσθεσε πράξεις με στενότερο αποτέλεσμα και προαιρετική δεκαδική υποστήριξη.",
       "c_declaration": "quantum(x) /* macro */",
       "params": [
         [
           "x",
-          "EN: First real operand. EL: Πρώτος πραγματικός τελεστέος."
+          "EN: A decimal floating-point expression. Its type selects the decimal function. EL: Έκφραση δεκαδικής κινητής υποδιαστολής. Ο τύπος της καθορίζει ποια συνάρτηση θα κληθεί."
         ]
       ],
       "returns_en": "Positive unit with the exponent of the finite input.",
@@ -69472,21 +69485,21 @@
         {
           "lab": "ref-quantum",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(γενικό_κβάντο(1.0DD) == 0.1DD)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
-          "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (!(quantum(1.0DD) == 0.1DD)) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (γενικό_κβάντο(δ64(1.0)) != δ64(0.1)) επέστρεψε 1;\n    αν (γενικό_κβάντο(δ64(1.00)) != δ64(0.01)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
+          "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (quantum(1.0DD) != 0.1DD) return 1;\n    if (quantum(1.00DD) != 0.01DD) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
           "expected": "ok\n",
           "expected_verified": false,
           "required_header": "tgmath.h",
           "probe": "#ifndef quantum\n#error missing\n#endif",
-          "why_en": "The decimal literal 1.0DD has quantum 0.1 and exponent −1. The trailing zero records the chosen scale.",
-          "why_el": "Η δεκαδική σταθερά 1.0DD έχει κβάντο 0,1 και εκθέτη −1. Το τελικό μηδέν δηλώνει την επιλεγμένη κλίμακα.",
+          "why_en": "The first test uses 1.0 = 10 × 10⁻¹, so one unit is 0.1. The second uses 1.00 = 100 × 10⁻², so one unit is 0.01. The program prints `ok` only when both tests pass.",
+          "why_el": "Στον πρώτο έλεγχο 1,0 = 10 × 10⁻¹, άρα η μονάδα είναι 0,1. Στον δεύτερο 1,00 = 100 × 10⁻², άρα η μονάδα είναι 0,01. Το πρόγραμμα τυπώνει `ok` μόνο αν πετύχουν και οι δύο έλεγχοι.",
           "expected_scope_en": "Requires decimal floating-point support in the compiler and <tgmath.h>. GCC reproduced this output with a test-only substitute. Native library verification is pending.",
           "expected_scope_el": "Απαιτείται δεκαδική κινητή υποδιαστολή στον μεταγλωττιστή και στη <tgmath.h>. Ο GCC έδωσε αυτή την έξοδο με βοηθητικό κώδικα μόνο για τη δοκιμή. Εκκρεμεί έλεγχος με την αντίστοιχη λειτουργία της βιβλιοθήκης.",
           "expected_scope": "Requires decimal floating-point support in the compiler and <tgmath.h>. GCC reproduced this output with a test-only substitute. Native library verification is pending. / Απαιτείται δεκαδική κινητή υποδιαστολή στον μεταγλωττιστή και στη <tgmath.h>. Ο GCC έδωσε αυτή την έξοδο με βοηθητικό κώδικα μόνο για τη δοκιμή. Εκκρεμεί έλεγχος με την αντίστοιχη λειτουργία της βιβλιοθήκης."
         }
       ],
       "callable_macro": true,
-      "portability_en": "Check for `__STDC_IEC_60559_DFP__` before using this facility.",
+      "portability_en": "The compiler must support decimal floating constants and the C library must provide `quantum` in `<tgmath.h>`. Test these separately. Standard C++ has no `DD` suffix.",
       "short": "κβάντο"
     },
     {
@@ -69527,7 +69540,7 @@
         {
           "lab": "ref-samequantum",
           "standard": "c23",
-          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(ίδιο_γενικό_κβάντο(1.0DD, 2.0DD) != 0)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
+          "code": "#include <ellinika-c/ελληνικά.h>\n#include <stdio.h>\n#include <tgmath.h>\nακέραιος κύρια(κενό) {\n    αν (!(ίδιο_γενικό_κβάντο(δ64(1.0), δ64(2.0)) != 0)) επέστρεψε 1;\n    εμφάνισε_γραμμή(\"ok\");\n    επέστρεψε 0;\n}\n",
           "c_code": "#include <stdio.h>\n#include <tgmath.h>\nint main(void) {\n    if (!(samequantum(1.0DD, 2.0DD) != 0)) return 1;\n    puts(\"ok\");\n    return 0;\n}\n",
           "expected": "ok\n",
           "expected_verified": false,
@@ -69565,6 +69578,1492 @@
       "notes_en": "Conversion to a Boolean yields 0 for a value comparing equal to zero and 1 otherwise. In C23 bool, true and false need no header.",
       "history_en": "C99 adds _Bool and the convenience macros in <stdbool.h>. In C23 bool, true and false are keywords and the header is deprecated.",
       "history_el": "Η C99 εισάγει τον _Bool και μακροεντολές στη <stdbool.h>. Στη C23 τα bool, true και false είναι λέξεις-κλειδιά και η χρήση της κεφαλίδας αποθαρρύνεται."
+    }
+  ],
+  "cpp": {
+    "shared": {
+      "int": "int",
+      "char": "char",
+      "double": "double",
+      "float": "float",
+      "short": "short",
+      "long": "long",
+      "void": "void",
+      "signed": "signed",
+      "unsigned": "unsigned",
+      "const": "const",
+      "volatile": "volatile",
+      "auto": "auto",
+      "constexpr": "constexpr",
+      "static": "static",
+      "extern": "extern",
+      "inline": "inline",
+      "typedef": "typedef",
+      "enum": "enum",
+      "struct": "struct",
+      "union": "union",
+      "main": "main",
+      "true": "true",
+      "false": "false",
+      "nullptr": "nullptr",
+      "break": "break",
+      "case": "case",
+      "continue": "continue",
+      "default": "default",
+      "do": "do",
+      "else": "else",
+      "for": "for",
+      "goto": "goto",
+      "if": "if",
+      "return": "return",
+      "sizeof": "sizeof",
+      "switch": "switch",
+      "while": "while",
+      "!": "!",
+      "&&": "&&",
+      "||": "||",
+      "!=": "!=",
+      "&": "&",
+      "|": "|",
+      "^": "^",
+      "~": "~",
+      "&=": "&=",
+      "|=": "|=",
+      "^=": "^=",
+      "_Bool": "bool",
+      "_Static_assert": "static_assert",
+      "_Thread_local": "thread_local",
+      "_Alignof": "alignof",
+      "_Alignas": "alignas"
+    },
+    "entries": [
+      {
+        "c": "class",
+        "greek": "κλάση",
+        "short": "κλ"
+      },
+      {
+        "c": "public",
+        "greek": "δημόσιο",
+        "short": "δημ"
+      },
+      {
+        "c": "private",
+        "greek": "ιδιωτικό",
+        "short": "ιδιωτ"
+      },
+      {
+        "c": "protected",
+        "greek": "προστατευμένο",
+        "short": "προστ"
+      },
+      {
+        "c": "namespace",
+        "greek": "χώρος_ονομάτων",
+        "short": "χωρ_ον"
+      },
+      {
+        "c": "using",
+        "greek": "χρήση"
+      },
+      {
+        "c": "template",
+        "greek": "πρότυπο",
+        "short": "πρότ"
+      },
+      {
+        "c": "typename",
+        "greek": "όνομα_τύπου",
+        "short": "ον_τύπ"
+      },
+      {
+        "c": "this",
+        "greek": "αυτό"
+      },
+      {
+        "c": "new",
+        "greek": "νέο"
+      },
+      {
+        "c": "delete",
+        "greek": "διαγραφή",
+        "short": "διαγρ"
+      },
+      {
+        "c": "try",
+        "greek": "δοκίμασε",
+        "short": "δοκ"
+      },
+      {
+        "c": "catch",
+        "greek": "πιάσε"
+      },
+      {
+        "c": "throw",
+        "greek": "ρίξε"
+      },
+      {
+        "c": "virtual",
+        "greek": "εικονική",
+        "short": "εικ"
+      },
+      {
+        "c": "override",
+        "greek": "επανακαθορισμός",
+        "short": "επαν"
+      },
+      {
+        "c": "final",
+        "greek": "τελική",
+        "short": "τελ"
+      },
+      {
+        "c": "explicit",
+        "greek": "ρητός"
+      },
+      {
+        "c": "noexcept",
+        "greek": "χωρίς_εξαίρεση",
+        "short": "χωρ_εξ"
+      },
+      {
+        "c": "static_cast",
+        "greek": "στατική_μετατροπή",
+        "short": "στατ_μετ"
+      },
+      {
+        "c": "dynamic_cast",
+        "greek": "δυναμική_μετατροπή",
+        "short": "δυν_μετ"
+      },
+      {
+        "c": "decltype",
+        "greek": "τύπος_έκφρασης",
+        "short": "τύπ_εκφ"
+      },
+      {
+        "c": "friend",
+        "greek": "φίλος"
+      },
+      {
+        "c": "mutable",
+        "greek": "μεταβλητό",
+        "short": "μεταβλ"
+      },
+      {
+        "c": "operator",
+        "greek": "τελεστής",
+        "short": "τελεστ"
+      },
+      {
+        "c": "std::cout",
+        "greek": "ροή_εξόδου",
+        "short": "έξ_κ",
+        "header": "iostream",
+        "example_id": "streams",
+        "summary_en": "Write the result to standard output.",
+        "summary_el": "Γράφει το αποτέλεσμα στην τυπική έξοδο."
+      },
+      {
+        "c": "std::cin",
+        "greek": "ροή_εισόδου",
+        "short": "είσ_κ",
+        "header": "iostream",
+        "example_id": "streams",
+        "summary_en": "Read values from standard input. Test the stream before using the values.",
+        "summary_el": "Διαβάζει τιμές από την τυπική είσοδο. Έλεγξε τη ροή πριν χρησιμοποιήσεις τις τιμές."
+      },
+      {
+        "c": "std::cerr",
+        "greek": "ροή_σφαλμάτων",
+        "short": "σφ_κ",
+        "header": "iostream",
+        "example_id": "streams",
+        "summary_en": "Send an error message to the standard error stream.",
+        "summary_el": "Στέλνει ένα μήνυμα σφάλματος στην τυπική ροή σφαλμάτων."
+      },
+      {
+        "c": "std::vector",
+        "greek": "διάνυσμα",
+        "short": "διάν",
+        "header": "vector",
+        "example_id": "order",
+        "summary_en": "Store a sequence in contiguous memory. Growing the vector can invalidate earlier pointers and iterators.",
+        "summary_el": "Αποθηκεύει μια ακολουθία σε συνεχόμενη μνήμη. Όταν το διάνυσμα μεγαλώνει, μπορεί να ακυρωθούν παλαιότεροι δείκτες και επαναλήπτες."
+      },
+      {
+        "c": "std::string",
+        "greek": "συμβολοσειρά",
+        "short": "συμβ",
+        "header": "string",
+        "example_id": "text",
+        "summary_en": "Store an editable sequence of characters. Its length counts char units, which can differ from the number of Greek letters in UTF-8.",
+        "summary_el": "Αποθηκεύει μια τροποποιήσιμη ακολουθία χαρακτήρων. Το μήκος μετρά μονάδες char, που σε UTF-8 μπορεί να είναι περισσότερες από τα ελληνικά γράμματα."
+      },
+      {
+        "c": "std::array",
+        "greek": "σταθερός_πίνακας",
+        "short": "σταθ_πίν",
+        "header": "array",
+        "example_id": "array",
+        "summary_en": "Hold a fixed number of elements. Both the element type and the count are part of the type.",
+        "summary_el": "Περιέχει σταθερό πλήθος στοιχείων. Ο τύπος των στοιχείων και το πλήθος τους αποτελούν μέρος του τύπου του πίνακα."
+      },
+      {
+        "c": "std::unique_ptr",
+        "greek": "μοναδικός_δείκτης",
+        "short": "μον_δείκ",
+        "header": "memory",
+        "example_id": "owner",
+        "summary_en": "Give one smart pointer exclusive ownership of an object. Moving it transfers ownership.",
+        "summary_el": "Δίνει σε έναν έξυπνο δείκτη την αποκλειστική κυριότητα ενός αντικειμένου. Η μετακίνηση μεταβιβάζει την κυριότητα."
+      },
+      {
+        "c": "std::make_unique",
+        "greek": "φτιάξε_μοναδικό",
+        "short": "φτ_μον",
+        "header": "memory",
+        "example_id": "owner",
+        "summary_en": "Construct an object and return a unique pointer that owns it.",
+        "summary_el": "Κατασκευάζει ένα αντικείμενο και επιστρέφει έναν δείκτη που έχει την αποκλειστική κυριότητά του."
+      },
+      {
+        "c": "std::move",
+        "greek": "μετακίνησε",
+        "short": "μετακ",
+        "header": "utility",
+        "example_id": "owner",
+        "summary_en": "Allow a move operation by converting the expression to an rvalue. The receiving operation performs the transfer.",
+        "summary_el": "Επιτρέπει τη μετακίνηση μετατρέποντας την έκφραση σε rvalue. Η πράξη που δέχεται την έκφραση πραγματοποιεί τη μεταφορά."
+      },
+      {
+        "c": "std::size_t",
+        "greek": "τύπος_μεγέθους_κ",
+        "short": "τύπ_μεγ_κ",
+        "header": "cstddef",
+        "example_id": "array",
+        "summary_en": "Represent sizes and indices using an unsigned integer type. Check for zero before subtracting one.",
+        "summary_el": "Παριστάνει μεγέθη και θέσεις με απρόσημο ακέραιο τύπο. Έλεγξε αν η τιμή είναι μηδέν πριν αφαιρέσεις τη μονάδα."
+      },
+      {
+        "c": "std::sort",
+        "greek": "ταξινόμησε_εύρος",
+        "short": "ταξ_εύρ",
+        "header": "algorithm",
+        "example_id": "order",
+        "summary_en": "Reorder the elements in a range. The default order puts smaller integers first.",
+        "summary_el": "Αναδιατάσσει τα στοιχεία ενός εύρους. Η προεπιλεγμένη διάταξη τοποθετεί πρώτα τους μικρότερους ακεραίους."
+      },
+      {
+        "c": "std::endl",
+        "greek": "τέλος_γραμμής",
+        "short": "τέλ_γρ",
+        "header": "ostream",
+        "example_id": "streams",
+        "summary_en": "Insert a newline and flush the output stream. Use a simple newline when flushing is unnecessary.",
+        "summary_el": "Εισάγει αλλαγή γραμμής και αδειάζει την προσωρινή μνήμη της ροής εξόδου. Αρκεί μια απλή αλλαγή γραμμής όταν δεν χρειάζεται άμεση αποστολή."
+      },
+      {
+        "c": "std::getline",
+        "greek": "διάβασε_γραμμή_ροής",
+        "short": "διάβ_ροή",
+        "header": "string",
+        "example_id": "text",
+        "summary_en": "Read through the delimiter into a string. The delimiter is consumed and omitted from the result.",
+        "summary_el": "Διαβάζει μέχρι τον οριοθέτη και αποθηκεύει το κείμενο σε συμβολοσειρά. Καταναλώνει τον οριοθέτη χωρίς να τον αποθηκεύει."
+      },
+      {
+        "c": "std::istringstream",
+        "greek": "ροή_κειμένου_εισόδου",
+        "short": "κείμ_εισ",
+        "header": "sstream",
+        "example_id": "text",
+        "summary_en": "Read from a string with the same extraction operations used for standard input.",
+        "summary_el": "Διαβάζει από μια συμβολοσειρά με τις ίδιες πράξεις ανάγνωσης που χρησιμοποιείς στην τυπική είσοδο."
+      },
+      {
+        "c": "std::map",
+        "greek": "διατεταγμένος_χάρτης",
+        "short": "χάρτης",
+        "header": "map",
+        "example_id": "keys",
+        "summary_en": "Associate unique keys with values in key order. Subscript access inserts a missing key with a value-initialized mapped value.",
+        "summary_el": "Συσχετίζει μοναδικά κλειδιά με τιμές κατά σειρά κλειδιού. Όταν λείπει ένα κλειδί, η πρόσβαση με αγκύλες το εισάγει και αρχικοποιεί την τιμή του."
+      },
+      {
+        "c": "std::set",
+        "greek": "διατεταγμένο_σύνολο",
+        "short": "σύν_ταξ",
+        "header": "set",
+        "example_id": "keys",
+        "summary_en": "Store each distinct key once, in sorted order. Inserting a duplicate leaves the count unchanged.",
+        "summary_el": "Αποθηκεύει κάθε διαφορετικό κλειδί μία φορά σε ταξινομημένη σειρά. Η εισαγωγή διπλότυπου δεν αλλάζει το πλήθος."
+      },
+      {
+        "c": "std::pair",
+        "greek": "ζεύγος",
+        "short": "ζεύγ",
+        "header": "utility",
+        "example_id": "keys",
+        "summary_en": "Keep two potentially different types together. Access the fields through first and second.",
+        "summary_el": "Συνδυάζει δύο τιμές που μπορούν να έχουν διαφορετικούς τύπους. Τα πεδία τους είναι τα first και second."
+      },
+      {
+        "c": "std::optional",
+        "greek": "προαιρετική_τιμή",
+        "short": "προαιρ",
+        "header": "optional",
+        "example_id": "optional",
+        "summary_en": "Represent a value that may be absent. Check the optional before using its contained value.",
+        "summary_el": "Παριστάνει μια τιμή που μπορεί να απουσιάζει. Έλεγξε αν υπάρχει τιμή πριν τη χρησιμοποιήσεις."
+      },
+      {
+        "c": "std::find",
+        "greek": "βρες_σε_εύρος",
+        "short": "βρες_εύρ",
+        "header": "algorithm",
+        "example_id": "lookup",
+        "summary_en": "Find the first element equal to a value. Compare the result with the end before dereferencing it.",
+        "summary_el": "Βρίσκει το πρώτο στοιχείο που ισούται με τη ζητούμενη τιμή. Σύγκρινε το αποτέλεσμα με το τέλος πριν από την αποαναφορά."
+      },
+      {
+        "c": "std::count",
+        "greek": "πλήθος_εμφανίσεων",
+        "short": "πλήθ_εμφ",
+        "header": "algorithm",
+        "example_id": "lookup",
+        "summary_en": "Count how many elements equal a given value.",
+        "summary_el": "Μετρά πόσα στοιχεία ισούνται με τη δοσμένη τιμή."
+      },
+      {
+        "c": "std::accumulate",
+        "greek": "συσσώρευσε",
+        "short": "συσσ",
+        "header": "numeric",
+        "example_id": "total",
+        "summary_en": "Combine elements from left to right starting with an initial value. Its type determines the accumulator type.",
+        "summary_el": "Συνδυάζει τα στοιχεία από αριστερά προς τα δεξιά ξεκινώντας από μια αρχική τιμή. Ο τύπος της αρχικής τιμής καθορίζει τον τύπο του συσσωρευτή."
+      },
+      {
+        "c": "std::begin",
+        "greek": "αρχή_εύρους",
+        "short": "αρχ_εύρ",
+        "header": "iterator",
+        "example_id": "order",
+        "summary_en": "Get an iterator to the start of a range. On an empty range it equals the end iterator.",
+        "summary_el": "Επιστρέφει επαναλήπτη στην αρχή του εύρους. Σε κενό εύρος συμπίπτει με τον επαναλήπτη τέλους."
+      },
+      {
+        "c": "std::end",
+        "greek": "τέλος_εύρους",
+        "short": "τέλ_εύρ",
+        "header": "iterator",
+        "example_id": "order",
+        "summary_en": "Get the position immediately after the final element. Never dereference that position.",
+        "summary_el": "Επιστρέφει τη θέση αμέσως μετά το τελευταίο στοιχείο. Μην αποαναφέρεις αυτή τη θέση."
+      },
+      {
+        "c": "std::ostringstream",
+        "header": "sstream",
+        "greek": "ροή_κειμένου_εξόδου",
+        "short": "κείμ_εξ",
+        "example_id": "text",
+        "summary_en": "Build a string by writing values to a stream. Call str() to retrieve the text.",
+        "summary_el": "Δημιουργεί μια συμβολοσειρά καθώς γράφεις τιμές στη ροή. Η str() επιστρέφει το κείμενο."
+      },
+      {
+        "c": "std::quoted",
+        "header": "iomanip",
+        "greek": "κείμενο_σε_εισαγωγικά",
+        "short": "εισαγ_κ",
+        "example_id": "text",
+        "summary_en": "Write a string in quotes and escape embedded quotes. It also reads quoted fields that contain spaces.",
+        "summary_el": "Γράφει τη συμβολοσειρά σε εισαγωγικά και προσθέτει χαρακτήρες διαφυγής στα εσωτερικά εισαγωγικά. Διαβάζει επίσης πεδία σε εισαγωγικά που περιέχουν κενά."
+      },
+      {
+        "c": "std::fixed",
+        "header": "ios",
+        "greek": "σταθερή_υποδιαστολή",
+        "short": "σταθ_υπ",
+        "example_id": "format",
+        "summary_en": "Select fixed-point notation for floating output. The precision then controls digits after the decimal point.",
+        "summary_el": "Επιλέγει γραφή σταθερής υποδιαστολής στην έξοδο. Η ακρίβεια καθορίζει πλέον τα ψηφία μετά την υποδιαστολή."
+      },
+      {
+        "c": "std::setprecision",
+        "header": "iomanip",
+        "greek": "όρισε_ακρίβεια",
+        "short": "όρ_ακρ",
+        "example_id": "format",
+        "summary_en": "Set the stream precision. In fixed notation a precision of two prints two fractional digits.",
+        "summary_el": "Ρυθμίζει την ακρίβεια της ροής. Στη γραφή σταθερής υποδιαστολής η τιμή δύο εμφανίζει δύο δεκαδικά ψηφία."
+      },
+      {
+        "c": "std::setw",
+        "header": "iomanip",
+        "greek": "όρισε_πλάτος",
+        "short": "όρ_πλ",
+        "example_id": "format",
+        "summary_en": "Set a minimum field width for the next formatted value. A longer value is printed in full.",
+        "summary_el": "Ορίζει ελάχιστο πλάτος πεδίου για την επόμενη μορφοποιημένη τιμή. Αν η τιμή είναι μεγαλύτερη, εμφανίζεται ολόκληρη."
+      },
+      {
+        "c": "std::setfill",
+        "header": "iomanip",
+        "greek": "όρισε_χαρακτήρα_συμπλήρωσης",
+        "short": "όρ_γέμ",
+        "example_id": "format",
+        "summary_en": "Choose the padding character for a field. The character stays in effect until changed.",
+        "summary_el": "Επιλέγει τον χαρακτήρα που συμπληρώνει το πεδίο. Η ρύθμιση παραμένει σε ισχύ μέχρι να την αλλάξεις."
+      },
+      {
+        "c": "std::stoi",
+        "header": "string",
+        "greek": "κείμενο_σε_ακέραιο",
+        "short": "κείμ_ακ",
+        "example_id": "convert",
+        "summary_en": "Convert the numeric prefix of a string to int. Inspect the returned position if the entire string must be numeric.",
+        "summary_el": "Μετατρέπει το αριθμητικό πρόθεμα μιας συμβολοσειράς σε int. Έλεγξε τη θέση διακοπής αν πρέπει να είναι αριθμητικό ολόκληρο το κείμενο."
+      },
+      {
+        "c": "std::to_string",
+        "header": "string",
+        "greek": "μετατροπή_σε_κείμενο",
+        "short": "σε_κείμ",
+        "example_id": "convert",
+        "summary_en": "Make a string from a number. The example joins the result to a label.",
+        "summary_el": "Μετατρέπει έναν αριθμό σε συμβολοσειρά. Στο παράδειγμα το αποτέλεσμα ενώνεται με μια ετικέτα."
+      },
+      {
+        "c": "std::exception",
+        "header": "exception",
+        "greek": "βασική_εξαίρεση",
+        "short": "βασ_εξ",
+        "example_id": "convert",
+        "summary_en": "Catch standard exceptions through a constant reference to their common base. what() supplies a diagnostic message.",
+        "summary_el": "Συλλαμβάνει τυπικές εξαιρέσεις μέσω σταθερής αναφοράς στην κοινή τους βάση. Η what() παρέχει διαγνωστικό μήνυμα."
+      },
+      {
+        "c": "std::invalid_argument",
+        "header": "stdexcept",
+        "greek": "άκυρο_όρισμα",
+        "short": "άκ_όρ",
+        "example_id": "convert",
+        "summary_en": "Report an unacceptable argument. The example rejects text left over after an integer.",
+        "summary_el": "Δηλώνει μη αποδεκτό όρισμα. Στο παράδειγμα απορρίπτεται το κείμενο που απομένει μετά τον ακέραιο."
+      },
+      {
+        "c": "std::size",
+        "header": "iterator",
+        "greek": "πλήθος_στοιχείων",
+        "short": "πλήθ_στ",
+        "example_id": "order",
+        "summary_en": "Count elements in a container or built-in array. This count can differ from its storage size in bytes.",
+        "summary_el": "Επιστρέφει το πλήθος των στοιχείων ενός περιέκτη ή ενσωματωμένου πίνακα. Το πλήθος μπορεί να διαφέρει από το μέγεθος σε byte."
+      },
+      {
+        "c": "std::data",
+        "header": "iterator",
+        "greek": "δείκτης_δεδομένων",
+        "short": "δείκ_δεδ",
+        "example_id": "array",
+        "summary_en": "Access the contiguous storage of a compatible container. Only index elements that exist.",
+        "summary_el": "Δίνει πρόσβαση στη συνεχόμενη μνήμη ενός συμβατού περιέκτη. Χρησιμοποίησε μόνο θέσεις που υπάρχουν."
+      },
+      {
+        "c": "std::empty",
+        "header": "iterator",
+        "greek": "κενός_περιέκτης",
+        "short": "κεν_περ",
+        "example_id": "array",
+        "summary_en": "Test whether a range contains no elements. Check before accessing the first or last item.",
+        "summary_el": "Ελέγχει αν το εύρος δεν έχει στοιχεία. Κάνε τον έλεγχο πριν διαβάσεις το πρώτο ή το τελευταίο στοιχείο."
+      },
+      {
+        "c": "std::deque",
+        "header": "deque",
+        "greek": "ουρά_δύο_άκρων",
+        "short": "ουρ_2",
+        "example_id": "sequences",
+        "summary_en": "Keep a sequence that supports efficient insertion and removal at both ends.",
+        "summary_el": "Διατηρεί ακολουθία με αποδοτική εισαγωγή και αφαίρεση στοιχείων και στα δύο άκρα."
+      },
+      {
+        "c": "std::list",
+        "header": "list",
+        "greek": "διπλά_συνδεδεμένη_λίστα",
+        "short": "διπ_λίστ",
+        "example_id": "sequences",
+        "summary_en": "Store a doubly linked sequence. Walk forward or backward with iterators.",
+        "summary_el": "Αποθηκεύει διπλά συνδεδεμένη ακολουθία. Με τους επαναλήπτες κινείσαι προς τα εμπρός ή προς τα πίσω."
+      },
+      {
+        "c": "std::forward_list",
+        "header": "forward_list",
+        "greek": "απλά_συνδεδεμένη_λίστα",
+        "short": "απλ_λίστ",
+        "example_id": "sequences",
+        "summary_en": "Store a singly linked sequence. Its iterators move forward only.",
+        "summary_el": "Αποθηκεύει απλά συνδεδεμένη ακολουθία. Οι επαναλήπτες της κινούνται μόνο προς τα εμπρός."
+      },
+      {
+        "c": "std::queue",
+        "header": "queue",
+        "greek": "ουρά_αναμονής",
+        "short": "ουρά",
+        "example_id": "queues",
+        "summary_en": "Serve the oldest item first. Read front() before calling pop().",
+        "summary_el": "Εξυπηρετεί πρώτα το παλαιότερο στοιχείο. Διάβασε το front() πριν καλέσεις την pop()."
+      },
+      {
+        "c": "std::stack",
+        "header": "stack",
+        "greek": "στοίβα_στοιχείων",
+        "short": "στοίβα",
+        "example_id": "queues",
+        "summary_en": "Access the most recently inserted item first. Read top() before calling pop().",
+        "summary_el": "Δίνει πρώτα πρόσβαση στο τελευταίο στοιχείο που προστέθηκε. Διάβασε το top() πριν καλέσεις την pop()."
+      },
+      {
+        "c": "std::priority_queue",
+        "header": "queue",
+        "greek": "ουρά_προτεραιότητας",
+        "short": "ουρ_πρ",
+        "example_id": "queues",
+        "summary_en": "Access the highest-priority item first. With the default ordering for integers this is the largest value.",
+        "summary_el": "Δίνει πρώτα πρόσβαση στο στοιχείο με την υψηλότερη προτεραιότητα. Με την προεπιλεγμένη διάταξη ακεραίων είναι η μεγαλύτερη τιμή."
+      },
+      {
+        "c": "std::make_pair",
+        "header": "utility",
+        "greek": "φτιάξε_ζεύγος",
+        "short": "φτ_ζεύγ",
+        "example_id": "keys",
+        "summary_en": "Build a pair with types deduced from its arguments.",
+        "summary_el": "Δημιουργεί ζεύγος με τύπους που συνάγονται από τα ορίσματα."
+      },
+      {
+        "c": "std::unordered_map",
+        "header": "unordered_map",
+        "greek": "χάρτης_κατακερματισμού",
+        "short": "χάρτ_κατ",
+        "example_id": "hash",
+        "summary_en": "Find values by hashing their keys. Iteration order is unspecified.",
+        "summary_el": "Εντοπίζει τιμές μέσω κατακερματισμού των κλειδιών τους. Η σειρά διάσχισης δεν είναι καθορισμένη."
+      },
+      {
+        "c": "std::unordered_set",
+        "header": "unordered_set",
+        "greek": "σύνολο_κατακερματισμού",
+        "short": "σύν_κατ",
+        "example_id": "hash",
+        "summary_en": "Store distinct keys using a hash table. Test membership without relying on iteration order.",
+        "summary_el": "Αποθηκεύει διαφορετικά κλειδιά σε πίνακα κατακερματισμού. Έλεγξε αν υπάρχει ένα κλειδί χωρίς να βασίζεσαι στη σειρά διάσχισης."
+      },
+      {
+        "c": "std::tuple",
+        "header": "tuple",
+        "greek": "πλειάδα_τιμών",
+        "short": "πλειάδα",
+        "example_id": "tuple",
+        "summary_en": "Group a fixed number of values, each with its own type.",
+        "summary_el": "Ομαδοποιεί σταθερό πλήθος τιμών που καθεμία έχει τον δικό της τύπο."
+      },
+      {
+        "c": "std::make_tuple",
+        "header": "tuple",
+        "greek": "φτιάξε_πλειάδα",
+        "short": "φτ_πλδ",
+        "example_id": "tuple",
+        "summary_en": "Create a tuple by deducing its element types from the arguments.",
+        "summary_el": "Δημιουργεί πλειάδα και συνάγει τους τύπους των στοιχείων από τα ορίσματα."
+      },
+      {
+        "c": "std::get",
+        "header": "tuple",
+        "greek": "στοιχείο_πλειάδας",
+        "short": "στ_πλδ",
+        "example_id": "tuple",
+        "summary_en": "Select a tuple element using a compile-time index. The first element has index zero.",
+        "summary_el": "Επιλέγει στοιχείο πλειάδας με θέση που είναι γνωστή στη μεταγλώττιση. Το πρώτο στοιχείο έχει θέση μηδέν."
+      },
+      {
+        "c": "std::tie",
+        "header": "tuple",
+        "greek": "σύνδεσε_αναφορές",
+        "short": "σύνδ_αν",
+        "example_id": "tuple",
+        "summary_en": "Build a tuple of references so assignment can unpack values into existing variables.",
+        "summary_el": "Δημιουργεί πλειάδα αναφορών ώστε η ανάθεση να κατανέμει τιμές σε υπάρχουσες μεταβλητές."
+      },
+      {
+        "c": "std::swap",
+        "header": "utility",
+        "greek": "αντάλλαξε_τιμές",
+        "short": "αντάλ",
+        "example_id": "tuple",
+        "summary_en": "Exchange the values of two objects.",
+        "summary_el": "Ανταλλάσσει τις τιμές δύο αντικειμένων."
+      },
+      {
+        "c": "std::nullopt",
+        "header": "optional",
+        "greek": "απουσία_τιμής",
+        "short": "απ_τιμ",
+        "example_id": "optional",
+        "summary_en": "Construct or assign an empty optional. An absent value is distinct from a stored zero.",
+        "summary_el": "Αρχικοποιεί ή αδειάζει μια προαιρετική τιμή. Η απουσία τιμής διαφέρει από την αποθήκευση του μηδενός."
+      },
+      {
+        "c": "std::string_view",
+        "header": "string_view",
+        "greek": "όψη_συμβολοσειράς",
+        "short": "όψη_συμβ",
+        "example_id": "optional",
+        "summary_en": "View a character sequence without copying it. The original characters must remain alive while the view is used.",
+        "summary_el": "Παρέχει όψη μιας ακολουθίας χαρακτήρων χωρίς αντιγραφή. Οι αρχικοί χαρακτήρες πρέπει να παραμένουν διαθέσιμοι όσο χρησιμοποιείται η όψη."
+      },
+      {
+        "c": "std::shared_ptr",
+        "header": "memory",
+        "greek": "κοινός_δείκτης",
+        "short": "κοιν_δείκ",
+        "example_id": "sharing",
+        "summary_en": "Share ownership of an object. The last owner releases the object when it gives up ownership.",
+        "summary_el": "Μοιράζει την κυριότητα ενός αντικειμένου. Όταν πάψει να υπάρχει και ο τελευταίος ιδιοκτήτης, το αντικείμενο αποδεσμεύεται."
+      },
+      {
+        "c": "std::make_shared",
+        "header": "memory",
+        "greek": "φτιάξε_κοινό",
+        "short": "φτ_κοιν",
+        "example_id": "sharing",
+        "summary_en": "Construct an object and return a shared pointer to it.",
+        "summary_el": "Κατασκευάζει ένα αντικείμενο και επιστρέφει κοινό δείκτη σε αυτό."
+      },
+      {
+        "c": "std::weak_ptr",
+        "header": "memory",
+        "greek": "ασθενής_δείκτης",
+        "short": "ασθ_δείκ",
+        "example_id": "sharing",
+        "summary_en": "Observe a shared object without extending its lifetime. Call lock() to try to acquire temporary ownership.",
+        "summary_el": "Παρακολουθεί κοινό αντικείμενο χωρίς να παρατείνει τη διάρκεια ζωής του. Με τη lock() επιχειρείς να αποκτήσεις προσωρινά την κυριότητά του."
+      },
+      {
+        "c": "std::iota",
+        "header": "numeric",
+        "greek": "γέμισε_διαδοχικά",
+        "short": "γέμ_διαδ",
+        "example_id": "total",
+        "summary_en": "Fill a range with successive values, starting at the supplied value.",
+        "summary_el": "Γεμίζει ένα εύρος με διαδοχικές τιμές ξεκινώντας από τη δοσμένη τιμή."
+      },
+      {
+        "c": "std::min_element",
+        "header": "algorithm",
+        "greek": "ελάχιστο_στοιχείο",
+        "short": "ελάχ_στ",
+        "example_id": "total",
+        "summary_en": "Return an iterator to the first smallest element, or the end of an empty range.",
+        "summary_el": "Επιστρέφει επαναλήπτη στο πρώτο ελάχιστο στοιχείο ή στο τέλος αν το εύρος είναι κενό."
+      },
+      {
+        "c": "std::max_element",
+        "header": "algorithm",
+        "greek": "μέγιστο_στοιχείο",
+        "short": "μέγ_στ",
+        "example_id": "total",
+        "summary_en": "Return an iterator to the first largest element, or the end of an empty range.",
+        "summary_el": "Επιστρέφει επαναλήπτη στο πρώτο μέγιστο στοιχείο ή στο τέλος αν το εύρος είναι κενό."
+      },
+      {
+        "c": "std::find_if",
+        "header": "algorithm",
+        "greek": "βρες_με_συνθήκη",
+        "short": "βρες_αν",
+        "example_id": "lookup",
+        "summary_en": "Find the first element for which a test succeeds. The end iterator signals no match.",
+        "summary_el": "Βρίσκει το πρώτο στοιχείο που ικανοποιεί μια συνθήκη. Αν δεν υπάρχει, επιστρέφει τον επαναλήπτη τέλους."
+      },
+      {
+        "c": "std::count_if",
+        "header": "algorithm",
+        "greek": "μέτρησε_με_συνθήκη",
+        "short": "μέτρ_αν",
+        "example_id": "lookup",
+        "summary_en": "Count the elements for which a test succeeds.",
+        "summary_el": "Μετρά τα στοιχεία που ικανοποιούν μια συνθήκη."
+      },
+      {
+        "c": "std::lower_bound",
+        "header": "algorithm",
+        "greek": "κάτω_όριο_εύρους",
+        "short": "κάτω_όρ",
+        "example_id": "bounds",
+        "summary_en": "In an ascending sorted range, find the first position whose value is at least the key.",
+        "summary_el": "Σε αύξον ταξινομημένο εύρος βρίσκει την πρώτη θέση με τιμή μεγαλύτερη ή ίση από το κλειδί."
+      },
+      {
+        "c": "std::upper_bound",
+        "header": "algorithm",
+        "greek": "άνω_όριο_εύρους",
+        "short": "άνω_όρ",
+        "example_id": "bounds",
+        "summary_en": "In an ascending sorted range, find the first position whose value exceeds the key.",
+        "summary_el": "Σε αύξον ταξινομημένο εύρος βρίσκει την πρώτη θέση με τιμή μεγαλύτερη από το κλειδί."
+      },
+      {
+        "c": "std::binary_search",
+        "header": "algorithm",
+        "greek": "δυαδική_αναζήτηση_εύρους",
+        "short": "δυαδ_εύρ",
+        "example_id": "bounds",
+        "summary_en": "Test whether a sorted range contains the key. Use the same ordering for sorting and searching.",
+        "summary_el": "Ελέγχει αν ένα ταξινομημένο εύρος περιέχει το κλειδί. Χρησιμοποίησε την ίδια διάταξη για ταξινόμηση και αναζήτηση."
+      },
+      {
+        "c": "std::distance",
+        "header": "iterator",
+        "greek": "απόσταση_επαναληπτών",
+        "short": "απόστ_επ",
+        "example_id": "bounds",
+        "summary_en": "Count the steps from one iterator to another. Adjacent iterators are one step apart.",
+        "summary_el": "Μετρά τα βήματα από έναν επαναλήπτη σε άλλον. Δύο διαδοχικοί επαναλήπτες απέχουν ένα βήμα."
+      },
+      {
+        "c": "std::all_of",
+        "header": "algorithm",
+        "greek": "όλα_ικανοποιούν",
+        "short": "όλα_αν",
+        "example_id": "conditions",
+        "summary_en": "Test whether every element passes the test. The result is true for an empty range.",
+        "summary_el": "Ελέγχει αν όλα τα στοιχεία ικανοποιούν τη συνθήκη. Για κενό εύρος επιστρέφει αληθές."
+      },
+      {
+        "c": "std::any_of",
+        "header": "algorithm",
+        "greek": "κάποιο_ικανοποιεί",
+        "short": "κάποιο_αν",
+        "example_id": "conditions",
+        "summary_en": "Test whether at least one element passes the test. The result is false for an empty range.",
+        "summary_el": "Ελέγχει αν έστω ένα στοιχείο ικανοποιεί τη συνθήκη. Για κενό εύρος επιστρέφει ψευδές."
+      },
+      {
+        "c": "std::none_of",
+        "header": "algorithm",
+        "greek": "κανένα_δεν_ικανοποιεί",
+        "short": "κανένα_αν",
+        "example_id": "conditions",
+        "summary_en": "Test whether no element passes the test. The result is true for an empty range.",
+        "summary_el": "Ελέγχει αν κανένα στοιχείο δεν ικανοποιεί τη συνθήκη. Για κενό εύρος επιστρέφει αληθές."
+      },
+      {
+        "c": "std::copy",
+        "header": "algorithm",
+        "greek": "αντίγραψε_εύρος",
+        "short": "αντ_εύρ",
+        "example_id": "ranges",
+        "summary_en": "Copy a range to a destination with enough space or to an insertion iterator.",
+        "summary_el": "Αντιγράφει εύρος σε προορισμό με αρκετό χώρο ή σε επαναλήπτη εισαγωγής."
+      },
+      {
+        "c": "std::copy_if",
+        "header": "algorithm",
+        "greek": "αντίγραψε_με_συνθήκη",
+        "short": "αντ_αν",
+        "example_id": "ranges",
+        "summary_en": "Copy only matching elements while keeping their original order.",
+        "summary_el": "Αντιγράφει μόνο τα στοιχεία που ικανοποιούν τη συνθήκη και διατηρεί τη σειρά τους."
+      },
+      {
+        "c": "std::back_inserter",
+        "header": "iterator",
+        "greek": "εισαγωγή_στο_τέλος",
+        "short": "εισ_τέλ",
+        "example_id": "ranges",
+        "summary_en": "Create an output iterator that appends each assigned value to a container.",
+        "summary_el": "Δημιουργεί επαναλήπτη εξόδου που προσθέτει κάθε τιμή στο τέλος ενός περιέκτη."
+      },
+      {
+        "c": "std::transform",
+        "header": "algorithm",
+        "greek": "μετασχημάτισε_εύρος",
+        "short": "μετασχ_εύρ",
+        "example_id": "ranges",
+        "summary_en": "Apply an operation to each input element and store each result in the output range.",
+        "summary_el": "Εφαρμόζει μια πράξη σε κάθε στοιχείο εισόδου και αποθηκεύει κάθε αποτέλεσμα στο εύρος εξόδου."
+      },
+      {
+        "c": "std::reverse",
+        "header": "algorithm",
+        "greek": "αντίστρεψε_εύρος",
+        "short": "αντστρ_εύρ",
+        "example_id": "ranges",
+        "summary_en": "Reverse the order of the elements in place.",
+        "summary_el": "Αντιστρέφει τη σειρά των στοιχείων μέσα στο ίδιο εύρος."
+      },
+      {
+        "c": "std::clog",
+        "header": "iostream",
+        "greek": "ροή_καταγραφής",
+        "short": "κατ_κ",
+        "example_id": "log",
+        "summary_en": "Send diagnostic messages to standard error. Use a separate output stream for the result.",
+        "summary_el": "Στέλνει διαγνωστικά μηνύματα στην τυπική έξοδο σφαλμάτων. Χρησιμοποίησε άλλη ροή για το αποτέλεσμα."
+      },
+      {
+        "c": "std::flush",
+        "header": "ostream",
+        "greek": "εκκένωσε_ροή_εξόδου",
+        "short": "εκκ_έξ",
+        "example_id": "log",
+        "summary_en": "Flush an output stream without inserting a character.",
+        "summary_el": "Αδειάζει την προσωρινή μνήμη μιας ροής εξόδου χωρίς να προσθέσει χαρακτήρα."
+      },
+      {
+        "c": "std::wcin",
+        "header": "iostream",
+        "greek": "ροή_εισόδου_ευρέων_χαρακτήρων",
+        "short": "ευρ_είσ",
+        "example_id": "wide",
+        "summary_en": "Read from standard input using wide characters.",
+        "summary_el": "Διαβάζει από την τυπική είσοδο με ευρείς χαρακτήρες."
+      },
+      {
+        "c": "std::wcout",
+        "header": "iostream",
+        "greek": "ροή_εξόδου_ευρέων_χαρακτήρων",
+        "short": "ευρ_έξ",
+        "example_id": "wide",
+        "summary_en": "Write to standard output using wide characters.",
+        "summary_el": "Γράφει στην τυπική έξοδο με ευρείς χαρακτήρες."
+      },
+      {
+        "c": "std::wcerr",
+        "header": "iostream",
+        "greek": "ροή_σφαλμάτων_ευρέων_χαρακτήρων",
+        "short": "ευρ_σφ",
+        "example_id": "wide",
+        "summary_en": "Write errors to standard error using wide characters.",
+        "summary_el": "Γράφει μηνύματα στην τυπική έξοδο σφαλμάτων με ευρείς χαρακτήρες."
+      },
+      {
+        "c": "std::wclog",
+        "header": "iostream",
+        "greek": "ροή_καταγραφής_ευρέων_χαρακτήρων",
+        "short": "ευρ_κατ",
+        "example_id": "wide",
+        "summary_en": "Log diagnostics to standard error using wide characters.",
+        "summary_el": "Καταγράφει διαγνωστικά μηνύματα στην τυπική έξοδο σφαλμάτων με ευρείς χαρακτήρες."
+      },
+      {
+        "c": "std::hex",
+        "header": "ios",
+        "greek": "ως_δεκαεξαδικό",
+        "short": "ως_δεξ",
+        "example_id": "bases",
+        "summary_en": "Select base 16 for integer input or output on this stream.",
+        "summary_el": "Επιλέγει βάση 16 για την ανάγνωση ή την εγγραφή ακεραίων στη ροή."
+      },
+      {
+        "c": "std::oct",
+        "header": "ios",
+        "greek": "ως_οκταδικό",
+        "short": "ως_οκτ",
+        "example_id": "bases",
+        "summary_en": "Select base 8 for integer input or output on this stream.",
+        "summary_el": "Επιλέγει βάση 8 για την ανάγνωση ή την εγγραφή ακεραίων στη ροή."
+      },
+      {
+        "c": "std::dec",
+        "header": "ios",
+        "greek": "ως_δεκαδικό",
+        "short": "ως_δεκ",
+        "example_id": "bases",
+        "summary_en": "Select base 10 for integer input or output on this stream.",
+        "summary_el": "Επιλέγει βάση 10 για την ανάγνωση ή την εγγραφή ακεραίων στη ροή."
+      },
+      {
+        "c": "std::showbase",
+        "header": "ios",
+        "greek": "δείξε_βάση",
+        "short": "δείξ_βάσ",
+        "example_id": "bases",
+        "summary_en": "Show the base prefix when printing nonzero hexadecimal or octal integers.",
+        "summary_el": "Εμφανίζει το πρόθεμα της βάσης για μη μηδενικούς δεκαεξαδικούς ή οκταδικούς ακεραίους."
+      },
+      {
+        "c": "std::noshowbase",
+        "header": "ios",
+        "greek": "κρύψε_βάση",
+        "short": "κρύψ_βάσ",
+        "example_id": "bases",
+        "summary_en": "Turn off the base prefix for integer output. The selected base stays the same.",
+        "summary_el": "Κρύβει το πρόθεμα της βάσης κατά την εκτύπωση ακεραίων. Η επιλεγμένη βάση μένει η ίδια."
+      },
+      {
+        "c": "std::boolalpha",
+        "header": "ios",
+        "greek": "λογική_τιμή_ως_λέξη",
+        "short": "λογ_λέξ",
+        "example_id": "bases",
+        "summary_en": "Read or print Boolean values as words according to the stream locale.",
+        "summary_el": "Διαβάζει ή τυπώνει λογικές τιμές ως λέξεις σύμφωνα με τις τοπικές ρυθμίσεις της ροής."
+      },
+      {
+        "c": "std::noboolalpha",
+        "header": "ios",
+        "greek": "λογική_τιμή_ως_ψηφίο",
+        "short": "λογ_ψηφ",
+        "example_id": "bases",
+        "summary_en": "Return to numeric Boolean formatting, with 1 for true and 0 for false.",
+        "summary_el": "Επαναφέρει την αριθμητική γραφή των λογικών τιμών με 1 για αληθές και 0 για ψευδές."
+      },
+      {
+        "c": "std::bitset",
+        "header": "bitset",
+        "greek": "σύνολο_μπιτ",
+        "short": "σύν_μπιτ",
+        "example_id": "bits",
+        "summary_en": "Store a fixed number of bits and inspect or change individual positions.",
+        "summary_el": "Αποθηκεύει σταθερό πλήθος μπιτ και επιτρέπει τον έλεγχο ή την αλλαγή κάθε θέσης."
+      },
+      {
+        "c": "std::numeric_limits",
+        "header": "limits",
+        "greek": "αριθμητικά_όρια",
+        "short": "αρ_όρ",
+        "example_id": "limits",
+        "summary_en": "Query the range and properties of a numeric type. For floating-point types, lowest() gives the most negative finite value while min() gives the smallest positive normal value.",
+        "summary_el": "Δίνει τα όρια και τις ιδιότητες ενός αριθμητικού τύπου. Για τύπους κινητής υποδιαστολής η lowest() δίνει την πιο αρνητική πεπερασμένη τιμή, ενώ η min() τη μικρότερη θετική κανονική τιμή."
+      },
+      {
+        "c": "std::min",
+        "header": "algorithm",
+        "greek": "ελάχιστο_δύο_τιμών",
+        "short": "ελάχ_δύο",
+        "example_id": "clamp",
+        "summary_en": "Select the smaller value. The two-argument overload returns a reference, so copy the result if an argument is temporary.",
+        "summary_el": "Επιλέγει τη μικρότερη τιμή. Η μορφή με δύο ορίσματα επιστρέφει αναφορά. Αν ένα όρισμα είναι προσωρινό, κράτησε αντίγραφο του αποτελέσματος."
+      },
+      {
+        "c": "std::max",
+        "header": "algorithm",
+        "greek": "μέγιστο_δύο_τιμών",
+        "short": "μέγ_δύο",
+        "example_id": "clamp",
+        "summary_en": "Select the larger value. Copy the result of the two-argument overload before a temporary argument expires.",
+        "summary_el": "Επιλέγει τη μεγαλύτερη τιμή. Στη μορφή με δύο ορίσματα αντέγραψε το αποτέλεσμα πριν πάψει να υπάρχει τυχόν προσωρινό όρισμα."
+      },
+      {
+        "c": "std::minmax",
+        "header": "algorithm",
+        "greek": "άκρα_δύο_τιμών",
+        "short": "άκρα_δύο",
+        "example_id": "clamp",
+        "summary_en": "Get the smaller and larger values as a pair. With two arguments the pair holds references to them.",
+        "summary_el": "Δίνει τη μικρότερη και τη μεγαλύτερη τιμή ως ζεύγος. Στη μορφή με δύο ορίσματα το ζεύγος περιέχει αναφορές σε αυτά."
+      },
+      {
+        "c": "std::clamp",
+        "header": "algorithm",
+        "greek": "περιόρισε_εντός_ορίων",
+        "short": "εντ_ορ",
+        "example_id": "clamp",
+        "summary_en": "Return the value if it lies within the inclusive bounds, otherwise the nearer bound. The lower bound must not exceed the upper bound.",
+        "summary_el": "Επιστρέφει την τιμή αν βρίσκεται μέσα στα όρια, αλλιώς το πλησιέστερο όριο. Το κάτω όριο δεν επιτρέπεται να ξεπερνά το άνω."
+      },
+      {
+        "c": "std::gcd",
+        "header": "numeric",
+        "greek": "μέγιστος_κοινός_διαιρέτης",
+        "short": "μκδ",
+        "example_id": "fraction",
+        "summary_en": "Find the greatest common divisor of two integers. Both absolute values must fit the common type. Two zero inputs give zero.",
+        "summary_el": "Υπολογίζει τον μέγιστο κοινό διαιρέτη δύο ακεραίων. Οι απόλυτες τιμές πρέπει να χωρούν στον κοινό τύπο. Για δύο μηδενικά δίνει μηδέν."
+      },
+      {
+        "c": "std::lcm",
+        "header": "numeric",
+        "greek": "ελάχιστο_κοινό_πολλαπλάσιο",
+        "short": "εκπ",
+        "example_id": "fraction",
+        "summary_en": "Compute the least common multiple. The absolute inputs and result must fit the common type. A zero input gives zero.",
+        "summary_el": "Υπολογίζει το ελάχιστο κοινό πολλαπλάσιο. Οι απόλυτες τιμές των ορισμάτων και το αποτέλεσμα πρέπει να χωρούν στον κοινό τύπο. Αν ένα όρισμα είναι μηδέν, δίνει μηδέν."
+      },
+      {
+        "c": "std::variant",
+        "header": "variant",
+        "greek": "εναλλακτική_τιμή",
+        "short": "εναλλ",
+        "example_id": "variant",
+        "summary_en": "Store one of a fixed set of alternative types. A failed operation can leave the variant without a value.",
+        "summary_el": "Αποθηκεύει τιμή ενός από τους προκαθορισμένους εναλλακτικούς τύπους. Μια αποτυχημένη πράξη μπορεί να την αφήσει χωρίς τιμή."
+      },
+      {
+        "c": "std::get_if",
+        "header": "variant",
+        "greek": "πάρε_αν_υπάρχει",
+        "short": "πάρε_αν",
+        "example_id": "variant",
+        "summary_en": "Return a pointer to the requested alternative or a null pointer if it is absent. The input is a pointer to the variant.",
+        "summary_el": "Επιστρέφει δείκτη στην εναλλακτική τιμή που ζήτησες ή μηδενικό δείκτη αν λείπει. Δέχεται δείκτη στη variant."
+      },
+      {
+        "c": "std::holds_alternative",
+        "header": "variant",
+        "greek": "έχει_ενεργό_τύπο",
+        "short": "έχει_τύπ",
+        "example_id": "variant",
+        "summary_en": "Check whether a variant currently holds the specified type. That type must occur exactly once in the list of alternatives.",
+        "summary_el": "Ελέγχει αν η τρέχουσα τιμή έχει τον συγκεκριμένο τύπο. Ο τύπος πρέπει να εμφανίζεται ακριβώς μία φορά στις εναλλακτικές επιλογές."
+      },
+      {
+        "c": "std::visit",
+        "header": "variant",
+        "greek": "επισκέψου_τιμή",
+        "short": "επίσκ",
+        "example_id": "variant",
+        "summary_en": "Call a function on the active alternative. In this example the function must accept either an integer or a string.",
+        "summary_el": "Καλεί μια συνάρτηση με την ενεργή τιμή. Στο παράδειγμα η συνάρτηση πρέπει να δέχεται τόσο ακέραιο όσο και συμβολοσειρά."
+      },
+      {
+        "c": "std::remove_if",
+        "header": "algorithm",
+        "greek": "αφαίρεσε_με_συνθήκη",
+        "short": "βγάλε_αν",
+        "example_id": "compact",
+        "summary_en": "Move the elements that fail the predicate to the front, preserving their order. The returned iterator marks their end.",
+        "summary_el": "Μετακινεί στην αρχή όσα στοιχεία δεν ικανοποιούν τη συνθήκη, διατηρώντας τη σειρά τους. Επιστρέφει επαναλήπτη στο τέλος τους."
+      },
+      {
+        "c": "std::stable_sort",
+        "header": "algorithm",
+        "greek": "ευσταθής_ταξινόμηση",
+        "short": "σταθ_ταξ",
+        "example_id": "compact",
+        "summary_en": "Sort a range while preserving the original order of equivalent elements.",
+        "summary_el": "Ταξινομεί ένα εύρος διατηρώντας την αρχική σειρά των ισοδύναμων στοιχείων."
+      },
+      {
+        "c": "std::unique",
+        "header": "algorithm",
+        "greek": "μοναδικά_διαδοχικά_στοιχεία",
+        "short": "μον_διαδ",
+        "example_id": "compact",
+        "summary_en": "Keep the first element in each consecutive group of equal elements and return the new logical end.",
+        "summary_el": "Κρατά το πρώτο στοιχείο κάθε ομάδας διαδοχικών ίσων στοιχείων και επιστρέφει το νέο λογικό τέλος."
+      },
+      {
+        "c": "std::is_sorted",
+        "header": "algorithm",
+        "greek": "είναι_ταξινομημένο",
+        "short": "σε_τάξ",
+        "example_id": "compact",
+        "summary_en": "Test whether the elements are already in order. With the default comparison equal neighbors are allowed.",
+        "summary_el": "Ελέγχει αν τα στοιχεία είναι ήδη ταξινομημένα. Με την προεπιλεγμένη σύγκριση επιτρέπονται ίσα γειτονικά στοιχεία."
+      },
+      {
+        "c": "std::fill",
+        "header": "algorithm",
+        "greek": "γέμισε_εύρος",
+        "short": "γέμ_εύρ",
+        "example_id": "rotation",
+        "summary_en": "Assign the same value to each element of a writable range.",
+        "summary_el": "Αναθέτει την ίδια τιμή σε κάθε στοιχείο ενός εγγράψιμου εύρους."
+      },
+      {
+        "c": "std::replace",
+        "header": "algorithm",
+        "greek": "αντικατάστησε_τιμές",
+        "short": "αντικ_τιμ",
+        "example_id": "rotation",
+        "summary_en": "Replace every occurrence of the old value within the selected range.",
+        "summary_el": "Αντικαθιστά κάθε εμφάνιση της παλιάς τιμής μέσα στο επιλεγμένο εύρος."
+      },
+      {
+        "c": "std::rotate",
+        "header": "algorithm",
+        "greek": "κυκλική_μετατόπιση",
+        "short": "κυκ_μετ",
+        "example_id": "rotation",
+        "summary_en": "Rotate two adjacent parts of a range so the second comes first. The order within each part stays the same.",
+        "summary_el": "Μετατοπίζει κυκλικά δύο γειτονικά τμήματα ώστε το δεύτερο να έρθει πρώτο. Η σειρά μέσα σε κάθε τμήμα μένει ίδια."
+      },
+      {
+        "c": "std::equal",
+        "header": "algorithm",
+        "greek": "ίσα_εύρη",
+        "short": "ίσα_εύρ",
+        "example_id": "rotation",
+        "summary_en": "Compare two ranges element by element. Supply both ends to check the lengths as well.",
+        "summary_el": "Συγκρίνει δύο εύρη στοιχείο προς στοιχείο. Δώσε και τα δύο τέλη για να ελεγχθούν και τα μήκη."
+      },
+      {
+        "c": "std::partial_sum",
+        "header": "numeric",
+        "greek": "μερικά_αθροίσματα",
+        "short": "μερ_άθρ",
+        "example_id": "totals",
+        "summary_en": "Write the running totals of the input range into a destination with room for every result.",
+        "summary_el": "Γράφει τα διαδοχικά μερικά αθροίσματα σε προορισμό που χωρά όλα τα αποτελέσματα."
+      },
+      {
+        "c": "std::adjacent_difference",
+        "header": "numeric",
+        "greek": "διαδοχικές_διαφορές",
+        "short": "διαδ_διαφ",
+        "example_id": "totals",
+        "summary_en": "Copy the first input, then write each value minus its predecessor. Empty input produces no values.",
+        "summary_el": "Αντιγράφει την πρώτη τιμή και έπειτα γράφει κάθε τιμή μείον την προηγούμενη. Αν η είσοδος είναι κενή, δεν γράφει τίποτα."
+      },
+      {
+        "c": "std::inner_product",
+        "header": "numeric",
+        "greek": "εσωτερικό_γινόμενο",
+        "short": "εσ_γιν",
+        "example_id": "totals",
+        "summary_en": "Add the products of corresponding elements to an initial value. The second range must be at least as long as the first.",
+        "summary_el": "Προσθέτει τα γινόμενα των αντίστοιχων στοιχείων σε μια αρχική τιμή. Το δεύτερο εύρος πρέπει να έχει τουλάχιστον το μήκος του πρώτου."
+      },
+      {
+        "c": "std::minmax_element",
+        "header": "algorithm",
+        "greek": "άκρα_εύρους",
+        "short": "άκρα_εύρ",
+        "example_id": "permutation",
+        "summary_en": "Find iterators to the first minimum and last maximum. In an empty range both point to the end.",
+        "summary_el": "Βρίσκει επαναλήπτες στην πρώτη ελάχιστη και την τελευταία μέγιστη τιμή. Σε κενό εύρος και οι δύο δείχνουν στο τέλος."
+      },
+      {
+        "c": "std::is_permutation",
+        "header": "algorithm",
+        "greek": "ίδια_στοιχεία_σε_άλλη_σειρά",
+        "short": "ίδ_στοιχ",
+        "example_id": "permutation",
+        "summary_en": "Check that both ranges contain the same elements with the same multiplicities. Their order can differ.",
+        "summary_el": "Ελέγχει αν τα δύο εύρη περιέχουν τα ίδια στοιχεία με το ίδιο πλήθος εμφανίσεων. Η σειρά τους μπορεί να διαφέρει."
+      }
+    ],
+    "namespace": {
+      "c": "std",
+      "greek": "τυπική_βιβλιοθήκη",
+      "short": "τυπ"
+    },
+    "examples": {
+      "streams": {
+        "title_en": "Read and double an integer",
+        "title_el": "Ανάγνωση και διπλασιασμός ακεραίου",
+        "why_en": "The extraction succeeds for 21. Only then do we print the result. A failed read sends an error to the separate error stream.",
+        "why_el": "Η ανάγνωση του 21 πετυχαίνει και τότε τυπώνουμε το αποτέλεσμα. Αν αποτύχει, το μήνυμα πηγαίνει στη χωριστή ροή σφαλμάτων.",
+        "expected": "42\n",
+        "stdin": "21\n"
+      },
+      "text": {
+        "title_en": "Read a whole line",
+        "title_el": "Ανάγνωση ολόκληρης γραμμής",
+        "why_en": "The space between the words remains in the line. The output stream adds quotation marks around the complete string.",
+        "why_el": "Το κενό ανάμεσα στις λέξεις παραμένει στη γραμμή. Η ροή εξόδου προσθέτει εισαγωγικά γύρω από ολόκληρη τη συμβολοσειρά.",
+        "expected": "\"Καλή μέρα\"\n",
+        "stdin": ""
+      },
+      "format": {
+        "title_en": "Pad a decimal value",
+        "title_el": "Συμπλήρωση δεκαδικού αριθμού",
+        "why_en": "The text 3.50 takes four positions. Three leading zeros bring the field to seven positions.",
+        "why_el": "Το κείμενο 3.50 καταλαμβάνει τέσσερις θέσεις. Τρία αρχικά μηδενικά συμπληρώνουν το πεδίο των επτά θέσεων.",
+        "expected": "0003.50\n",
+        "stdin": ""
+      },
+      "convert": {
+        "title_en": "Check the whole field",
+        "title_el": "Έλεγχος ολόκληρου του πεδίου",
+        "why_en": "Change the input to 21x. The conversion reads 21 but leaves x behind. The position check catches the extra character.",
+        "why_el": "Άλλαξε την είσοδο σε 21x. Η μετατροπή διαβάζει το 21 αλλά αφήνει το x. Ο έλεγχος θέσης εντοπίζει τον επιπλέον χαρακτήρα.",
+        "expected": "ID 21\n",
+        "stdin": ""
+      },
+      "order": {
+        "title_en": "Put scores in order",
+        "title_el": "Ταξινόμηση βαθμών",
+        "why_en": "Sorting changes the order but preserves the number of scores. The smallest score now occupies position zero.",
+        "why_el": "Η ταξινόμηση αλλάζει τη σειρά αλλά διατηρεί το πλήθος των βαθμών. Ο μικρότερος βαθμός βρίσκεται πλέον στη θέση μηδέν.",
+        "expected": "3 7\n",
+        "stdin": ""
+      },
+      "array": {
+        "title_en": "Read the last element",
+        "title_el": "Ανάγνωση του τελευταίου στοιχείου",
+        "why_en": "For three elements the final index is 2. Checking for an empty range first prevents unsigned subtraction from zero.",
+        "why_el": "Για τρία στοιχεία η τελευταία θέση είναι η 2. Ο αρχικός έλεγχος για κενό εύρος αποτρέπει την αφαίρεση από το απρόσημο μηδέν.",
+        "expected": "30\n",
+        "stdin": ""
+      },
+      "sequences": {
+        "title_en": "Add at the front",
+        "title_el": "Εισαγωγή στην αρχή",
+        "why_en": "Each container gains one new first element. The last container supports forward traversal only.",
+        "why_el": "Κάθε περιέκτης αποκτά ένα νέο πρώτο στοιχείο. Ο τελευταίος περιέκτης επιτρέπει διάσχιση μόνο προς τα εμπρός.",
+        "expected": "1 2 3\n",
+        "stdin": ""
+      },
+      "queues": {
+        "title_en": "Which item comes first?",
+        "title_el": "Ποιο στοιχείο βγαίνει πρώτο;",
+        "why_en": "Insert the same three values in each container. The queue shows the first, the stack the last and the priority queue the largest.",
+        "why_el": "Βάλε τις ίδιες τρεις τιμές σε κάθε περιέκτη. Η ουρά δείχνει την πρώτη, η στοίβα την τελευταία και η ουρά προτεραιότητας τη μεγαλύτερη.",
+        "expected": "2 1 9\n",
+        "stdin": ""
+      },
+      "keys": {
+        "title_en": "Group scores by key",
+        "title_el": "Ομαδοποίηση βαθμών ανά κλειδί",
+        "why_en": "The map associates key 7 with score 18. Inserting the same key into the set twice still leaves a single element.",
+        "why_el": "Ο χάρτης συνδέει το κλειδί 7 με τον βαθμό 18. Η διπλή εισαγωγή του ίδιου κλειδιού στο σύνολο αφήνει μόνο ένα στοιχείο.",
+        "expected": "18 1\n",
+        "stdin": ""
+      },
+      "hash": {
+        "title_en": "Count repeated identifiers",
+        "title_el": "Καταμέτρηση επαναλαμβανόμενων αναγνωριστικών",
+        "why_en": "There are two distinct keys. Key 5 occurs twice. Reading by key keeps the output independent of traversal order.",
+        "why_el": "Υπάρχουν δύο διαφορετικά κλειδιά. Το κλειδί 5 εμφανίζεται δύο φορές. Η ανάγνωση με κλειδί δίνει το ίδιο αποτέλεσμα ανεξάρτητα από τη σειρά διάσχισης.",
+        "expected": "2 2\n",
+        "stdin": ""
+      },
+      "tuple": {
+        "title_en": "Unpack and exchange two values",
+        "title_el": "Αποσυσκευασία και ανταλλαγή δύο τιμών",
+        "why_en": "The tuple keeps its original values. Swapping the two local variables changes their order independently.",
+        "why_el": "Η πλειάδα διατηρεί τις αρχικές τιμές της. Η ανταλλαγή των δύο τοπικών μεταβλητών αλλάζει τη δική τους σειρά ανεξάρτητα.",
+        "expected": "4 7 4\n",
+        "stdin": ""
+      },
+      "optional": {
+        "title_en": "Distinguish zero from no value",
+        "title_el": "Διάκριση μηδενικής τιμής και απουσίας τιμής",
+        "why_en": "The first call returns a stored zero. The second returns an empty optional, so value_or supplies the fallback of 9.",
+        "why_el": "Η πρώτη κλήση επιστρέφει αποθηκευμένο μηδέν. Η δεύτερη επιστρέφει κενή προαιρετική τιμή και η value_or δίνει την εφεδρική τιμή 9.",
+        "expected": "0 9\n",
+        "stdin": ""
+      },
+      "owner": {
+        "title_en": "Transfer ownership",
+        "title_el": "Μεταβίβαση κυριότητας",
+        "why_en": "The second pointer takes ownership of the integer. The original unique pointer is empty after this move.",
+        "why_el": "Ο δεύτερος δείκτης αναλαμβάνει την κυριότητα του ακεραίου. Ο αρχικός μοναδικός δείκτης είναι κενός μετά τη μετακίνηση.",
+        "expected": "42\n",
+        "stdin": ""
+      },
+      "sharing": {
+        "title_en": "Observe the end of an object’s lifetime",
+        "title_el": "Παρατήρηση του τέλους ζωής αντικειμένου",
+        "why_en": "The observer can lock the object inside the braces. Both owners leave scope at the closing brace. The weak pointer then reports expiration.",
+        "why_el": "Μέσα στα άγκιστρα η lock() δίνει πρόσβαση στο αντικείμενο. Στο τέλος του μπλοκ παύουν να υπάρχουν και οι δύο ιδιοκτήτες. Ο ασθενής δείκτης δείχνει τότε ότι το αντικείμενο έπαψε να υπάρχει.",
+        "expected": "7 1\n",
+        "stdin": ""
+      },
+      "total": {
+        "title_en": "Compute the minimum, maximum and sum",
+        "title_el": "Υπολογισμός ελαχίστου, μεγίστου και αθροίσματος",
+        "why_en": "Starting at 3 fills the array with 3, 4 and 5. The range is known to be nonempty, so both returned iterators refer to elements.",
+        "why_el": "Αρχίζοντας από το 3 γεμίζουμε τον πίνακα με 3, 4 και 5. Το εύρος έχει στοιχεία, άρα και οι δύο επαναλήπτες δείχνουν σε στοιχεία.",
+        "expected": "3 5 12\n",
+        "stdin": ""
+      },
+      "lookup": {
+        "title_en": "Search by value or by condition",
+        "title_el": "Αναζήτηση με τιμή ή με συνθήκη",
+        "why_en": "The value 4 occurs twice. The first even number is 2, and three numbers are even. The lambda tests each number using the remainder operator.",
+        "why_el": "Το 4 εμφανίζεται δύο φορές. Ο πρώτος άρτιος είναι το 2 και συνολικά τρεις αριθμοί είναι άρτιοι. Η έκφραση λάμδα ελέγχει κάθε αριθμό με τον τελεστή υπολοίπου.",
+        "expected": "4 2 2 3\n",
+        "stdin": ""
+      },
+      "bounds": {
+        "title_en": "Locate a run of matching values",
+        "title_el": "Εντοπισμός διαδοχικών ίσων τιμών",
+        "why_en": "The lower bound points to the first 4 and the upper bound points to 8. The distance between them is two.",
+        "why_el": "Το κάτω όριο δείχνει στο πρώτο 4 και το άνω όριο στο 8. Η απόσταση μεταξύ τους είναι δύο.",
+        "expected": "1 2\n",
+        "stdin": ""
+      },
+      "conditions": {
+        "title_en": "Test a condition over a range",
+        "title_el": "Έλεγχος συνθήκης σε εύρος",
+        "why_en": "Only 3 is positive. The three results answer whether all, any or none of the values are positive. Output uses 1 for true and 0 for false.",
+        "why_el": "Μόνο το 3 είναι θετικό. Τα τρία αποτελέσματα δείχνουν αν είναι θετικές όλες οι τιμές, έστω μία ή καμία. Το 1 σημαίνει αληθές και το 0 ψευδές.",
+        "expected": "0 1 0\n",
+        "stdin": ""
+      },
+      "ranges": {
+        "title_en": "Select, square and reverse",
+        "title_el": "Επιλογή, ύψωση στο τετράγωνο και αντιστροφή",
+        "why_en": "Copy the input to a second vector, then keep the even numbers 2 and 4. Squaring gives 4 and 16. Reversing puts 16 first.",
+        "why_el": "Αντίγραψε την είσοδο σε δεύτερο διάνυσμα και κράτησε τους άρτιους 2 και 4. Τα τετράγωνα είναι 4 και 16. Η αντιστροφή φέρνει πρώτο το 16.",
+        "expected": "16 4\n",
+        "stdin": ""
+      },
+      "log": {
+        "title_en": "Separate the result from a log message",
+        "title_el": "Διαχωρισμός αποτελέσματος και μηνύματος καταγραφής",
+        "why_en": "The number goes to standard output. The log message goes to standard error. Flushing sends any buffered message onward without adding a newline. Redirecting standard output to a file captures only the number.",
+        "why_el": "Ο αριθμός γράφεται στην τυπική έξοδο και το μήνυμα καταγραφής στην τυπική έξοδο σφαλμάτων. Η εκκένωση στέλνει όσα δεδομένα εκκρεμούν χωρίς να προσθέσει αλλαγή γραμμής. Αν ανακατευθύνεις μόνο την τυπική έξοδο σε αρχείο, εκεί θα βρεις μόνο τον αριθμό.",
+        "expected": "42\n",
+        "stdin": "",
+        "stderr": "Starting\n"
+      },
+      "wide": {
+        "title_en": "Use wide streams consistently",
+        "title_el": "Χρήση ροών ευρέων χαρακτήρων",
+        "why_en": "The L prefix marks a wide string literal. Successful input sends the number to standard output and a log message to standard error. A failed read prints an error instead. Keep to one character width per standard stream. Displaying Greek text also depends on the locale and terminal.",
+        "why_el": "Το πρόθεμα L δηλώνει κυριολεκτικό συμβολοσειράς ευρέων χαρακτήρων. Αν η ανάγνωση πετύχει, ο αριθμός γράφεται στην τυπική έξοδο και το μήνυμα καταγραφής στην τυπική έξοδο σφαλμάτων. Αν αποτύχει, εμφανίζεται μήνυμα σφάλματος. Χρησιμοποίησε ένα πλάτος χαρακτήρων ανά τυπική ροή. Η εμφάνιση ελληνικών εξαρτάται και από τις τοπικές ρυθμίσεις και το τερματικό.",
+        "expected": "42\n",
+        "stdin": "42\n",
+        "stderr": "Read OK\n"
+      },
+      "bases": {
+        "title_en": "Print one value in three bases",
+        "title_el": "Εκτύπωση μιας τιμής σε τρεις βάσεις",
+        "why_en": "The value stays 42. The stream first prints it in hexadecimal and octal with prefixes, then in decimal. Formatting persists until you change it. The last two fields show the same Boolean as a word and a digit.",
+        "why_el": "Η τιμή παραμένει 42. Η ροή την εμφανίζει πρώτα στο δεκαεξαδικό και στο οκταδικό σύστημα με πρόθεμα και έπειτα στο δεκαδικό. Κάθε ρύθμιση παραμένει ενεργή ώσπου να την αλλάξεις. Τα δύο τελευταία πεδία δείχνουν την ίδια λογική τιμή ως λέξη και ως ψηφίο.",
+        "expected": "0x2a 052 42 true 1\n",
+        "stdin": ""
+      },
+      "bits": {
+        "title_en": "Display a number in binary",
+        "title_el": "Εμφάνιση αριθμού στο δυαδικό σύστημα",
+        "why_en": "The binary literal gives the value 42. The bitset displays all eight positions, including leading zeros. Bit 0 is the rightmost bit. Setting it changes 42 to 43.",
+        "why_el": "Η δυαδική σταθερά έχει τιμή 42. Εμφανίζονται και οι οκτώ θέσεις μαζί με τα αρχικά μηδενικά. Το μπιτ με δείκτη 0 βρίσκεται δεξιά. Αν το θέσουμε σε 1, το 42 γίνεται 43.",
+        "expected": "00101010 00101011 43\n",
+        "stdin": ""
+      },
+      "limits": {
+        "title_en": "Check a limit before adding",
+        "title_el": "Έλεγχος του ορίου πριν από την πρόσθεση",
+        "why_en": "The largest int depends on the platform. For this positive increment, subtracting it from the maximum is safe. Adding it to the value would overflow, so the program skips that expression.",
+        "why_el": "Η μέγιστη τιμή του τύπου int εξαρτάται από την πλατφόρμα. Μπορούμε να αφαιρέσουμε με ασφάλεια το συγκεκριμένο θετικό βήμα από το μέγιστο. Η πρόσθεση θα προκαλούσε υπερχείλιση και γι’ αυτό το πρόγραμμα την παραλείπει.",
+        "expected": "overflow\n",
+        "stdin": ""
+      },
+      "clamp": {
+        "title_en": "Keep a value inside two bounds",
+        "title_el": "Περιορισμός τιμής ανάμεσα σε δύο όρια",
+        "why_en": "The two inputs arrive in reverse order. Copy their minimum and maximum into lower and upper. Clamping 120 then returns 100. Never pass the larger bound first to clamp.",
+        "why_el": "Τα δύο όρια δίνονται με αντίστροφη σειρά. Αντιγράφουμε το μικρότερο στη μεταβλητή lower και το μεγαλύτερο στην upper. Ο περιορισμός του 120 δίνει 100. Στην clamp το κάτω όριο πρέπει να προηγείται του άνω.",
+        "expected": "10 100 100\n",
+        "stdin": ""
+      },
+      "fraction": {
+        "title_en": "Simplify a fraction",
+        "title_el": "Απλοποίηση κλάσματος",
+        "why_en": "The greatest common divisor of 18 and 24 is 6. Dividing both terms by 6 reduces the fraction to 3/4. The smallest positive multiple shared by 18 and 24 is 72.",
+        "why_el": "Ο μέγιστος κοινός διαιρέτης των 18 και 24 είναι 6. Διαιρώντας και τους δύο όρους με το 6 παίρνουμε το ανάγωγο κλάσμα 3/4. Το μικρότερο θετικό κοινό πολλαπλάσιο των 18 και 24 είναι 72.",
+        "expected": "3/4 72\n",
+        "stdin": ""
+      },
+      "variant": {
+        "title_en": "Read a value that can change type",
+        "title_el": "Ανάγνωση τιμής που αλλάζει τύπο",
+        "why_en": "The value starts as an integer. The pointer is checked before dereferencing. Assigning a string ends the lifetime of the integer. The generic lambda can print either type.",
+        "why_el": "Η αρχική τιμή είναι ακέραιος. Ελέγχουμε τον δείκτη πριν τον αποαναφέρουμε. Με την ανάθεση συμβολοσειράς λήγει η διάρκεια ζωής του ακεραίου. Η γενική έκφραση λάμδα μπορεί να τυπώσει και τους δύο τύπους.",
+        "expected": "42 text\n",
+        "stdin": ""
+      },
+      "compact": {
+        "title_en": "Remove negatives and duplicates",
+        "title_el": "Αφαίρεση αρνητικών τιμών και διπλοτύπων",
+        "why_en": "Both remove_if and unique return a new logical end. The vector keeps its size until erase removes the unused tail. Sorting first places equal values together. The final 1 confirms that the result is sorted.",
+        "why_el": "Οι remove_if και unique επιστρέφουν το νέο λογικό τέλος. Το μέγεθος του διανύσματος αλλάζει μόνο όταν η erase διαγράψει το υπόλοιπο τμήμα. Η ταξινόμηση φέρνει τις ίσες τιμές δίπλα δίπλα. Το τελικό 1 επιβεβαιώνει ότι το αποτέλεσμα είναι ταξινομημένο.",
+        "expected": "2 3 1\n",
+        "stdin": ""
+      },
+      "rotation": {
+        "title_en": "Rotate a row of numbers",
+        "title_el": "Κυκλική μετατόπιση αριθμών",
+        "why_en": "Start with four ones. Change the first two to nines and rotate one place to the left. Comparing both complete ranges checks values and length. The 1 means they match.",
+        "why_el": "Ξεκινάμε με τέσσερις μονάδες. Κάνουμε τις δύο πρώτες εννιάρια και μετατοπίζουμε κυκλικά τα στοιχεία μία θέση αριστερά. Η σύγκριση των δύο πλήρων ευρών ελέγχει τις τιμές και το μήκος. Το 1 σημαίνει ότι ταυτίζονται.",
+        "expected": "1\n",
+        "stdin": ""
+      },
+      "totals": {
+        "title_en": "Recover changes from running totals",
+        "title_el": "Υπολογισμός μεταβολών από σωρευτικά αθροίσματα",
+        "why_en": "The running totals are 2, 5 and 9. Taking differences copies the first value and then subtracts each preceding total to recover 2, 3 and 4. The last field is the sum of squares, 4 + 9 + 16.",
+        "why_el": "Τα σωρευτικά αθροίσματα είναι 2, 5 και 9. Η πράξη των διαφορών αντιγράφει την πρώτη τιμή και έπειτα αφαιρεί το προηγούμενο άθροισμα από το τρέχον. Έτσι ξαναβρίσκουμε τα 2, 3 και 4. Το τελευταίο πεδίο είναι το άθροισμα των τετραγώνων, 4 + 9 + 16.",
+        "expected": "2 3 4 29\n",
+        "stdin": ""
+      },
+      "permutation": {
+        "title_en": "Compare collections regardless of order",
+        "title_el": "Σύγκριση συλλογών ανεξάρτητα από τη σειρά",
+        "why_en": "The two ranges each contain 1, 3 and two copies of 2. A permutation must preserve each count. The first range is nonempty, so both iterators are safe to dereference.",
+        "why_el": "Κάθε εύρος περιέχει ένα 1, ένα 3 και δύο φορές το 2. Σε μια μετάθεση το πλήθος εμφανίσεων κάθε τιμής μένει ίδιο. Το πρώτο εύρος δεν είναι κενό και έτσι μπορούμε να διαβάσουμε τις τιμές μέσω των δύο επαναληπτών.",
+        "expected": "1 3 1\n",
+        "stdin": ""
+      }
+    }
+  },
+  "literals": [
+    {
+      "greek": "δεκαεξαδικό",
+      "short": "β16",
+      "prefix": "0x",
+      "example": "0ab3",
+      "id": "hex",
+      "en": "Hexadecimal",
+      "el": "Δεκαεξαδικό",
+      "standard": "C / C++"
+    },
+    {
+      "greek": "οκταδικό",
+      "short": "β8",
+      "prefix": "0",
+      "example": "52",
+      "id": "octal",
+      "en": "Octal",
+      "el": "Οκταδικό",
+      "standard": "C / C++"
+    },
+    {
+      "greek": "δυαδικό",
+      "short": "β2",
+      "prefix": "0b",
+      "example": "101010",
+      "id": "binary",
+      "en": "Binary",
+      "el": "Δυαδικό",
+      "standard": "C23 / C++14"
+    },
+    {
+      "greek": "δεκαδική_σταθερά32",
+      "short": "δ32",
+      "suffix": "DF",
+      "example": "1.0",
+      "id": "decimal32",
+      "en": "Decimal floating constant",
+      "el": "Δεκαδική σταθερά κινητής υποδιαστολής",
+      "standard": "C23 DFP"
+    },
+    {
+      "greek": "δεκαδική_σταθερά64",
+      "short": "δ64",
+      "suffix": "DD",
+      "example": "1.0",
+      "id": "decimal64",
+      "en": "Decimal floating constant",
+      "el": "Δεκαδική σταθερά κινητής υποδιαστολής",
+      "standard": "C23 DFP"
+    },
+    {
+      "greek": "δεκαδική_σταθερά128",
+      "short": "δ128",
+      "suffix": "DL",
+      "example": "1.0",
+      "id": "decimal128",
+      "en": "Decimal floating constant",
+      "el": "Δεκαδική σταθερά κινητής υποδιαστολής",
+      "standard": "C23 DFP"
     }
   ]
 }

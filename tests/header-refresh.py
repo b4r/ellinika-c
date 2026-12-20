@@ -13,8 +13,8 @@ data = json.loads((root/'docs/catalog.json').read_text(encoding='utf-8'))
 with tempfile.TemporaryDirectory() as tmp, patch.object(build, 'ROOT', Path(tmp)):
     directory = Path(tmp)/'include/ellinika-c'
     build.generate_headers(data)
-    original = {p.name:p.read_bytes() for p in directory.glob('*.h')}
-    assert 'ελληνικά.h' in original
+    original = {p.name:p.read_bytes() for p in directory.glob('*.h*')}
+    assert {'ελληνικά.h','ελληνικά.hpp','ellinika.hpp','ellinika_literals.h'} <= original.keys()
     extra = directory/'local.h'
     extra.write_text('/* user header */')
     stale = directory/'ellinika_obsolete.h'

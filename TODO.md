@@ -2,6 +2,11 @@
 
 ## Completed in the current tree
 
+- [x] Generate only the bilingual HTML manual and its entry points.
+- [x] Add version previews and bumps, optional Git reminders and a local tag helper.
+- [x] Add an optional C++ compiler driver, Greek headers and nine paired beginner examples and 110 bilingual C++ library pages.
+- [x] Support a Greek standard namespace and Greek numeric spellings while preserving literal scale.
+
 - [x] Populate the six audited fields where applicable in both languages and extend the check to callable macro entries.
 - [x] Provide matching Ελληνικά-C and conventional C sources for every structured reference example and every header guide.
 - [x] Check examples, standard input and documented output against the rendered editions. Compare all generated man sections and selected native CLI entries.
@@ -10,7 +15,7 @@
 - [x] Check offline search, language routing, themes and filtering with JavaScript fixtures.
 - [x] Keep one source distribution, generated text editor assets and a separate offline manual.
 
-- [x] Add 1,514 short spellings, test both variants with GCC, and improve spacing and code contrast.
+- [x] Add 1,527 short spellings, test both variants with GCC, and improve spacing and code contrast.
 
 ## Deferred checks
 

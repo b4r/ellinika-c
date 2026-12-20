@@ -9,7 +9,7 @@ from __future__ import annotations
 import argparse, json, os, pathlib, stat, time, zipfile
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-EXCLUDE_DIRS={'.git','build','release','man','__pycache__'}
+EXCLUDE_DIRS={'.git','.kiro','.rhizome','ellinika-c-docs','build','release','man','__pycache__'}
 EXCLUDE_PREFIXES=('docs/site/',)
 EXCLUDE_NAMES={
     'DOCS-EXAMPLE-TEST-OUTPUT.json','PLATFORM-PREFLIGHT.txt','src/generated.inc','PLATFORM-VALIDATION.json','PLATFORM-VALIDATION.txt',

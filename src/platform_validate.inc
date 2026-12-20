@@ -185,7 +185,14 @@ static int build_native_validation(struct NativeValidationReport *r){
         char *compile_args[]={"μεταγλώττιση",src,"--πρότυπο","c17","--έξοδος",exe,NULL};rc=native_run_self(r->binary_path,compile_args,&txt);native_add_test(r,"native compiler bridge using Greek command/options",rc==0,txt);free(txt);txt=NULL;
         if(rc==0){char *ea[]={exe,NULL};size_t n=0;int erc=wait_exec_capture_both(ea,&txt,&n);native_add_test(r,"compiled Ελληνικά-C program executes natively",erc==0&&txt&&strstr(txt,"native-platform-ok"),txt);free(txt);txt=NULL;}else native_add_test(r,"compiled Ελληνικά-C program executes natively",0,"compile step failed");
     }
-    char *docs_args[]={"docs",docs,NULL};rc=native_run_self(r->binary_path,docs_args,&txt);char chk[PATH_MAX];path_join(chk,sizeof(chk),docs,"index.html");int dok=rc==0&&native_path_is_file(chk);path_join(chk,sizeof(chk),docs,"theme.js");dok=dok&&native_path_is_file(chk);path_join(chk,sizeof(chk),docs,"editor.html");dok=dok&&native_path_is_file(chk);native_add_test(r,"offline HTML documentation export",dok,txt);free(txt);txt=NULL;
+    char *docs_args[]={"docs",docs,NULL};
+    rc=native_run_self(r->binary_path,docs_args,&txt);
+    const char *manual_files[]={"index.html","theme.js","en/tools.html","el/tools.html","en/cpp.html","el/cpp.html"};
+    char chk[PATH_MAX];int dok=rc==0;
+    for(size_t i=0;dok && i<sizeof(manual_files)/sizeof(*manual_files);i++){
+        dok=path_join(chk,sizeof(chk),docs,manual_files[i])==0 && native_path_is_file(chk);
+    }
+    native_add_test(r,"offline HTML documentation export",dok,txt);free(txt);txt=NULL;
     char *editor_args[]={"editor","vim",editor,NULL};rc=native_run_self(r->binary_path,editor_args,&txt);path_join(chk,sizeof(chk),editor,"syntax/ellinika-c.vim");int eok=rc==0&&native_path_is_file(chk);path_join(chk,sizeof(chk),editor,"indent/ellinika-c.vim");eok=eok&&native_path_is_file(chk);path_join(chk,sizeof(chk),editor,"doc/ellinika-c.txt");eok=eok&&native_path_is_file(chk);native_add_test(r,"embedded Vim/Neovim editor package export",eok,txt);free(txt);txt=NULL;
     char *editors_args[]={"editor","all",editors,NULL};rc=native_run_self(r->binary_path,editors_args,&txt);int aok=rc==0;path_join(chk,sizeof(chk),editors,"kate/ellinika-c.xml");aok=aok&&native_path_is_file(chk);path_join(chk,sizeof(chk),editors,"vscode/package.json");aok=aok&&native_path_is_file(chk);path_join(chk,sizeof(chk),editors,"sublime/Ellinika-C/Ellinika-C.sublime-syntax");aok=aok&&native_path_is_file(chk);path_join(chk,sizeof(chk),editors,"textmate/Ellinika-C.tmbundle/info.plist");aok=aok&&native_path_is_file(chk);native_add_test(r,"embedded multi-editor syntax package export",aok,txt);free(txt);txt=NULL;
     char *etest_args[]={"editor","test","all",NULL};rc=native_run_self(r->binary_path,etest_args,&txt);native_add_test(r,"installed Vim/Neovim runtime self-test",rc==0,txt);free(txt);txt=NULL;

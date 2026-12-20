@@ -77,7 +77,8 @@ def smoke(binary, system, arch):
         for lang in ('el','en'):
             edition = work/'manual'/lang
             pages = list((edition/'reference').glob('*.html'))
-            if not (edition/'index.html').is_file() or len(pages) != len(catalog['entries']):
+            if len(pages) != len(catalog['entries']) or any(
+                    not (edition/page).is_file() for page in ('cpp.html','numbers.html','index.html')):
                 raise ValueError(f'Incomplete {lang} manual ({len(pages)} entries)')
         # Only the compiler bridge can supply these headers in this directory.
         source = """#include <ellinika-c/ellinika_language.h>
@@ -90,6 +91,13 @@ def smoke(binary, system, arch):
         if run(work/program) != '42':
             raise ValueError('Compiled sample produced unexpected output')
         print('PASS  target, Greek lookup, embedded manuals and C17 compiler bridge')
+        # The tested executable delegates to the runner's native C++ driver.
+        for name in ('cpp-namespace', 'cpp-numbers', 'cpp-mixed'):
+            run(binary, 'compile', ROOT/'examples'/(name+'.cpp'), '-o', program)
+            if run(work/program) != ('1 2 3 4' if name == 'cpp-mixed' else '42'):
+                raise ValueError(f'{name} produced unexpected output')
+        print('PASS  C++17 namespace and numeric literals')
+
 
 
 def main():

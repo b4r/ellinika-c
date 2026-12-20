@@ -25,7 +25,7 @@ def headerfile(h): return 'headers/'+h.removesuffix('.h')+'.html'
 def choose(lang,en,el): return en if lang=='en' else el
 def paragraph(text): return '<p>'+inline(text)+'</p>' if text else ''
 # Syntax highlighting is lexical only; it does not attempt to parse or translate C.
-TOKEN=re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|^[ \t]*#(?:if|elif)\b|^[ \t]*#[^\n]*|(?<!\w)(?:0[xX][0-9a-fA-F]+(?:\.[0-9a-fA-F]*)?(?:[pP][+-]?\d+)?|0[bB][01]+|(?:\d+\.?\d*|\.\d+)(?:[Ee][+-]?\d+)?)[uUlLfF]*\b|[^\W\d]\w*',re.M)
+TOKEN=re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|^[ \t]*#(?:if|elif)\b|^[ \t]*#[^\n]*|(?<!\w)(?:0[xX][0-9a-fA-F]+(?:\.[0-9a-fA-F]*)?(?:[pP][+-]?\d+)?|0[bB][01]+|(?:\d+\.?\d*|\.\d+)(?:[Ee][+-]?\d+)?)(?:[dD][fFdDlL]|[uUlLfF]*)\b|[^\W\d]\w*',re.M)
 
 def source_register(lang):
     """Render the register's Markdown subset with matching cross-language anchors."""
@@ -75,14 +75,29 @@ def generate(data,site):
                 kinds.add(e['short'])
     for g in [*groups.values(),*headers.values()]:g.sort(key=lambda e:(e['c'].casefold(),e['id']))
     guides=json.loads((ROOT/'docs/header-guides.json').read_text(encoding='utf-8'))
-    def highlight(code):
+    from cpp_manual import render as cpp_guide
+    from cpp_reference import write_reference
+    from number_manual import render as number_guide
+    cpp_names = {e[k] for e in [data['cpp']['namespace'], *data['literals']] for k in ('greek', 'short')}
+    for entry in data['cpp']['entries']:
+        words = {entry['c'].split('::')[-1], entry['greek'], entry.get('short', '')}
+        (cpp_names if entry.get('header') else kinds).update(words)
+    def highlight(code, qualified=None):
+        ns = data['cpp']['namespace']['short']
+        prefix = ns + '::'
         def repl(m):
-            v=m.group(); c='comment' if v.startswith(('//','/*')) else 'str' if v.startswith(('"',"'")) else 'preproc' if v.lstrip().startswith('#') else 'num' if v[0].isdigit() or v[0]=='.' else 'kw' if v in kinds else 'fn' if v in names else ''
+            if qualified and m.group() in qualified and code[:m.start()].endswith(prefix):
+                member = qualified[m.group()]
+                return (f'<span class="fn" data-long="{esc(member["greek"])}" '
+                        f'data-short="{esc(member["short"])}">{esc(m.group())}</span>')
+            if qualified and m.group() == ns and code.startswith('::', m.end()):
+                return f'<span class="fn" data-prefix>{ns}</span>'
+            v=m.group(); c='comment' if v.startswith(('//','/*')) else 'str' if v.startswith(('"',"'")) else 'preproc' if v.lstrip().startswith('#') else 'num' if v[0].isdigit() or v[0]=='.' else 'kw' if v in kinds else 'fn' if v in names or v in cpp_names else ''
             return f'<span class="{c}">{esc(v)}</span>' if c else esc(v)
         parts=[]; last=0
         for m in TOKEN.finditer(code): parts.extend((esc(code[last:m.start()]),repl(m)));last=m.end()
         parts.append(esc(code[last:]));return ''.join(parts)
-    def block(code): return '<pre class="code"><code>'+highlight(code)+'</code></pre>'
+    def block(code, qualified=None): return '<pre class="code"><code>'+highlight(code, qualified)+'</code></pre>'
     def output_block(value, lang):
         if not value:
             return paragraph(choose(lang, 'No output on stdout.', 'Δεν γράφεται κείμενο στην τυπική έξοδο.'))
@@ -127,6 +142,7 @@ def generate(data,site):
             ('language.html', t('Language', 'Γλώσσα')),
             ('library.html', t('Library', 'Βιβλιοθήκη')),
             ('learn.html', t('Learn C', 'Μαθήματα C')),
+            ('cpp.html', 'C++'),
             ('standards.html', t('Standards', 'Πρότυπα')),
             ('tools.html', t('Tools', 'Εργαλεία'))]
         active = crumb[0][0] if crumb else path
@@ -175,7 +191,7 @@ def generate(data,site):
 <nav aria-label="{t('Adjacent entries','Γειτονικά λήμματα')}">{siblings}</nav></div>
 <div class="layout"><main id="content"><h1>{esc(title)}</h1>{mobile}{body}</main>
 <aside aria-label="{t('Contents and navigation','Περιεχόμενα και πλοήγηση')}">{sidebar}</aside></div>
-<footer>Ελληνικά-C {esc(data['project']['version'])} · {L('sources.html',t('References','Πηγές'))} · {link(base,'legacy.html',t('Legacy resources','Παλαιότερο υλικό'))}</footer>
+<footer>Ελληνικά-C {esc(data['project']['version'])} · {L('sources.html',t('References','Πηγές'))}</footer>
 <script src="{url(base,'theme.js')}"></script><script src="{url(base,'manual-navigation.js')}"></script>{community}
 </body></html>'''
     def write(lang,path,title,body,**kw):
@@ -224,12 +240,17 @@ def generate(data,site):
         t=lambda en,el:choose(lang,en,el)
         counts=Counter(g for e in entries for g in gaps(e,lang))
         report[lang]={'entries':len(entries),'fields_missing':{key:counts[key] for key in gap_names},'entries_with_no_presence_gaps':sum(not gaps(e,lang) for e in entries)}
-        nav_side=[(t('Manual','Εγχειρίδιο'),[(p,n) for p,n in [('language.html',t('Language reference','Αναφορά γλώσσας')),('library.html',t('Standard library','Τυπική βιβλιοθήκη')),('learn.html',t('Learn C','Μαθήματα C')),('standards.html',t('C standards','Πρότυπα C')),('tools.html',t('Tooling','Εργαλεία')),('coverage.html',t('Documentation coverage','Κάλυψη τεκμηρίωσης'))]])]
+        nav_side=[(t('Manual','Εγχειρίδιο'),[(p,n) for p,n in [('language.html',t('Language reference','Αναφορά γλώσσας')),('library.html',t('Standard library','Τυπική βιβλιοθήκη')),('learn.html',t('Learn C','Μαθήματα C')),('cpp.html','C++'),('numbers.html',t('Numbers','Αριθμοί')),('standards.html',t('C standards','Πρότυπα C')),('tools.html',t('Tooling','Εργαλεία')),('coverage.html',t('Documentation coverage','Κάλυψη τεκμηρίωσης'))]])]
         def L(path,to,label):return link(lang+'/'+path,lang+'/'+to,label)
         def listcats(path,keys):return '<ul class="topics">'+''.join('<li>'+L(path,catfile(k),catname(k,lang))+f' <small>({type_count if k=="types" else len(groups[k])})</small></li>' for k in keys)+'</ul>'
         core=[k for k in groups if not k.startswith('library/')]; lib=[k for k in groups if k.startswith('library/')]
         core.sort();lib.sort()
         write(lang,'index.html',t('Ελληνικά-C Manual','Εγχειρίδιο Ελληνικά-C'),paragraph(t('Write C with Greek names. The preprocessor expands full and short names to the same C symbol. Search for any of the three spellings.', 'Γράψε C με ελληνικά ονόματα. Ο προεπεξεργαστής αντιστοιχίζει την πλήρη και τη σύντομη γραφή στο ίδιο σύμβολο της C. Η αναζήτηση δέχεται και τις τρεις γραφές.'))+section('start',t('Getting started','Πρώτα βήματα'),'<ul>'+''.join('<li>'+L('index.html',p,n)+'</li>' for p,n in [('tools.html',t('Install and use on Linux','Εγκατάσταση και χρήση σε Linux')),('learn.html#first',t('Write your first program','Γράψε το πρώτο σου πρόγραμμα')),('learn.html#type-names',t('Choose a type and check its limits','Επιλογή τύπου και έλεγχος ορίων')),('learn.html#short-forms',t('Compare full and short names','Σύγκρινε πλήρεις και σύντομες γραφές')),('standards.html',t('C editions and portability','Εκδόσεις C και φορητότητα'))])+'</ul>')+section('lang',t('Language reference','Αναφορά γλώσσας'),listcats('index.html',core))+section('lib',t('Standard library','Τυπική βιβλιοθήκη'),paragraph(t('Browse by topic or by standard header.','Περιήγηση ανά θεματική ή τυπική κεφαλίδα.'))+L('index.html','library.html',t('All headers and topics','Όλες οι κεφαλίδες και θεματικές'))+listcats('index.html',lib))+section('coverage',t('Documentation status','Κατάσταση τεκμηρίωσης'),paragraph(t('Every catalog entry has a page in both languages. Detailed reference content is still under review; missing fields are explicitly tracked.','Κάθε λήμμα διαθέτει σελίδα και στις δύο γλώσσες. Η αναλυτική τεκμηρίωση βρίσκεται υπό έλεγχο· τα ελλιπή πεδία καταγράφονται ρητά.'))+L('index.html','coverage.html',t('View coverage report','Δείτε την αναφορά κάλυψης'))),side=nav_side)
+        write(lang, 'numbers.html', t('Numeric literals', 'Αριθμητικές σταθερές'),
+              number_guide(data, lang, t, section, paragraph, block, output_block), side=nav_side)
+        write(lang, 'cpp.html', t('Getting started with C++', 'Πρώτα βήματα στη C++'),
+              cpp_guide(data, lang, t, section, paragraph, block, output_block, TOKEN), side=nav_side)
+        write_reference(data, lang, t, write, section, paragraph, block, output_block, TOKEN)
         write(lang,'language.html',t('Language reference','Αναφορά γλώσσας'),listcats('language.html',core),side=nav_side)
         hdrs=sorted(set(headers)|set(guides))
         write(lang,'library.html',t('Standard library reference','Αναφορά τυπικής βιβλιοθήκης'),section('topics',t('Topics','Θεματικές'),listcats('library.html',lib))+section('headers',t('Standard headers','Τυπικές κεφαλίδες'),'<ul class="index-list">'+''.join('<li>'+L('library.html',headerfile(h),'<'+h+'>')+'<div class="definition">'+inline(guides.get(h,{}).get(lang,''))+'</div>'+'</li>' for h in hdrs)+'</ul>'),side=nav_side)
@@ -358,6 +379,11 @@ def generate(data,site):
                 add('notes',t('Notes','Σημειώσεις'),paragraph(e.get('notes_'+lang)))
             add('portability',t('Portability','Φορητότητα'),paragraph(e.get('portability_'+lang)))
             add('practice',t('Practice','Εξάσκηση'),paragraph(e.get('exercises_'+lang)))
+            if (e['id'] in ('decimal32','decimal64','decimal128') or
+                    any('δ64(' in x['code'] or 'δ128(' in x['code'] for x in exs)):
+                add('literals', t('Decimal notation','Δεκαδική γραφή'),
+                    '<p>'+L(path, 'numbers.html#decimal', t('Read DF, DD and DL in Greek',
+                    'Πώς γράφονται στα ελληνικά οι καταλήξεις DF, DD και DL'))+'</p>')
             if h == 'inttypes.h' and e['c'].startswith(('SCN','PRI')):
                 add('formats',t('Short form guide','Οδηγός σύντομων γραφών'),
                     '<p>'+L(path,'headers/inttypes.html#formats',
@@ -388,16 +414,18 @@ def generate(data,site):
         title, sourcebody = source_register(lang)
         write(lang, 'sources.html', title, sourcebody, side=nav_side)
         if lang == 'en':
-            # Old bookmarks and legacy reference pages still use the top-level URL.
+            # Keep the current source register available at its bookmarked root URL.
             root_page = shell(lang, 'sources.html', title, sourcebody, side=nav_side, at_root=True)
             (site/'sources.html').write_text(root_page, encoding='utf-8')
         fields=report[lang]['fields_missing']; body=paragraph(t('Counts are field-presence indicators, not a certification of correctness. A missing field may be inapplicable and still needs review.','Οι μετρήσεις αφορούν την παρουσία πεδίων, όχι πιστοποίηση ορθότητας. Ένα ελλιπές πεδίο μπορεί να μην εφαρμόζεται και χρειάζεται έλεγχο.'))+'<table class="coverage"><thead><tr><th scope="col">'+t('Field','Πεδίο')+'</th><th scope="col">'+t('Entries needing review','Λήμματα προς έλεγχο')+'</th></tr></thead><tbody>'+''.join('<tr><td>'+esc(t(*gap_names[k]))+'</td><td>'+str(v)+'</td></tr>' for k,v in sorted(fields.items()))+'</tbody></table>'
         write(lang,'coverage.html',t('Documentation coverage','Κάλυψη τεκμηρίωσης'),body,side=nav_side)
         write(lang,'search.html',t('Search the manual','Αναζήτηση εγχειριδίου'),f'<p>{t("Search by name, header, description or lesson topic. Try ++, %, or pointers.","Αναζήτησε όνομα, κεφαλίδα, περιγραφή ή θέμα μαθήματος. Δοκίμασε ++, % ή δείκτες.")}</p><p id="search-count" role="status"></p><ul id="manual-results" class="index-list"></ul><script src="../search-index.js"></script><script src="../manual-search.js"></script><noscript><p>{t("JavaScript is required for offline search; use the indexes instead.","Η αναζήτηση εκτός σύνδεσης απαιτεί JavaScript· χρησιμοποιήστε τα ευρετήρια.")}</p></noscript>',side=nav_side)
-        # The localized learning and tool guides are authored separately from the legacy content.
         from manual_lessons import guides_for
         for page,title,content in guides_for(lang,block,pair,section,lambda dest,label:L("index.html",dest,label)):
             if page == 'learn.html':
+                content += section('numbers',t('Numeric literals','Αριθμητικές σταθερές'),
+                    '<p>'+L(page,'numbers.html',t('Write hexadecimal, octal, binary and decimal constants',
+                    'Γράψε δεκαεξαδικές, οκταδικές, δυαδικές και δεκαδικές σταθερές'))+'</p>')
                 rows = []
                 for entry in groups['expressions']:
                     if not entry['id'].startswith('bitwise-'):
@@ -423,7 +451,7 @@ def generate(data,site):
     (site/'manual-coverage.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     # Keep category bookmarks from the old root index usable without JavaScript.
     bookmarks = ''.join(f'<p class="bookmark" id="{esc(k)}">'+
-                        link('index.html','legacy.html#'+k,cats[k])+'</p>' for k in cats if groups[k])
+                        link('index.html','el/'+catfile(k),cats[k])+'</p>' for k in cats if groups[k])
     (site/'index.html').write_text(f'''<!doctype html>
 <html lang="el" data-theme="system"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -432,11 +460,11 @@ def generate(data,site):
 <body class="entrance"><main><h1>Ελληνικά-C</h1>
 <div class="editions"><div lang="en"><h2><a href="en/index.html" hreflang="en">English manual</a></h2>
 <p>Learn C with paired examples or look up a name in either language.</p>
-<a href="en/learn.html#first">First lesson</a><a href="en/library.html">Standard library</a></div>
+<a href="en/learn.html#first">First C lesson</a><a href="en/library.html">C library</a><a href="en/cpp.html">Getting started with C++</a></div>
 <div lang="el"><h2><a href="el/index.html" hreflang="el">Ελληνικό εγχειρίδιο</a></h2>
 <p>Μάθε C με παράλληλα παραδείγματα ή αναζήτησε ένα όνομα σε μία από τις δύο γλώσσες.</p>
-<a href="el/learn.html#first">Πρώτο μάθημα</a><a href="el/library.html">Τυπική βιβλιοθήκη</a></div></div>
-{bookmarks}<footer>Ελληνικά-C {esc(data['project']['version'])} · <a href="legacy.html">Παλαιότερο υλικό / <span lang="en">Legacy resources</span></a></footer>
+<a href="el/learn.html#first">Πρώτο μάθημα C</a><a href="el/library.html">Βιβλιοθήκη C</a><a href="el/cpp.html">Πρώτα βήματα στη C++</a></div></div>
+{bookmarks}<footer>Ελληνικά-C {esc(data['project']['version'])} · <a href="el/sources.html">Πηγές</a> · <a href="en/sources.html" lang="en">References</a></footer>
 </main></body></html>''',encoding='utf-8')
-    for name in ('manual.css','manual-navigation.js','manual-theme.js','manual-search.js','manual-community.js'):
+    for name in ('manual.css','theme.js','manual-cpp.js','manual-navigation.js','manual-theme.js','manual-search.js','manual-community.js'):
         (site/name).write_text((ROOT/'docs/manual-assets'/name).read_text(encoding='utf-8'),encoding='utf-8')

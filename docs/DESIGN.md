@@ -108,9 +108,11 @@ The ordinary C spelling remains prominent so that Ελληνικά-C is a bridge
 
 ## Examples as tested documentation
 
-The HTML `examples.html` page is generated from the same `examples/*.c` source files exercised by the test suite. This reduces documentation drift: a displayed full program should also be compilable by the project tests.
+The English and Greek editions share the same C example sources and expected outputs. The C++ chapter reads the programs in `examples/cpp-*.cpp`. Its conventional counterparts substitute only complete tokens in those examples. The C++ regression test compiles both variants directly from the exported manual.
 
-Reference-entry snippets are shorter teaching fragments and may intentionally omit surrounding declarations; they still need semantically correct C/Ελληνικά-C terminology.
+C++ names live under `cpp` in the catalog. Shared names reuse the C spellings but can expand differently, such as `λογικός` expanding to `bool` in C++. The C++ header imports no C aliases implicitly. The driver calls `CXX` for C++ files and `CC` for C files. Only C files use the historical translation bridge.
+
+The Greek namespace keeps existing unqualified library macros working. For example, `τυπ::διάνυσμα` expands to `τυπ::std::vector`. Within the Greek namespace, `std` is an alias of `::std`. This also keeps library declarations out of global scope. The numeric helpers paste the written digits directly to a prefix or suffix. The C bridge preserves these bytes in translation, including the scale in `δ64(1.00)`.
 
 ## Single-binary distribution
 
@@ -193,7 +195,7 @@ For `<math.h>`, v0.10 records 358/358 primary non-decimal names and 15/15 opt-in
 
 The terminal and HTML references share a single source for the history of C.
 `HISTORY_TIMELINE` and `HISTORICAL_NOTES` in `tools/build.py` generate both the
-terminal `docs/history.txt` and `docs/site/history.html`. Removed/deprecated
+terminal `docs/history.txt` and `docs/site/en/standards.html`. Removed/deprecated
 interfaces remain searchable at symbol level through the main catalog where they
 exist, while timeline prose explains why standards changed.
 

@@ -1,4 +1,4 @@
-Ελληνικά-C 1.2.0 — ιστορία και εξέλιξη της C
+Ελληνικά-C 1.6.0 — ιστορία και εξέλιξη της C
 
 ΑΡΧΗ
   Η αναφορά διατηρεί historical/deprecated/removed γνώση με version labels.
@@ -52,4 +52,4 @@ HISTORICAL / COMPATIBILITY ΣΗΜΕΙΑ
 ΧΡΗΣΗ
   ellinika-c show ΟΝΟΜΑ
   ellinika-c header HEADER
-  ellinika-c docs ./reference   # history.html
+  ellinika-c docs ./reference   # el/standards.html

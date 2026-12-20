@@ -96,7 +96,7 @@ for line in syntax:
         if m:
             seen.append(m.group(1).replace(r'\\/', '/').replace(r'\\\\','\\'))
 assert set(seen)==expected, (len(set(seen)),len(expected),sorted(expected-set(seen))[:10],sorted(set(seen)-expected)[:10])
-assert len(seen)==len(expected)==manifest['alias_count']==3315
+assert len(seen)==len(expected)==manifest['alias_count']==3328
 long_names={g for g in expected if len(g.encode('utf-8'))>80}
 assert manifest['vim_keyword_alias_count']==len(expected - long_names)
 assert manifest['vim_regex_alias_count']==len(long_names)
@@ -736,15 +736,20 @@ done
 ./ellinika-c headers include >/dev/null
 ./ellinika-c catalog catalog.json >/dev/null
 ./ellinika-c project project-state >/dev/null
-[[ -f html/index.html && -f html/search.js && -f html/search-index.js && -f html/theme.js && -f html/community.js && -f html/community-data.js ]] || fail 'HTML export incomplete'
-[[ -f html/learn.html && -f html/examples.html && -f html/transition.html && -f html/history.html && -f html/standards.html && -f html/features.html && -f html/portability.html && -f html/lint.html && -f html/diagnostics.html && -f html/community.html && -f html/editor.html && -f html/project.html && -f html/progress.html && -f html/coverage.html ]] || fail 'teaching/history/features/coverage pages missing'
-[[ -f html/headers/stdint.html && -f html/headers/inttypes.html && -f html/headers/wchar.html && -f html/headers/math.html && -f html/headers/limits.html && -f html/headers/stddef.html && -f html/headers/stdatomic.html && -f html/headers/stdbit.html && -f html/headers/stdarg.html && -f html/headers/tgmath.html && -f html/headers/iso646.html && -f html/headers/stdbool.html && -f html/headers/stdalign.html ]] || fail 'per-header manual pages missing'
-grep -q 'theme-select' html/reference/malloc.html || fail 'theme selector missing from manual page'
+[[ -f html/index.html && -f html/manual-search.js && -f html/search-index.js && -f html/theme.js && -f html/manual-community.js && -f html/community-data.js ]] || fail 'HTML export incomplete'
+[[ ! -e html/legacy.html && ! -d html/reference && ! -d html/headers ]] || fail 'Obsolete manual exported'
+for edition in en el; do
+    for page in learn cpp numbers standards tools coverage library headers/{stdint,inttypes,wchar,math,limits,stddef} reference/malloc; do
+        [[ -s "html/$edition/$page.html" ]] || fail "Missing $edition/$page"
+    done
+    grep -q 'theme-select' "html/$edition/reference/malloc.html" || fail 'Missing theme selector'
+    grep -q 'id="community-notes"' "html/$edition/reference/malloc.html" || fail 'Missing community notes'
+    grep -q 'ellinika-c editor vim' "html/$edition/tools.html" || fail 'Missing editor command'
+done
 grep -q 'test-local' html/community-data.js || fail 'local community JSON not merged into generated offline docs'
 grep -q 'test-community' html/community-data.js || fail 'verified community JSON not merged into generated offline docs'
-grep -q 'Community & τοπικές σημειώσεις' html/reference/malloc.html || fail 'community section missing from reference page'
 [[ -f man/ellinika-c.1 && -f man/ellinika-c-reference.7 ]] || fail 'man export incomplete'
-[[ -f include/ellinika-c/ellinika.h && -f include/ellinika-c/ελληνικά.h ]] || fail 'header export incomplete'
+[[ -f include/ellinika-c/ellinika.hpp && -f include/ellinika-c/ελληνικά.hpp && -f include/ellinika-c/ellinika.h && -f include/ellinika-c/ελληνικά.h ]] || fail 'header export incomplete'
 [[ -f project-state/START-HERE.txt && -f project-state/PHILOSOPHY.md && -f project-state/ROADMAP.md && -f project-state/TESTING.md && -f project-state/PROGRESS.md && -f project-state/PLATFORM-STATUS.md ]] || fail 'project continuity export incomplete'
 grep -q 'Greek on the surface' project-state/PHILOSOPHY.md || fail 'embedded philosophy content missing'
 
@@ -760,7 +765,6 @@ assert x['project']['version']==__import__('os').environ['ELLINIKA_EXPECTED_VERS
 assert len(x['entries'])==int(sys.argv[1])
 assert len({e.get('header') for e in x['entries'] if e.get('header')})==31
 PY
-grep -q 'ellinika-c editor vim' html/editor.html || fail 'Vim/Neovim manual page missing install command'
 pass 'community integrity + binary-generated HTML/man/headers/catalog' 
 
 cat > bridge.c <<'C'
@@ -888,7 +892,7 @@ for cc in "${compilers[@]}"; do
       grep -q '0 warning' <<<"$lint_example" || fail "Unicode lint warning in bundled example $(basename "$src")"
       cp "$src" "$TMP/current.c"
       std=c17
-      [[ "$(basename "$src")" == "bits_checked.c" || "$(basename "$src")" == "shorthand.c" ]] && std=c23
+      [[ "$(basename "$src")" == "bits_checked.c" || "$(basename "$src")" == "shorthand.c" || "$(basename "$src")" == "numbers.c" ]] && std=c23
       CC="$cc" ./ellinika-c compile current.c --std "$std" -o "$base" >/dev/null
       ./"$base" >/dev/null
     done

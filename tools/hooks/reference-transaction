@@ -1,0 +1,17 @@
+#!/bin/sh
+# Ελληνικά-C local version reminder. Never reject a reference update.
+[ "$1" = prepared ] || exit 0
+while read -r old new ref; do
+    case "$ref" in refs/tags/v[0-9]*) ;; *) continue ;; esac
+    case "$new" in *[!0]*) ;; *) continue ;; esac
+    tag=${ref#refs/tags/}
+    version=$(git show "$new^{commit}:docs/catalog.json" 2>/dev/null |
+        python3 -I -c 'import json,sys; print(json.load(sys.stdin)["project"]["version"])' 2>/dev/null)
+    if [ -z "$version" ]; then
+        echo "Ελληνικά-C | Cannot verify $tag. Check the target commit before pushing." >&2
+    elif [ "$tag" != "v$version" ]; then
+        echo "Ελληνικά-C | WARNING: $tag points to a commit with version $version. CI expects v$version." >&2
+        echo "Review before pushing. Run make bump before the release commit, then make tag." >&2
+    fi
+done
+exit 0

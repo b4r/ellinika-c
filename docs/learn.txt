@@ -1,4 +1,4 @@
-Ελληνικά-C 1.2.0 — σύντομος οδηγός μάθησης
+Ελληνικά-C 1.6.0 — σύντομος οδηγός μάθησης
 
 ΣΚΟΠΟΣ
   Το Ελληνικά-C είναι πραγματικό ISO C με ελληνικά λεξιλογικά aliases.
@@ -77,4 +77,6 @@
 Για το πλήρες tutorial με παραδείγματα, τρέξε:
   ellinika-c docs ./reference
 και άνοιξε reference/el/learn.html ή reference/en/learn.html.
-Για περισσότερα παραδείγματα, άνοιξε reference/examples.html.
+Για τη C++, άνοιξε reference/el/cpp.html ή reference/en/cpp.html.
+Για τις αριθμητικές σταθερές δες reference/el/numbers.html ή reference/en/numbers.html.
+Δοκίμασε ellinika-c σταθερές και ellinika-c cpp τυπ::διάνυσμα.
