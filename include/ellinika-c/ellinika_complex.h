@@ -90,6 +90,7 @@
 
 /* I — Φανταστική μονάδα για παραστάσεις με μιγαδικούς αριθμούς. */
 #define φανταστική_μονάδα I
+#define φαν_μον I
 
 /* cacosf — Παραλλαγή της `cacos` για `float complex`. */
 #define αντίστροφο_συνημίτονο_μιγαδικού_απλής_ακρίβειας cacosf
@@ -289,9 +290,11 @@
 
 /* _Complex_I — Μακροεντολή/σταθερά μιγαδικών `_Complex_I`. */
 #define φανταστική_μονάδα_πυρήνα _Complex_I
+#define μιγ_φαν_μον _Complex_I
 
 /* __STDC_VERSION_COMPLEX_H__ — Δηλώνει την έκδοση της κεφαλίδας `<complex.h>` που παρέχει η υλοποίηση. */
 #define έκδοση_κεφαλίδας_μιγαδικών __STDC_VERSION_COMPLEX_H__
+#define έκδ_μιγ __STDC_VERSION_COMPLEX_H__
 #define έκδοση_προτύπου_complex __STDC_VERSION_COMPLEX_H__
 
 #endif /* ELLINIKA_C_ELLINIKA_COMPLEX_H */

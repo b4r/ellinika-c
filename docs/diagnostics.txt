@@ -1,4 +1,4 @@
-Ελληνικά-C 1.1.1 — compiler diagnostic teaching rules
+Ελληνικά-C 1.2.0 — compiler diagnostic teaching rules
 
 Το πραγματικό diagnostic του host compiler παραμένει αυτούσιο. Οι κανόνες ELDxxx
 προσθέτουν μόνο ξεχωριστή ελληνική επεξήγηση όταν ένα γνωστό pattern ταιριάξει.

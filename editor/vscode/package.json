@@ -2,7 +2,7 @@
   "name": "ellinika-c",
   "displayName": "Ελληνικά-C",
   "description": "Greek vocabulary syntax highlighting for real ISO C.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "publisher": "ellinika-c",
   "license": "MIT",
   "engines": {

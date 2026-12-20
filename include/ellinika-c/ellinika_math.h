@@ -110,19 +110,24 @@
 
 /* FP_INFINITE — Κωδικός κατάταξης infinity. */
 #define κατηγορία_απείρου FP_INFINITE
+#define κδ_άπ FP_INFINITE
 
 /* FP_NAN — Κωδικός κατάταξης NaN. */
 #define κατηγορία_μη_αριθμού FP_NAN
+#define κδ_μηαρ FP_NAN
 #define κατηγορία_nan FP_NAN
 
 /* FP_NORMAL — Κωδικός κατάταξης normal floating value. */
 #define κατηγορία_κανονικού FP_NORMAL
+#define κδ_καν FP_NORMAL
 
 /* FP_SUBNORMAL — Κωδικός κατάταξης subnormal floating value. */
 #define κατηγορία_υποκανονικού FP_SUBNORMAL
+#define κδ_υποκ FP_SUBNORMAL
 
 /* FP_ZERO — Κωδικός κατάταξης floating zero. */
 #define κατηγορία_μηδενός FP_ZERO
+#define κδ_μηδ FP_ZERO
 
 /* fpclassify — Κατατάσσει floating τιμή σε normal, subnormal, zero, infinite ή NaN. */
 #define κατάταξε_κινητής fpclassify
@@ -134,12 +139,15 @@
 
 /* HUGE_VAL — Macro τιμή overflow για `double` math αποτελέσματα. */
 #define τεράστια_τιμή_διπλού HUGE_VAL
+#define τεράστ_δ HUGE_VAL
 
 /* HUGE_VALF — Macro τιμή overflow για `float` math αποτελέσματα. */
 #define τεράστια_τιμή_πραγματικού HUGE_VALF
+#define τεράστ_α HUGE_VALF
 
 /* HUGE_VALL — Macro τιμή overflow για `long double` math αποτελέσματα. */
 #define τεράστια_τιμή_μακρού_διπλού HUGE_VALL
+#define τεράστ_ε HUGE_VALL
 
 /* hypot — Υπολογίζει sqrt(x²+y²) με καλύτερη αριθμητική συμπεριφορά. */
 #define υποτείνουσα hypot
@@ -151,6 +159,7 @@
 
 /* INFINITY — Floating macro για θετικό άπειρο όταν υποστηρίζεται. */
 #define θετικό_άπειρο INFINITY
+#define θετ_άπ INFINITY
 
 /* isfinite — Ελέγχει αν floating value είναι πεπερασμένη. */
 #define είναι_πεπερασμένος isfinite
@@ -231,6 +240,7 @@
 
 /* NAN — Quiet NaN macro τύπου `float` όταν υποστηρίζεται. */
 #define μη_αριθμός NAN
+#define μη_αρ NAN
 
 /* nearbyint — Στρογγυλοποιεί σύμφωνα με το τρέχον rounding mode χωρίς να εγείρει inexact όπως `rint`. */
 #define κοντινός_ακέραιος nearbyint
@@ -309,16 +319,20 @@
 
 /* math_errhandling — Δηλώνει πώς αναφέρονται σφάλματα από μαθηματικές συναρτήσεις. */
 #define τρόπος_σφαλμάτων_μαθηματικών math_errhandling
+#define μαθ_χειρ_σφ math_errhandling
 
 /* MATH_ERRNO — Δηλώνει τη δυνατότητα αναφοράς μαθηματικών σφαλμάτων μέσω της `errno`. */
 #define σφάλματα_μαθηματικών_μέσω_κωδικού_σφάλματος MATH_ERRNO
+#define μαθ_κωδ_σφ MATH_ERRNO
 #define σφάλματα_μαθηματικών_μέσω_errno MATH_ERRNO
 
 /* MATH_ERREXCEPT — Flag ότι μαθηματικά σφάλματα μπορούν να αναφέρονται μέσω floating-point exceptions. */
 #define σφάλματα_μαθηματικών_μέσω_εξαιρέσεων MATH_ERREXCEPT
+#define μαθ_εξ MATH_ERREXCEPT
 
 /* __STDC_VERSION_MATH_H__ — Δηλώνει την έκδοση της κεφαλίδας `<math.h>` που παρέχει η υλοποίηση. */
 #define έκδοση_κεφαλίδας_μαθηματικών __STDC_VERSION_MATH_H__
+#define έκδ_μαθ __STDC_VERSION_MATH_H__
 #define έκδοση_math __STDC_VERSION_MATH_H__
 
 /* lround — Στρογγυλεύει στον πλησιέστερο `long`, μακριά από το μηδέν στα μισά. */
@@ -985,97 +999,127 @@
 
 /* FP_INT_UPWARD — Κατεύθυνση στρογγύλευσης C23 για τις `fromfp`/`ufromfp` και συγγενείς συναρτήσεις. */
 #define στρογγύλευση_ακεραίου_προς_τα_πάνω FP_INT_UPWARD
+#define στρ_ακ_άνω FP_INT_UPWARD
 
 /* FP_INT_DOWNWARD — Κατεύθυνση στρογγύλευσης C23 για τις `fromfp`/`ufromfp` και συγγενείς συναρτήσεις. */
 #define στρογγύλευση_ακεραίου_προς_τα_κάτω FP_INT_DOWNWARD
+#define στρ_ακ_κάτω FP_INT_DOWNWARD
 
 /* FP_INT_TOWARDZERO — Κατεύθυνση στρογγύλευσης C23 για τις `fromfp`/`ufromfp` και συγγενείς συναρτήσεις. */
 #define στρογγύλευση_ακεραίου_προς_μηδέν FP_INT_TOWARDZERO
+#define στρ_ακ_μηδ FP_INT_TOWARDZERO
 
 /* FP_INT_TONEARESTFROMZERO — Κατεύθυνση στρογγύλευσης C23 για τις `fromfp`/`ufromfp` και συγγενείς συναρτήσεις. */
 #define στρογγύλευση_ακεραίου_στο_πλησιέστερο_μακριά_από_μηδέν FP_INT_TONEARESTFROMZERO
+#define στρ_ακ_πλησ_έξ FP_INT_TONEARESTFROMZERO
 
 /* FP_INT_TONEAREST — Κατεύθυνση στρογγύλευσης C23 για τις `fromfp`/`ufromfp` και συγγενείς συναρτήσεις. */
 #define στρογγύλευση_ακεραίου_στο_πλησιέστερο FP_INT_TONEAREST
+#define στρ_ακ_πλησ FP_INT_TONEAREST
 
 /* FP_FAST_FMA — Δείκτης του `<math.h>` για το αν η λειτουργία `fma` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορη_συγχωνευμένη_πολλαπλασίαση_πρόσθεση FP_FAST_FMA
+#define γρ_πολπρ FP_FAST_FMA
 
 /* FP_FAST_FMAF — Δείκτης του `<math.h>` για το αν η λειτουργία `fmaf` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορη_συγχωνευμένη_πολλαπλασίαση_πρόσθεση_απλής_ακρίβειας FP_FAST_FMAF
+#define γρ_πολπρ_α FP_FAST_FMAF
 
 /* FP_FAST_FMAL — Δείκτης του `<math.h>` για το αν η λειτουργία `fmal` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορη_συγχωνευμένη_πολλαπλασίαση_πρόσθεση_εκτεταμένης_ακρίβειας FP_FAST_FMAL
+#define γρ_πολπρ_ε FP_FAST_FMAL
 
 /* FP_FAST_FADD — Δείκτης του `<math.h>` για το αν η λειτουργία `fadd` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορη_πρόσθεση_διπλού_σε_απλή FP_FAST_FADD
+#define γρ_πρόσθ_σεα FP_FAST_FADD
 
 /* FP_FAST_FADDL — Δείκτης του `<math.h>` για το αν η λειτουργία `faddl` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορη_πρόσθεση_εκτεταμένης_σε_απλή FP_FAST_FADDL
+#define γρ_πρόσθ_σεα_ε FP_FAST_FADDL
 
 /* FP_FAST_DADDL — Δείκτης του `<math.h>` για το αν η λειτουργία `daddl` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορη_πρόσθεση_εκτεταμένης_σε_διπλή FP_FAST_DADDL
+#define γρ_πρόσθ_δ_ε FP_FAST_DADDL
 
 /* FP_FAST_FSUB — Δείκτης του `<math.h>` για το αν η λειτουργία `fsub` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορη_αφαίρεση_διπλού_σε_απλή FP_FAST_FSUB
+#define γρ_αφαίρ_σεα FP_FAST_FSUB
 
 /* FP_FAST_FSUBL — Δείκτης του `<math.h>` για το αν η λειτουργία `fsubl` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορη_αφαίρεση_εκτεταμένης_σε_απλή FP_FAST_FSUBL
+#define γρ_αφαίρ_σεα_ε FP_FAST_FSUBL
 
 /* FP_FAST_DSUBL — Δείκτης του `<math.h>` για το αν η λειτουργία `dsubl` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορη_αφαίρεση_εκτεταμένης_σε_διπλή FP_FAST_DSUBL
+#define γρ_αφαίρ_δ_ε FP_FAST_DSUBL
 
 /* FP_FAST_FMUL — Δείκτης του `<math.h>` για το αν η λειτουργία `fmul` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορος_πολλαπλασιασμός_διπλού_σε_απλή FP_FAST_FMUL
+#define γρ_πολ_σεα FP_FAST_FMUL
 
 /* FP_FAST_FMULL — Δείκτης του `<math.h>` για το αν η λειτουργία `fmull` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορος_πολλαπλασιασμός_εκτεταμένης_σε_απλή FP_FAST_FMULL
+#define γρ_πολ_σεα_ε FP_FAST_FMULL
 
 /* FP_FAST_DMULL — Δείκτης του `<math.h>` για το αν η λειτουργία `dmull` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορος_πολλαπλασιασμός_εκτεταμένης_σε_διπλή FP_FAST_DMULL
+#define γρ_πολ_δ_ε FP_FAST_DMULL
 
 /* FP_FAST_FDIV — Δείκτης του `<math.h>` για το αν η λειτουργία `fdiv` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορη_διαίρεση_διπλού_σε_απλή FP_FAST_FDIV
+#define γρ_διαιρ_σεα FP_FAST_FDIV
 
 /* FP_FAST_FDIVL — Δείκτης του `<math.h>` για το αν η λειτουργία `fdivl` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορη_διαίρεση_εκτεταμένης_σε_απλή FP_FAST_FDIVL
+#define γρ_διαιρ_σεα_ε FP_FAST_FDIVL
 
 /* FP_FAST_DDIVL — Δείκτης του `<math.h>` για το αν η λειτουργία `ddivl` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορη_διαίρεση_εκτεταμένης_σε_διπλή FP_FAST_DDIVL
+#define γρ_διαιρ_δ_ε FP_FAST_DDIVL
 
 /* FP_FAST_FSQRT — Δείκτης του `<math.h>` για το αν η λειτουργία `fsqrt` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορη_ρίζα_διπλού_σε_απλή FP_FAST_FSQRT
+#define γρ_ρίζα_σεα FP_FAST_FSQRT
 
 /* FP_FAST_FSQRTL — Δείκτης του `<math.h>` για το αν η λειτουργία `fsqrtl` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορη_ρίζα_εκτεταμένης_σε_απλή FP_FAST_FSQRTL
+#define γρ_ρίζα_σεα_ε FP_FAST_FSQRTL
 
 /* FP_FAST_DSQRTL — Δείκτης του `<math.h>` για το αν η λειτουργία `dsqrtl` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορη_ρίζα_εκτεταμένης_σε_διπλή FP_FAST_DSQRTL
+#define γρ_ρίζα_δ_ε FP_FAST_DSQRTL
 
 /* FP_FAST_FFMA — Δείκτης του `<math.h>` για το αν η λειτουργία `ffma` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορος_πολλαπλασιασμός_και_πρόσθεση_διπλού_σε_απλή FP_FAST_FFMA
+#define γρ_πολπρ_σεα FP_FAST_FFMA
 #define γρήγορη_fma_διπλού_σε_απλή FP_FAST_FFMA
 
 /* FP_FAST_FFMAL — Δείκτης του `<math.h>` για το αν η λειτουργία `ffmal` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορος_πολλαπλασιασμός_και_πρόσθεση_εκτεταμένης_σε_απλή FP_FAST_FFMAL
+#define γρ_πολπρ_σεα_ε FP_FAST_FFMAL
 #define γρήγορη_fma_εκτεταμένης_σε_απλή FP_FAST_FFMAL
 
 /* FP_FAST_DFMAL — Δείκτης του `<math.h>` για το αν η λειτουργία `dfmal` είναι συνήθως γρήγορη στην υλοποίηση. */
 #define γρήγορος_πολλαπλασιασμός_και_πρόσθεση_εκτεταμένης_σε_διπλή FP_FAST_DFMAL
+#define γρ_πολπρ_δ_ε FP_FAST_DFMAL
 #define γρήγορη_fma_εκτεταμένης_σε_διπλή FP_FAST_DFMAL
 
 /* FP_ILOGB0 — Ειδική τιμή που σχετίζεται με το αποτέλεσμα των `ilogb`/`llogb` για μηδέν. */
 #define τιμή_ακέραιου_εκθέτη_για_μηδέν FP_ILOGB0
+#define ακ_εκθ0 FP_ILOGB0
 
 /* FP_ILOGBNAN — Ειδική τιμή που σχετίζεται με το αποτέλεσμα των `ilogb`/`llogb` για NaN. */
 #define τιμή_ακέραιου_εκθέτη_για_μη_αριθμό FP_ILOGBNAN
+#define ακ_εκθ_μηαρ FP_ILOGBNAN
 #define τιμή_ακέραιου_εκθέτη_για_nan FP_ILOGBNAN
 
 /* FP_LLOGB0 — Ειδική τιμή που σχετίζεται με το αποτέλεσμα των `ilogb`/`llogb` για μηδέν. */
 #define τιμή_μακρού_εκθέτη_για_μηδέν FP_LLOGB0
+#define μακ_εκθ0 FP_LLOGB0
 
 /* FP_LLOGBNAN — Ειδική τιμή που σχετίζεται με το αποτέλεσμα των `ilogb`/`llogb` για NaN. */
 #define τιμή_μακρού_εκθέτη_για_μη_αριθμό FP_LLOGBNAN
+#define μακ_εκθ_μηαρ FP_LLOGBNAN
 #define τιμή_μακρού_εκθέτη_για_nan FP_LLOGBNAN
 
 /* iscanonical — Ελέγχει αν η floating τιμή έχει canonical αναπαράσταση. Μην το συγχέεις με `isnormal`, που ελέγχει αριθμητική κατηγορία. */

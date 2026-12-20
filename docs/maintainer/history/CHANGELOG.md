@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 — Short names and worked examples
+
+- Added 362 Greek shorthand aliases while preserving the previous 2,953 spellings. All 196 integer format macros have short names, including `διάβ_16_γ32` for `SCNxFAST32`.
+- Added 352 paired examples and a bilingual guide to reading and printing integers. The examples distinguish fixed widths, minimum widths and fast integer types.
+
+## 1.1.1 — Linux packaging
 
 - Added separate static musl builds for Linux AMD64 and ARM64 to the GitHub Actions build and release workflow. The six existing archive names are unchanged.
 

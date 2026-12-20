@@ -96,15 +96,15 @@ for line in syntax:
         if m:
             seen.append(m.group(1).replace(r'\\/', '/').replace(r'\\\\','\\'))
 assert set(seen)==expected, (len(set(seen)),len(expected),sorted(expected-set(seen))[:10],sorted(set(seen)-expected)[:10])
-assert len(seen)==len(expected)==manifest['alias_count']==2953
+assert len(seen)==len(expected)==manifest['alias_count']==3315
 long_names={g for g in expected if len(g.encode('utf-8'))>80}
 assert manifest['vim_keyword_alias_count']==len(expected - long_names)
 assert manifest['vim_regex_alias_count']==len(long_names)
 assert manifest['vim_keyword_max_bytes']==80
 assert manifest['max_alias_utf8_bytes']==max(len(g.encode('utf-8')) for g in expected)>80
-assert manifest['lifecycle']['c17']=={'deprecated':2,'removed':0,'unavailable':961}
-assert manifest['lifecycle']['c23']=={'deprecated':17,'removed':2,'unavailable':36}
-assert manifest['lifecycle']['c2y']=={'deprecated':17,'removed':2,'unavailable':0}
+assert manifest['lifecycle']['c17']=={'deprecated':2,'removed':0,'unavailable':1066}
+assert manifest['lifecycle']['c23']=={'deprecated':19,'removed':2,'unavailable':36}
+assert manifest['lifecycle']['c2y']=={'deprecated':19,'removed':2,'unavailable':0}
 assert manifest['standards']==['knr','c89','c90','c95','c99','c11','c17','c23','c2y']
 assert manifest['lifecycle']['c90']['unavailable']>manifest['lifecycle']['c99']['unavailable']>manifest['lifecycle']['c11']['unavailable']
 PYVIMCAT

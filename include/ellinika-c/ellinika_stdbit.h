@@ -74,18 +74,22 @@
 
 /* __STDC_VERSION_STDBIT_H__ — Δηλώνει την έκδοση της κεφαλίδας `<stdbit.h>` που παρέχει η υλοποίηση. */
 #define έκδοση_κεφαλίδας_δυαδικών_ψηφίων __STDC_VERSION_STDBIT_H__
+#define έκδ_μπιτ __STDC_VERSION_STDBIT_H__
 #define έκδοση_προτύπου_stdbit __STDC_VERSION_STDBIT_H__
 
 /* __STDC_ENDIAN_LITTLE__ — Δηλώνει διάταξη στην οποία το λιγότερο σημαντικό μπάιτ βρίσκεται στη χαμηλότερη διεύθυνση. */
 #define λιγότερο_σημαντικό_μπάιτ_πρώτα __STDC_ENDIAN_LITTLE__
+#define σειρ_μικ __STDC_ENDIAN_LITTLE__
 #define σειρά_byte_χαμηλού_πρώτα __STDC_ENDIAN_LITTLE__
 
 /* __STDC_ENDIAN_BIG__ — Δηλώνει διάταξη στην οποία το σημαντικότερο μπάιτ βρίσκεται στη χαμηλότερη διεύθυνση. */
 #define περισσότερο_σημαντικό_μπάιτ_πρώτα __STDC_ENDIAN_BIG__
+#define σειρ_μεγ __STDC_ENDIAN_BIG__
 #define σειρά_byte_υψηλού_πρώτα __STDC_ENDIAN_BIG__
 
 /* __STDC_ENDIAN_NATIVE__ — Δηλώνει την εγγενή σειρά των μπάιτ που χρησιμοποιεί η υλοποίηση. */
 #define εγγενής_σειρά_μπάιτ __STDC_ENDIAN_NATIVE__
+#define σειρ_εγγ __STDC_ENDIAN_NATIVE__
 #define σειρά_byte_εγγενούς_συστήματος __STDC_ENDIAN_NATIVE__
 
 /* stdc_rotate_left — Περιστρέφει τα μπιτ της απρόσημης τιμής προς τα αριστερά. */

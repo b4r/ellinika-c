@@ -7,7 +7,7 @@ This guide connects the design principles in `PHILOSOPHY.md` to the implementati
 Use the optional `short` field on an existing catalog entry. It inherits the
 original alias semantics and lifecycle. Use Greek letters in `greek` and `short`. The `legacy_greek` field
 keeps previously published mixed-script names working. It follows the original
-entry's availability and never creates a second page or enables a reference-only term. Keep the 1,152 short names
+entry's availability and never creates a second page or enables a reference-only term. Keep the 1,514 short names
 and 1,543 full names distinct in counts. Test with `make gcc-examples` and
 report native and adapter results separately. Clang is optional.
 
@@ -17,7 +17,7 @@ Read PROGRESS.md, TODO.md and TESTING.md for the current inventory. Earlier date
 counts below document prior checkpoints. All 1,593 entries have notes, history
 and related references. The field audit covers 844 callable interfaces including
 68 entries marked callable_macro. Its zero counts measure presence alone.
-The 1,206 reference pairs, 31 header pairs and 16 lessons have different test
+The 1,558 reference pairs, 31 header pairs and 16 lessons have different test
 paths. Only promote an expected output to verified after running both variants.
 Retain input, alternate outputs, feature requirements and bilingual output scope.
 The Node checks do not replace browser or editor validation. Never claim a complete

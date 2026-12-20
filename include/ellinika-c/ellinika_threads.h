@@ -53,10 +53,12 @@
 
 /* mtx_plain — Επιλέγει απλό κλείδωμα χωρίς αναδρομή ή χρονικό όριο. */
 #define απλό_κλείδωμα mtx_plain
+#define κλδ_απλ mtx_plain
 #define απλό_mutex mtx_plain
 
 /* mtx_recursive — Επιτρέπει στο ίδιο νήμα να αποκτήσει το ίδιο κλείδωμα περισσότερες από μία φορές. */
 #define αναδρομικό_κλείδωμα mtx_recursive
+#define κλδ_αναδ mtx_recursive
 #define αναδρομικό_mutex mtx_recursive
 
 /* mtx_t — Τύπος κλειδώματος αμοιβαίου αποκλεισμού. */
@@ -65,6 +67,7 @@
 
 /* mtx_timed — Επιτρέπει την αναμονή για κλείδωμα με χρονικό όριο. */
 #define κλείδωμα_με_χρονικό_όριο mtx_timed
+#define κλδ_όριο mtx_timed
 #define χρονομετρημένο_mutex mtx_timed
 
 /* mtx_timedlock — Περιμένει να αποκτήσει το κλείδωμα το αργότερο μέχρι την καθορισμένη χρονική στιγμή. */
@@ -88,9 +91,11 @@
 
 /* ONCE_FLAG_INIT — Initializer για `once_flag`, για εκτέλεση αρχικοποίησης ακριβώς μία φορά. */
 #define αρχικοποίηση_σημαίας_άπαξ ONCE_FLAG_INIT
+#define άπαξ_αρχ ONCE_FLAG_INIT
 
 /* thrd_busy — Κωδικός που δηλώνει ότι mutex/πόρος δεν ήταν άμεσα διαθέσιμος. */
 #define απασχολημένος_πόρος_νήματος thrd_busy
+#define νημ_απασ thrd_busy
 
 /* thrd_create — Δημιουργεί νέο thread που εκτελεί συνάρτηση έναρξης. */
 #define δημιούργησε_νήμα thrd_create
@@ -110,6 +115,7 @@
 
 /* thrd_error — Γενικός κωδικός σφάλματος της C thread library. */
 #define σφάλμα_νήματος thrd_error
+#define νημ_σφ thrd_error
 
 /* thrd_exit — Τερματίζει το τρέχον thread με result code. */
 #define έξοδος_νήματος thrd_exit
@@ -121,6 +127,7 @@
 
 /* thrd_nomem — Κωδικός αποτυχίας όταν μια λειτουργία νημάτων δεν μπορεί να εξασφαλίσει απαιτούμενη μνήμη. */
 #define ανεπαρκής_μνήμη_νήματος thrd_nomem
+#define νημ_χωρμ thrd_nomem
 
 /* thrd_sleep — Αναστέλλει το τρέχον thread για χρονικό διάστημα. */
 #define ύπνος_νήματος thrd_sleep
@@ -128,6 +135,7 @@
 
 /* thrd_success — Κωδικός επιτυχίας για λειτουργίες της C thread library. */
 #define επιτυχία_νήματος thrd_success
+#define νημ_επιτ thrd_success
 
 /* thrd_t — Handle/type που αναπαριστά C thread. */
 #define τύπος_νήματος thrd_t
@@ -135,6 +143,7 @@
 
 /* thrd_timedout — Κωδικός που δηλώνει ότι έληξε ένα χρονικό όριο αναμονής. */
 #define λήξη_χρόνου_νήματος thrd_timedout
+#define νημ_λήξη thrd_timedout
 
 /* thrd_yield — Υποδεικνύει στον scheduler ότι το thread μπορεί να παραχωρήσει execution. */
 #define παραχώρησε_νήμα thrd_yield
@@ -150,6 +159,7 @@
 
 /* TSS_DTOR_ITERATIONS — Ελάχιστο όριο επαναλήψεων destructor για thread-specific storage κατά τον τερματισμό νήματος. */
 #define επαναλήψεις_καταστροφέα_τοπικού_νήματος TSS_DTOR_ITERATIONS
+#define τν_επαναλ TSS_DTOR_ITERATIONS
 
 /* tss_get — Παίρνει την τιμή του key για το τρέχον thread. */
 #define πάρε_τοπική_τιμή_νήματος tss_get

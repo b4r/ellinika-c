@@ -25,7 +25,7 @@ def headerfile(h): return 'headers/'+h.removesuffix('.h')+'.html'
 def choose(lang,en,el): return en if lang=='en' else el
 def paragraph(text): return '<p>'+inline(text)+'</p>' if text else ''
 # Syntax highlighting is lexical only; it does not attempt to parse or translate C.
-TOKEN=re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|^[ \t]*#[^\n]*|(?<!\w)(?:0[xX][0-9a-fA-F]+(?:\.[0-9a-fA-F]*)?(?:[pP][+-]?\d+)?|0[bB][01]+|(?:\d+\.?\d*|\.\d+)(?:[Ee][+-]?\d+)?)[uUlLfF]*\b|[^\W\d]\w*',re.M)
+TOKEN=re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|^[ \t]*#(?:if|elif)\b|^[ \t]*#[^\n]*|(?<!\w)(?:0[xX][0-9a-fA-F]+(?:\.[0-9a-fA-F]*)?(?:[pP][+-]?\d+)?|0[bB][01]+|(?:\d+\.?\d*|\.\d+)(?:[Ee][+-]?\d+)?)[uUlLfF]*\b|[^\W\d]\w*',re.M)
 
 def source_register(lang):
     """Render the register's Markdown subset with matching cross-language anchors."""
@@ -258,6 +258,28 @@ def generate(data,site):
                            else t('Sample output on Linux x86-64','Ενδεικτική έξοδος σε Linux x86-64'))
                 output = g.get('expected',g.get('sample_output'))
                 body+=section('output',heading,output_block(output,lang))
+            if h == 'inttypes.h':
+                formats = paragraph(t(
+                    'Read `διάβ_16_γ32` in three parts. The prefix `διάβ` selects input (`SCN`), `16` selects hexadecimal, and `γ32` matches `FAST32`. For output (`PRI`), change the prefix to `εμφ`. The table links to complete examples.',
+                    'Διάβασε το `διάβ_16_γ32` σε τρία μέρη. Το `διάβ` δηλώνει ανάγνωση (`SCN`), το `16` δεκαεξαδική μορφή και το `γ32` αντιστοιχεί στο `FAST32`. Για εκτύπωση (`PRI`) βάλε `εμφ` στην αρχή. Ο πίνακας οδηγεί σε πλήρη παραδείγματα.'))
+                formats += paragraph(t(
+                    'Choose `10` for signed decimal, `10α` for unsigned decimal, `8` for octal and `2` for binary (C23). With `ακ`, input uses the prefix of the number to find its base and output is signed decimal. A final `κ` in `16κ` or `2κ` requests uppercase output. Uppercase binary is optional.',
+                    'Χρησιμοποίησε `10` για προσημασμένο δεκαδικό, `10α` για απρόσημο δεκαδικό, `8` για οκταδικό και `2` για δυαδικό (C23). Με το `ακ` η ανάγνωση αναγνωρίζει τη βάση από το πρόθεμα του αριθμού και η εκτύπωση δίνει προσημασμένο δεκαδικό. Το `κ` στα `16κ` και `2κ` ζητά κεφαλαία στην εκτύπωση. Η δυαδική μορφή με κεφαλαία είναι προαιρετική.'))
+                formats += paragraph(t(
+                    'The last part follows the type. Use `32` for exactly 32 bits, `τ32` for `LEAST32`, or `γ32` for `FAST32`. The latter two have at least 32 bits. The same pattern works with 8, 16 and 64. Use `μεγ` for `MAX` and `δ` for `PTR`.',
+                    'Το τελευταίο μέρος ακολουθεί τον τύπο. Γράψε `32` για ακριβώς 32 μπιτ, `τ32` για `LEAST32` ή `γ32` για `FAST32`. Οι δύο τελευταίοι τύποι έχουν τουλάχιστον 32 μπιτ. Το ίδιο ισχύει για 8, 16 και 64. Γράψε `μεγ` για `MAX` και `δ` για `PTR`.'))
+                rows = []
+                for sym, text, result in [('SCNxFAST32','2a','42'),('SCNiLEAST16','0x2a','42'),
+                                          ('PRIuFAST32','42','42'),('PRIxFAST32','42','2a'),
+                                          ('PRIXFAST32','42','2A'),('PRIbMAX','42','0b101010')]:
+                    item = names[sym]
+                    dest = 'reference/'+slug(item)+'#examples'
+                    rows.append('<tr><td>'+L(path,dest,sym)+'</td><td><code>'+esc(item['short'])+
+                                '</code></td><td><code>'+text+' → '+result+'</code></td></tr>')
+                formats += ('<table><thead><tr><th scope="col">C</th><th scope="col">Ελληνικά-C</th>'
+                            '<th scope="col">'+t('Example','Παράδειγμα')+'</th></tr></thead><tbody>'+
+                            ''.join(rows)+'</tbody></table>')
+                body+=section('formats',t('Reading integer format names','Οι σύντομες γραφές των μορφών ακεραίων'),formats)
             body+=section('contents',t('Table of contents','Πίνακας περιεχομένων'),entry_list(lang,path,headers[h]))
             write(lang,path,'<'+h+'>',body,crumb=[('library.html',t('Standard library','Τυπική βιβλιοθήκη'))],side=[(t('Standard headers','Τυπικές κεφαλίδες'),[(headerfile(x),'<'+x+'>') for x in hdrs])])
         for e in entries:
@@ -336,6 +358,10 @@ def generate(data,site):
                 add('notes',t('Notes','Σημειώσεις'),paragraph(e.get('notes_'+lang)))
             add('portability',t('Portability','Φορητότητα'),paragraph(e.get('portability_'+lang)))
             add('practice',t('Practice','Εξάσκηση'),paragraph(e.get('exercises_'+lang)))
+            if h == 'inttypes.h' and e['c'].startswith(('SCN','PRI')):
+                add('formats',t('Short form guide','Οδηγός σύντομων γραφών'),
+                    '<p>'+L(path,'headers/inttypes.html#formats',
+                        t('How to choose the conversion and integer width','Πώς να επιλέξεις μετατροπή και πλάτος ακεραίου'))+'</p>')
             if e['id'] == 'concept-pointer':
                 add('lesson', t('Pointer lessons','Μαθήματα για δείκτες'),
                     '<p>'+L(path,'learn.html#pointers',t('Follow a pointer step by step','Ακολούθησε έναν δείκτη βήμα προς βήμα'))+

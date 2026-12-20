@@ -30,6 +30,7 @@
 
 /* MB_CUR_MAX — Μέγιστο πλήθος μπάιτ ενός χαρακτήρα στην τρέχουσα τοπική ρύθμιση. */
 #define μέγιστο_μήκος_πολυμπάιτου_στην_τρέχουσα_τοπική_ρύθμιση MB_CUR_MAX
+#define πολυβ_τρ_μεγ MB_CUR_MAX
 #define μέγιστο_multibyte_τρέχοντος_locale MB_CUR_MAX
 
 /* mblen — Υπολογίζει το μήκος σε μπάιτ του επόμενου χαρακτήρα στην τρέχουσα κωδικοποίηση. */
@@ -188,9 +189,11 @@
 
 /* EXIT_FAILURE — Τυπικός κωδικός αποτυχημένου τερματισμού. */
 #define αποτυχημένη_έξοδος EXIT_FAILURE
+#define έξ_αποτ EXIT_FAILURE
 
 /* EXIT_SUCCESS — Τυπικός κωδικός επιτυχούς τερματισμού. */
 #define επιτυχής_έξοδος EXIT_SUCCESS
+#define έξ_επιτ EXIT_SUCCESS
 
 /* getenv — Ανακτά συμβολοσειρά μεταβλητής περιβάλλοντος για δοσμένο όνομα, εφόσον υπάρχει. */
 #define μεταβλητή_περιβάλλοντος getenv
@@ -210,6 +213,7 @@
 
 /* RAND_MAX — Μέγιστη τιμή που μπορεί να επιστρέψει `rand`. */
 #define μέγιστο_τυχαίου RAND_MAX
+#define τυχ_μεγ RAND_MAX
 
 /* srand — Θέτει την αρχική τιμή της ακολουθίας που παράγει η rand. */
 #define όρισε_σπόρο srand
@@ -217,6 +221,7 @@
 
 /* __STDC_VERSION_STDLIB_H__ — Δηλώνει την έκδοση της κεφαλίδας `<stdlib.h>` που παρέχει η υλοποίηση. */
 #define έκδοση_κεφαλίδας_τυπικών_βοηθημάτων __STDC_VERSION_STDLIB_H__
+#define έκδ_βοηθ __STDC_VERSION_STDLIB_H__
 #define έκδοση_προτύπου_stdlib __STDC_VERSION_STDLIB_H__
 
 #endif /* ELLINIKA_C_ELLINIKA_STDLIB_H */

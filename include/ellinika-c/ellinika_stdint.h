@@ -494,6 +494,7 @@
 
 /* __STDC_VERSION_STDINT_H__ — Δηλώνει την έκδοση της κεφαλίδας `<stdint.h>` που παρέχει η υλοποίηση. */
 #define έκδοση_κεφαλίδας_ακεραίων_καθορισμένου_πλάτους __STDC_VERSION_STDINT_H__
+#define έκδ_ακπ __STDC_VERSION_STDINT_H__
 #define έκδοση_stdint __STDC_VERSION_STDINT_H__
 
 #endif /* ELLINIKA_C_ELLINIKA_STDINT_H */

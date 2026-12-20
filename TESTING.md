@@ -156,14 +156,14 @@ A hard reset to the signed commit must restore verification.
 
 The isolated executable must export complete `vim` and `nvim` runtime trees. A Python regression
 compares the base generated alias rules against the aliasable entries in `docs/catalog.json` and
-requires exact set equality: currently 2,953 aliases. It understands both the normal
+requires exact set equality: currently 3,315 aliases. It understands both the normal
 `:syntax keyword` fast path and the long-alias `:syntax match` fallback. The syntax file is rejected
 if it contains hard-coded foreground/background color directives.
 
 Generated presence is not sufficient. When `vim` is available, the suite creates a source corpus
 containing every usable alias on its own line, opens it under real Vim with only the exported runtime
 prepended to `runtimepath`, and asks Vim's syntax engine for the group at every alias. All
-**2,953/2,953** must resolve to an `ellinikaC*` group. This specifically protects the 191 UTF-8
+**3,315/3,315** must resolve to an `ellinikaC*` group. This specifically protects the 191 UTF-8
 aliases that exceed Vim's practical 80-byte `:syntax keyword` boundary and therefore use
 boundary-safe regex rules.
 
@@ -182,7 +182,7 @@ exporting the same runtime is not sufficient to claim it tested when `nvim` is a
 
 The isolated executable exports `editor all` and the release suite validates the resulting Kate, VS
 Code, Sublime Text and TextMate packages against the authoritative catalog. Every standard profile
-must contain all **2,953 usable aliases**, carry the expected C17/C23 lifecycle overlays, and layer
+must contain all **3,315 usable aliases**, carry the expected C17/C23 lifecycle overlays, and layer
 over ordinary C rather than replacing C semantics.
 
 Kate XML and TextMate plists must parse; VS Code JSON must parse; Sublime/VS Code helper scripts are
@@ -200,7 +200,7 @@ The isolated binary must report C11 15/15 major edition changes, C17 54/54 incor
 reports with zero major edition changes, C23 54/54 major edition changes, and the C23 lifecycle
 cross-check at 8/8 removed plus 9/9 deprecated groups. The Greek `πρότυπα` command is exercised.
 
-The catalog must contain 1,593 entries / 2,953 usable aliases and retain
+The catalog must contain 1,593 entries / 3,315 usable aliases and retain
 `αρχική_τιμή_ατομικού → ATOMIC_VAR_INIT` in the historical `<stdatomic.h>` 1/1 profile while the
 primary C23 profile stays 88/88. C11 feature JSON must not expose `<stdbit.h>`, `<stdckdint.h>`,
 `stdc_count_ones`, or `ckd_add`, and C11 portability analysis is regression-tested.

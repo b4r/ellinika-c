@@ -18,6 +18,7 @@
 
 /* __STDC_VERSION_STDCKDINT_H__ — Δηλώνει την έκδοση της κεφαλίδας `<stdckdint.h>` που παρέχει η υλοποίηση. */
 #define έκδοση_κεφαλίδας_ελεγχόμενης_αριθμητικής __STDC_VERSION_STDCKDINT_H__
+#define έκδ_ελ_ακ __STDC_VERSION_STDCKDINT_H__
 #define έκδοση_προτύπου_stdckdint __STDC_VERSION_STDCKDINT_H__
 
 #endif /* ELLINIKA_C_ELLINIKA_STDCKDINT_H */

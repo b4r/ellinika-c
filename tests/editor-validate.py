@@ -25,7 +25,7 @@ def main():
     cat=load_json(ns.catalog)
     aliases=[g for e in cat['entries'] if e.get('aliasable',True) for g in (e['greek'],e.get('short'),e.get('legacy_greek')) if g]
     aset=set(aliases)
-    assert len(aset)==len(aliases)==2953
+    assert len(aset)==len(aliases)==3315
 
     top=load_json(root/'manifest.json')
     assert top['alias_count']==len(aliases)
@@ -88,7 +88,7 @@ def main():
     assert len(top['lifecycle']['c90']['unavailable']) > len(top['lifecycle']['c99']['unavailable']) > len(top['lifecycle']['c11']['unavailable'])
     assert 'ενσωματωμένος' in top['lifecycle']['c90']['unavailable']
     assert top['lifecycle']['knr']['unavailable']==top['lifecycle']['c90']['unavailable']
-    assert len(top['lifecycle']['c23']['deprecated'])==17
+    assert len(top['lifecycle']['c23']['deprecated'])==19
     assert len(top['lifecycle']['c23']['removed'])==2 and len(top['lifecycle']['c23']['unavailable'])==36
     assert top['lifecycle']['c2y']['unavailable']==[]
     assert top['standards']==list(STANDARDS)

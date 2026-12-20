@@ -1,24 +1,24 @@
 {
   "schema": 1,
   "generated_from": "docs/catalog.json",
-  "ellinika_c_version": "1.1.1",
-  "alias_count": 2953,
-  "vim_keyword_alias_count": 2762,
+  "ellinika_c_version": "1.2.0",
+  "alias_count": 3315,
+  "vim_keyword_alias_count": 3124,
   "vim_regex_alias_count": 191,
   "vim_keyword_max_bytes": 80,
   "max_alias_utf8_bytes": 125,
   "groups": {
     "Conditional": 5,
     "Repeat": 3,
-    "Statement": 5,
+    "Statement": 6,
     "Type": 254,
-    "StorageClass": 14,
+    "StorageClass": 18,
     "Structure": 4,
-    "Keyword": 3,
+    "Keyword": 6,
     "Function": 1680,
-    "Constant": 97,
-    "Operator": 29,
-    "Macro": 859,
+    "Constant": 171,
+    "Operator": 31,
+    "Macro": 1137,
     "Identifier": 0
   },
   "standards": [
@@ -36,45 +36,45 @@
     "knr": {
       "deprecated": 0,
       "removed": 0,
-      "unavailable": 2392
+      "unavailable": 2720
     },
     "c89": {
       "deprecated": 0,
       "removed": 0,
-      "unavailable": 2392
+      "unavailable": 2720
     },
     "c90": {
       "deprecated": 0,
       "removed": 0,
-      "unavailable": 2392
+      "unavailable": 2720
     },
     "c95": {
       "deprecated": 0,
       "removed": 0,
-      "unavailable": 2226
+      "unavailable": 2553
     },
     "c99": {
       "deprecated": 0,
       "removed": 0,
-      "unavailable": 1279
+      "unavailable": 1418
     },
     "c11": {
       "deprecated": 0,
       "removed": 0,
-      "unavailable": 961
+      "unavailable": 1066
     },
     "c17": {
       "deprecated": 2,
       "removed": 0,
-      "unavailable": 961
+      "unavailable": 1066
     },
     "c23": {
-      "deprecated": 17,
+      "deprecated": 19,
       "removed": 2,
       "unavailable": 36
     },
     "c2y": {
-      "deprecated": 17,
+      "deprecated": 19,
       "removed": 2,
       "unavailable": 0
     }

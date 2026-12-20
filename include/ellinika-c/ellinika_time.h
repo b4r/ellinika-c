@@ -18,6 +18,7 @@
 
 /* CLOCKS_PER_SEC — Συντελεστής μετατροπής τιμών `clock_t` σε δευτερόλεπτα. */
 #define χτύποι_ανά_δευτερόλεπτο CLOCKS_PER_SEC
+#define χτύπ_δευτ CLOCKS_PER_SEC
 
 /* ctime — Μετατρέπει `time_t` σε static local-time string. */
 #define χρόνος_σε_στατικό_κείμενο ctime
@@ -53,6 +54,7 @@
 
 /* TIME_UTC — Time base identifier για `timespec_get`. */
 #define βάση_παγκόσμιου_συντονισμένου_χρόνου TIME_UTC
+#define χρ_πσκ TIME_UTC
 #define βάση_χρόνου_utc TIME_UTC
 
 /* timespec — Δομή με δευτερόλεπτα και nanoseconds. */
@@ -86,15 +88,19 @@
 
 /* TIME_MONOTONIC — Προαιρετική μονότονη βάση χρόνου όταν υποστηρίζεται από την υλοποίηση. */
 #define βάση_χρόνου_μονότονη TIME_MONOTONIC
+#define χρ_μον TIME_MONOTONIC
 
 /* TIME_ACTIVE — Προαιρετική βάση ενεργού χρόνου όταν υποστηρίζεται από την υλοποίηση. */
 #define βάση_χρόνου_ενεργή TIME_ACTIVE
+#define χρ_εν TIME_ACTIVE
 
 /* TIME_THREAD_ACTIVE — Προαιρετική βάση ενεργού χρόνου νήματος όταν υποστηρίζεται. */
 #define βάση_χρόνου_ενεργού_νήματος TIME_THREAD_ACTIVE
+#define χρ_εν_νημ TIME_THREAD_ACTIVE
 
 /* __STDC_VERSION_TIME_H__ — Δηλώνει την έκδοση της κεφαλίδας `<time.h>` που παρέχει η υλοποίηση. */
 #define έκδοση_κεφαλίδας_χρόνου __STDC_VERSION_TIME_H__
+#define έκδ_χρ __STDC_VERSION_TIME_H__
 #define έκδοση_time __STDC_VERSION_TIME_H__
 
 #endif /* ELLINIKA_C_ELLINIKA_TIME_H */

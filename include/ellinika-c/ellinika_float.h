@@ -85,6 +85,7 @@
 
 /* __STDC_VERSION_FLOAT_H__ — Δηλώνει την έκδοση της κεφαλίδας `<float.h>` που παρέχει η υλοποίηση. */
 #define έκδοση_κεφαλίδας_κινητής_υποδιαστολής __STDC_VERSION_FLOAT_H__
+#define έκδ_κδ __STDC_VERSION_FLOAT_H__
 #define έκδοση_float __STDC_VERSION_FLOAT_H__
 
 /* FLT_ROUNDS — Δηλώνει τον προεπιλεγμένο τρόπο στρογγύλευσης των πράξεων κινητής υποδιαστολής. */

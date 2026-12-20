@@ -10,7 +10,7 @@
 - [x] Check offline search, language routing, themes and filtering with JavaScript fixtures.
 - [x] Keep one source distribution, generated text editor assets and a separate offline manual.
 
-- [x] Add 1,152 short spellings, test both variants with GCC, and improve spacing and code contrast.
+- [x] Add 1,514 short spellings, test both variants with GCC, and improve spacing and code contrast.
 
 ## Deferred checks
 

@@ -25,6 +25,7 @@
 
 /* __STDC_VERSION_STDDEF_H__ — Δηλώνει την έκδοση της κεφαλίδας `<stddef.h>` που παρέχει η υλοποίηση. */
 #define έκδοση_κεφαλίδας_βασικών_ορισμών __STDC_VERSION_STDDEF_H__
+#define έκδ_ορισ __STDC_VERSION_STDDEF_H__
 #define έκδοση_stddef __STDC_VERSION_STDDEF_H__
 
 /* offsetof — Υπολογίζει τη μετατόπιση byte ενός μέλους μέσα σε struct/union type. */

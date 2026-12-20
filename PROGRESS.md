@@ -3,16 +3,16 @@
 The published baseline is 1.0.0. Run `make version` for the current source
 version or `ellinika-c --version` for an installed executable. The last
 published tag and a working tree can differ. The current manual contains
-1,593 entries in each language, 1,543 full Greek names, 1,152 short forms, 258 compatibility aliases and 50 reference-only entries.
+1,593 entries in each language, 1,543 full Greek names, 1,514 short forms, 258 compatibility aliases and 50 reference-only entries.
 
 | Material | Scope |
 |---|---|
 | Reference | 844 C declarations or generic and macro synopses, including 68 callable macro entries tracked in addition to the original 776 interfaces |
-| Practice | 1,206 paired reference programs, 31 paired header programs and 16 paired introductory lessons |
+| Practice | 1,558 paired reference programs, 31 paired header programs and 16 paired introductory lessons |
 | Header guides | 31 localized guides, including 14 guided reading and practice sequences |
 | Field audit | Both languages have notes and history for every entry. The callable set also has synopses, applicable parameters, return semantics and explained pairs. |
 | Translation parity | Added missing translations for 164 warnings, 267 portability notes and the result of `sizeof`. Tests check matching fields and the corresponding sections in the generated editions. |
-| Linux example run | GCC 14.2 ran 1,190 native pairs and 47 pairs with test-only substitutes. The 1,167 additional shorthand runs bring the total to 3,641 compilations and 3,629 exact output checks. Six environment-dependent header programs compare paired output. |
+| Linux example run | GCC 14.2 ran 1,542 native pairs and 47 pairs with test-only substitutes. The 1,529 additional shorthand runs bring the total to 4,707 compilations and 4,695 exact output checks. Six environment-dependent header programs compare paired output. |
 | Pending native verification | 19 other C23 interfaces, 16 decimal floating-point macros and 12 draft C2y rotations require additional compiler or library support. |
 
 All 106 cataloged types and structure tags and all 52 keyword entries include paired examples. Every short spelling has an expandable example in both editions. The optional imaginary example runs its unsupported branch on GCC.

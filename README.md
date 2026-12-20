@@ -73,7 +73,7 @@ includes a prerelease suffix, the tag must include the same suffix.
 
 After editing the catalog, run `make` and `make test`. Commit the regenerated
 text files alongside the catalog. Check a proposed tag with
-`make check-version TAG=v1.1.0` before tagging the tested commit. Use a new
+`make check-version TAG=v1.2.0` before tagging the tested commit. Use a new
 tag for each release and preserve existing tags.
 
 Each publication includes the eight archives and `SHA256SUMS`.
@@ -150,6 +150,8 @@ including accents. Search and manual lookup accept unaccented queries.
 | `dsqrt` | `γενική_ρίζα_σε_διπλή` | `ρίζα_δ` |
 | `truncl` | `αποκοπή_προς_μηδέν_εκτεταμένης_ακρίβειας` | `αποκ_ε` |
 | `sin` | `ημίτονο` | `ημ` |
+| `SCNxFAST32` | `μορφή_ανάγνωσης_δεκαεξαδικού_γρήγορου_32` | `διάβ_16_γ32` |
+| `PRIxFAST32` | `μορφή_εκτύπωσης_δεκαεξαδικού_γρήγορου_32` | `εμφ_16_γ32` |
 | `printf` | `εμφάνισε` | `εμφ` |
 | `strlen` | `μήκος_κειμένου` | `μήκ_κ` |
 | `&` | `κατά_μπιτ_και` | `δυφ_και` |
@@ -218,7 +220,7 @@ C17 remains the default portability target. A requested historical or newer C pr
 | Path | Purpose |
 |---|---|
 | `src/ellinika_c.c`, `src/*.inc` | **Actual native C implementation** (CLI, compiler bridge, translation, diagnostics, lint, etc.) |
-| `docs/catalog.json` | **Only authoritative Greek/C vocabulary and reference catalog** (1,593 entries, 1,543 full names, 1,152 short forms and 258 compatibility aliases) |
+| `docs/catalog.json` | **Only authoritative Greek/C vocabulary and reference catalog** (1,593 entries, 1,543 full names, 1,514 short forms and 258 compatibility aliases) |
 | `docs/header-guides.json` | Bilingual purpose, background, history and example source for all 31 C23 standard headers |
 | `docs/learning-labs/` | Progressive executable English/Greek paired examples and tests |
 | `docs/diagnostics.json` | Compiler diagnostic explanation rules |
@@ -248,7 +250,7 @@ Editor grammars are generated from the vocabulary catalog; do not maintain a sep
 
 A good reference entry must teach **both** Ελληνικά-C and conventional C. Show the complete Greek program first and the equivalent C program alongside it; explain why it works, not just what line to copy. For nontrivial interfaces include multiple progressive examples, parameters, returns, errors/UB warnings, standard-of-introduction, later changes, portability and related interfaces. Avoid presenting the existence of a Greek alias as a full tutorial.
 
-The English and Greek editions each cover 1,593 entries. The reference has 844 declarations or generic and macro synopses, 1,206 paired programs and 31 header guides. A macro synopsis shows how to call the interface. Use the actual header when compiling. Each edition labels input, expected output and host requirements. The 47 examples that require additional library or draft features have been exercised with test-only adapters. Native verification of those features remains open. Some families share notes and historical context.
+The English and Greek editions each cover 1,593 entries. The reference has 844 declarations or generic and macro synopses, 1,558 paired programs and 31 header guides. A macro synopsis shows how to call the interface. Use the actual header when compiling. Each edition labels input, expected output and host requirements. The 47 examples that require additional library or draft features have been exercised with test-only adapters. Native verification of those features remains open. Some families share notes and historical context.
 
 Η ελληνική και η αγγλική έκδοση περιέχουν από 1.593 λήμματα, 844 δηλώσεις ή συνόψεις κλήσεων, 1.206 ζεύγη προγραμμάτων και 31 οδηγούς κεφαλίδων. Οι συνόψεις δείχνουν τον τρόπο κλήσης. Για τη μεταγλώττιση χρησιμοποίησε την αντίστοιχη κεφαλίδα. Τα 47 ζεύγη που απαιτούν επιπλέον δυνατότητες ελέγχθηκαν με βοηθητικό κώδικα δοκιμών. Εκκρεμεί ο έλεγχός τους με εγγενή υποστήριξη από το σύστημα.
 
@@ -277,7 +279,7 @@ Linux remains the primary target for full qualification. Automated binary public
 
 Start with **`START-HERE.txt`**. The maintenance guide in **`LLM-CONTINUITY.md`** covers architecture, documentation and tests. See **`PHILOSOPHY.md`** for design principles and **`TODO.md`** for open work. Engineering records are in `docs/maintainer/reference/` and `docs/maintainer/history/`.
 
-See PROGRESS.md for the current counts and TESTING.md for exact commands. GCC 14.2 executed 1,190 native pairs and 47 pairs with explicit test-only support on Debian x86-64. The JSON report records every native probe failure. Clang and signed Git fixture results from earlier versions do not establish coverage for this revision.
+See PROGRESS.md for the current counts and TESTING.md for exact commands. GCC 14.2 executed 1,542 native pairs and 47 pairs with explicit test-only support on Debian x86-64. The JSON report records every native probe failure. Clang and signed Git fixture results from earlier versions do not establish coverage for this revision.
 
 ## License
 

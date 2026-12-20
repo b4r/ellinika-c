@@ -554,6 +554,10 @@ int main(void) {
     guide = section('short-forms',t('Full and short names','Πλήρεις και σύντομες γραφές'),
         p(t('Write either spelling in the same file. Each expands directly to the same C name. Search accepts either spelling. In your code, preserve the accents, case and underscores.',
             'Στο ίδιο αρχείο μπορείς να χρησιμοποιήσεις και τις δύο γραφές. Ο προεπεξεργαστής τις αντικαθιστά με το ίδιο όνομα της C. Η αναζήτηση δέχεται και τις δύο. Στον κώδικα διατήρησε τους τόνους, τα πεζά και κεφαλαία γράμματα και τις κάτω παύλες.'))+
+        p(t('For integer input, `διάβ_16_γ32` reads hexadecimal digits into a `uint_fast32_t`. For output, `εμφ_16_γ32` prints that type in hexadecimal.',
+            'Για ανάγνωση ακεραίων η `διάβ_16_γ32` δίνει τη μορφή που διαβάζει δεκαεξαδικά ψηφία σε μεταβλητή τύπου `uint_fast32_t`. Για εκτύπωση του ίδιου τύπου σε δεκαεξαδική μορφή χρησιμοποίησε την `εμφ_16_γ32`.'))+
+        '<p>'+link('reference/scnxfast32.html#examples',t('Read 2a and print 42','Διάβασε 2a και τύπωσε 42'))+
+        ' · '+link('headers/inttypes.html#formats',t('Integer format guide','Οδηγός μορφοποίησης ακεραίων'))+'</p>'+
         p(t('For trigonometry, try ημ, συν and εφ. For truncation toward zero, αποκ, αποκ_α and αποκ_ε select trunc, truncf and truncl. Here α stands for απλή (float) and ε for εκτεταμένη (long double). In ρίζα_δ the δ specifies a double result from dsqrt. The ordinary sqrt is still ρίζα.',
             'Για τις τριγωνομετρικές συναρτήσεις δοκίμασε ημ, συν και εφ. Για αποκοπή προς το μηδέν, οι γραφές αποκ, αποκ_α και αποκ_ε αντιστοιχούν στις trunc, truncf και truncl. Εδώ α σημαίνει απλή ακρίβεια και ε εκτεταμένη. Στη ρίζα_δ το δ δηλώνει αποτέλεσμα διπλής ακρίβειας από τη dsqrt. Η sqrt παραμένει ρίζα.'))+
         p(t('This example requires C23 and dsqrt in <tgmath.h>.', 'Το παράδειγμα απαιτεί C23 και τη dsqrt στην κεφαλίδα <tgmath.h>.'))+

@@ -15,6 +15,7 @@
 
 /* ATOMIC_BOOL_LOCK_FREE — Δηλώνει αν οι atomic πράξεις στον αντίστοιχο boolean τύπο είναι ποτέ/μερικές φορές/πάντα lock-free. */
 #define ατομικός_λογικός_χωρίς_κλείδωμα ATOMIC_BOOL_LOCK_FREE
+#define ατ_λογ_χκ ATOMIC_BOOL_LOCK_FREE
 #define ατομικό_bool_χωρίς_κλείδωμα ATOMIC_BOOL_LOCK_FREE
 
 /* atomic_char — Ατομικός τύπος που αντιστοιχεί στον τύπο `char`. */
@@ -98,6 +99,7 @@
 
 /* ATOMIC_FLAG_INIT — Initializer για αντικείμενο `atomic_flag`. */
 #define αρχικοποίηση_ατομικής_σημαίας ATOMIC_FLAG_INIT
+#define ατ_σημ_αρχ ATOMIC_FLAG_INIT
 
 /* atomic_flag_test_and_set — Θέτει την ατομική σημαία και επιστρέφει την προηγούμενη κατάστασή της. */
 #define έλεγξε_και_όρισε_σημαία atomic_flag_test_and_set
@@ -113,6 +115,7 @@
 
 /* ATOMIC_INT_LOCK_FREE — Δηλώνει αν οι atomic πράξεις στον `int`-αντίστοιχο atomic τύπο είναι lock-free. */
 #define ατομικός_ακέραιος_χωρίς_κλείδωμα ATOMIC_INT_LOCK_FREE
+#define ατ_ακ_χκ ATOMIC_INT_LOCK_FREE
 
 /* atomic_llong — Ατομικός τύπος που αντιστοιχεί στον τύπο `long long`. */
 #define ατομικός_πολύ_μακρύς atomic_llong
@@ -132,6 +135,7 @@
 
 /* ATOMIC_POINTER_LOCK_FREE — Δηλώνει αν οι atomic πράξεις σε pointers είναι lock-free. */
 #define ατομικός_δείκτης_χωρίς_κλείδωμα ATOMIC_POINTER_LOCK_FREE
+#define ατ_δεικ_χκ ATOMIC_POINTER_LOCK_FREE
 
 /* atomic_ptrdiff_t — Ατομικός τύπος που αντιστοιχεί στον τύπο `ptrdiff_t`. */
 #define ατομική_διαφορά_δεικτών atomic_ptrdiff_t
@@ -175,52 +179,67 @@
 
 /* memory_order_acq_rel — Διάταξη μνήμης απόκτησης και αποδέσμευσης. */
 #define σειρά_απόκτησης_απελευθέρωσης memory_order_acq_rel
+#define σειρ_απκ_απλ memory_order_acq_rel
 
 /* memory_order_acquire — Διάταξη μνήμης απόκτησης. */
 #define σειρά_απόκτησης memory_order_acquire
+#define σειρ_απκ memory_order_acquire
 
 /* memory_order_consume — Memory ordering που εκφράζει dependency-ordered consumption. */
 #define σειρά_μνήμης_κατανάλωσης memory_order_consume
+#define σειρ_κατ memory_order_consume
 
 /* memory_order_relaxed — Εξασφαλίζει την ατομικότητα της πράξης χωρίς να επιβάλλει από μόνη της συγχρονισμό μεταξύ νημάτων. */
 #define σειρά_χαλαρή memory_order_relaxed
+#define σειρ_χαλ memory_order_relaxed
 
 /* memory_order_release — Διάταξη μνήμης αποδέσμευσης. */
 #define σειρά_απελευθέρωσης memory_order_release
+#define σειρ_απλ memory_order_release
 
 /* memory_order_seq_cst — Σειριακά συνεπής διάταξη μνήμης. */
 #define σειρά_διαδοχικής_συνέπειας memory_order_seq_cst
+#define σειρ_διαδ memory_order_seq_cst
 
 /* __STDC_VERSION_STDATOMIC_H__ — Δηλώνει την έκδοση της κεφαλίδας `<stdatomic.h>` που παρέχει η υλοποίηση. */
 #define έκδοση_κεφαλίδας_ατομικών_πράξεων __STDC_VERSION_STDATOMIC_H__
+#define έκδ_ατ __STDC_VERSION_STDATOMIC_H__
 #define έκδοση_προτύπου_stdatomic __STDC_VERSION_STDATOMIC_H__
 
 /* ATOMIC_CHAR_LOCK_FREE — Δηλώνει αν οι ατομικές πράξεις για char είναι πάντα/μερικές φορές/ποτέ lock-free. */
 #define ατομικός_χαρακτήρας_χωρίς_κλείδωμα ATOMIC_CHAR_LOCK_FREE
+#define ατ_χαρ_χκ ATOMIC_CHAR_LOCK_FREE
 
 /* ATOMIC_CHAR8_T_LOCK_FREE — Δηλώνει αν οι ατομικές πράξεις για char8_t είναι πάντα/μερικές φορές/ποτέ lock-free. */
 #define ατομικός_χαρακτήρας8_χωρίς_κλείδωμα ATOMIC_CHAR8_T_LOCK_FREE
+#define ατ_χαρ8_χκ ATOMIC_CHAR8_T_LOCK_FREE
 #define ατομικός_char8_χωρίς_κλείδωμα ATOMIC_CHAR8_T_LOCK_FREE
 
 /* ATOMIC_CHAR16_T_LOCK_FREE — Δηλώνει αν οι ατομικές πράξεις για char16_t είναι πάντα/μερικές φορές/ποτέ lock-free. */
 #define ατομικός_χαρακτήρας16_χωρίς_κλείδωμα ATOMIC_CHAR16_T_LOCK_FREE
+#define ατ_χαρ16_χκ ATOMIC_CHAR16_T_LOCK_FREE
 #define ατομικός_char16_χωρίς_κλείδωμα ATOMIC_CHAR16_T_LOCK_FREE
 
 /* ATOMIC_CHAR32_T_LOCK_FREE — Δηλώνει αν οι ατομικές πράξεις για char32_t είναι πάντα/μερικές φορές/ποτέ lock-free. */
 #define ατομικός_χαρακτήρας32_χωρίς_κλείδωμα ATOMIC_CHAR32_T_LOCK_FREE
+#define ατ_χαρ32_χκ ATOMIC_CHAR32_T_LOCK_FREE
 #define ατομικός_char32_χωρίς_κλείδωμα ATOMIC_CHAR32_T_LOCK_FREE
 
 /* ATOMIC_WCHAR_T_LOCK_FREE — Δηλώνει αν οι ατομικές πράξεις για wchar_t είναι πάντα/μερικές φορές/ποτέ lock-free. */
 #define ατομικός_ευρύς_χαρακτήρας_χωρίς_κλείδωμα ATOMIC_WCHAR_T_LOCK_FREE
+#define ατ_εχαρ_χκ ATOMIC_WCHAR_T_LOCK_FREE
 
 /* ATOMIC_SHORT_LOCK_FREE — Δηλώνει αν οι ατομικές πράξεις για short είναι πάντα/μερικές φορές/ποτέ lock-free. */
 #define ατομικός_βραχύς_χωρίς_κλείδωμα ATOMIC_SHORT_LOCK_FREE
+#define ατ_βρ_χκ ATOMIC_SHORT_LOCK_FREE
 
 /* ATOMIC_LONG_LOCK_FREE — Δηλώνει αν οι ατομικές πράξεις για long είναι πάντα/μερικές φορές/ποτέ lock-free. */
 #define ατομικός_μακρύς_χωρίς_κλείδωμα ATOMIC_LONG_LOCK_FREE
+#define ατ_μακ_χκ ATOMIC_LONG_LOCK_FREE
 
 /* ATOMIC_LLONG_LOCK_FREE — Δηλώνει αν οι ατομικές πράξεις για long long είναι πάντα/μερικές φορές/ποτέ lock-free. */
 #define ατομικός_πολύ_μακρύς_χωρίς_κλείδωμα ATOMIC_LLONG_LOCK_FREE
+#define ατ_μμακ_χκ ATOMIC_LLONG_LOCK_FREE
 
 /* atomic_schar — Ατομικός τύπος που αντιστοιχεί στον τύπο `signed char`. */
 #define ατομικός_προσημασμένος_χαρακτήρας atomic_schar

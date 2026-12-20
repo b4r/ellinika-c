@@ -84,6 +84,7 @@
 
 /* __STDC_VERSION_LIMITS_H__ — Δηλώνει την έκδοση της κεφαλίδας `<limits.h>` που παρέχει η υλοποίηση. */
 #define έκδοση_κεφαλίδας_ορίων __STDC_VERSION_LIMITS_H__
+#define έκδ_όρια __STDC_VERSION_LIMITS_H__
 #define έκδοση_limits __STDC_VERSION_LIMITS_H__
 
 /* BITINT_MAXWIDTH — Μέγιστο πλάτος σε μπιτ που υποστηρίζει η υλοποίηση για τον τύπο `_BitInt`. */

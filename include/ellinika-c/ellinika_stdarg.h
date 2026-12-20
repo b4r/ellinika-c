@@ -26,6 +26,7 @@
 
 /* __STDC_VERSION_STDARG_H__ — Δηλώνει την έκδοση της κεφαλίδας `<stdarg.h>` που παρέχει η υλοποίηση. */
 #define έκδοση_κεφαλίδας_μεταβλητών_ορισμάτων __STDC_VERSION_STDARG_H__
+#define έκδ_ορισμ __STDC_VERSION_STDARG_H__
 #define έκδοση_προτύπου_stdarg __STDC_VERSION_STDARG_H__
 
 #endif /* ELLINIKA_C_ELLINIKA_STDARG_H */

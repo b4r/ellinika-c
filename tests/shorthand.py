@@ -15,10 +15,31 @@ binary = root/'build/ellinika-c'
 site = root/'docs/site'
 entries = json.loads((root/'docs/catalog.json').read_text())['entries']
 shorts = [e for e in entries if e.get('short')]
-assert len(shorts)==1152
+assert len(shorts)==1514
 assert sum(e.get('aliasable', True) for e in entries)==1543
 validate_shorts(entries)
 by_c={e['c']:e for e in entries}
+# The format families differ by both case and integer width. Greek folding
+# must still distinguish x/X and b/B. Never leave a long usable name stranded.
+for e in entries:
+    if e.get('aliasable', True) and len(e['greek']) > 10:
+        assert e.get('short'), e['c']
+formats = set()
+for prefix, verb, conversions in [('SCN','διάβ','diouxb'), ('PRI','εμφ','diouxXbB')]:
+    for conv in conversions:
+        kind = dict(d='10', i='ακ', o='8', u='10α', x='16', X='16κ', b='2', B='2κ')[conv]
+        families = [(c+str(n),g+str(n)) for c,g in [('', ''),('FAST','γ'),('LEAST','τ')]
+                    for n in (8,16,32,64)] + [('MAX','μεγ'), ('PTR','δ')]
+        for c_family, greek_family in families:
+            symbol = prefix + conv + c_family
+            assert by_c[symbol]['short'] == f'{verb}_{kind}_{greek_family}', symbol
+            formats.add(symbol)
+assert len(formats) == 196
+for lang in ('en','el'):
+    guide = (site/lang/'headers/inttypes.html').read_text(encoding='utf-8')
+    assert 'id="formats"' in guide and 'scnxfast32.html#examples' in guide
+    assert 'διάβ_16_γ32' in guide and 'εμφ_16κ_γ32' in guide
+
 for c,name in [('int','ακ'),('wint_t','εακ'),('WINT_MAX','εακ_μεγ'),('WINT_MIN','εακ_ελ'),('WINT_WIDTH','εακ_πλ')]:
     assert by_c[c]['short']==name
 assert abbreviated('ακέραιος αριθμός; /* ακέραιος */ "ακέραιος"','ακέραιος','ακ') == 'ακ αριθμός; /* ακέραιος */ "ακέραιος"'
@@ -130,6 +151,19 @@ with tempfile.TemporaryDirectory() as td:
             exe = Path(td)/'xor'
             run('gcc','-std=c17','-Wall','-Werror','-I'+str(root/'include'),path,'-o',exe)
             run(exe)
+    # Exercise both paths of the documented input check, including translation.
+    featured = by_c['SCNxFAST32']
+    sample = featured['examples'][0]
+    compact = abbreviated(sample['code'], featured['greek'], featured['short'])
+    for text, status, expected in [('2a',0,'42\n'),('zz',1,'')]:
+        source.write_text(compact.replace('"2a"',f'"{text}"'), encoding='utf-8')
+        run(binary,'translate',source,'-o',dest)
+        assert 'SCNxFAST32' in dest.read_text() and 'PRIuFAST32' in dest.read_text()
+        for path in (source, dest):
+            exe = Path(td)/'read-hex'
+            run('gcc','-std=c17','-Wall','-Wextra','-Werror','-I'+str(root/'include'),path,'-o',exe)
+            result = subprocess.run([exe], capture_output=True, text=True, timeout=5)
+            assert (result.returncode, result.stdout) == (status, expected), (path,text)
     for demo,std,out in [('type-names.c','c17','3 1'), ('shorthand.c','c23','3 3 -2 -2')]:
         source.write_text((root/'examples'/demo).read_text())
         run(binary,'translate',source,'-o',dest)

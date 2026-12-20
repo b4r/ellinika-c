@@ -18,6 +18,7 @@
 
 /* __STDC_VERSION_SETJMP_H__ — Δηλώνει την έκδοση της κεφαλίδας `<setjmp.h>` που παρέχει η υλοποίηση. */
 #define έκδοση_κεφαλίδας_μη_τοπικών_αλμάτων __STDC_VERSION_SETJMP_H__
+#define έκδ_άλμ __STDC_VERSION_SETJMP_H__
 #define έκδοση_προτύπου_setjmp __STDC_VERSION_SETJMP_H__
 
 #endif /* ELLINIKA_C_ELLINIKA_SETJMP_H */

@@ -12,5 +12,6 @@
 
 /* __bool_true_false_are_defined — Ιστορικό feature macro που δηλώνει ότι τα παλαιά `<stdbool.h>` boolean macros παρέχονται. */
 #define ορίστηκαν_λογικές_μακροεντολές __bool_true_false_are_defined
+#define λογ_ορισμ __bool_true_false_are_defined
 
 #endif /* ELLINIKA_C_ELLINIKA_STDBOOL_H */

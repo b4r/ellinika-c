@@ -6,36 +6,47 @@
 
 /* FE_ALL_EXCEPT — Bit mask όλων των υποστηριζόμενων floating-point exceptions. */
 #define όλες_οι_εξαιρέσεις_κινητής FE_ALL_EXCEPT
+#define κδ_εξ_όλες FE_ALL_EXCEPT
 
 /* FE_DFL_ENV — Macro pointer που αναπαριστά το προεπιλεγμένο floating-point environment. */
 #define προεπιλεγμένο_περιβάλλον_κινητής FE_DFL_ENV
+#define κδ_περ_προ FE_DFL_ENV
 
 /* FE_DIVBYZERO — Μακροεντολή εξαίρεσης διαίρεσης με μηδέν κινητής υποδιαστολής. */
 #define εξαίρεση_διαίρεσης_με_μηδέν FE_DIVBYZERO
+#define κδ_διαίρ0 FE_DIVBYZERO
 
 /* FE_DOWNWARD — Rounding mode προς αρνητικό άπειρο. */
 #define στρογγύλευση_προς_τα_κάτω FE_DOWNWARD
+#define κδ_στρ_κάτω FE_DOWNWARD
 
 /* FE_INEXACT — Μακροεντολή εξαίρεσης μη ακριβούς αποτελέσματος κινητής υποδιαστολής. */
 #define εξαίρεση_μη_ακριβούς FE_INEXACT
+#define κδ_ανακρ FE_INEXACT
 
 /* FE_INVALID — Μακροεντολή εξαίρεσης μη έγκυρης πράξης κινητής υποδιαστολής. */
 #define εξαίρεση_μη_έγκυρης_πράξης FE_INVALID
+#define κδ_άκυρ FE_INVALID
 
 /* FE_OVERFLOW — Μακροεντολή εξαίρεσης υπερχείλισης κινητής υποδιαστολής. */
 #define εξαίρεση_υπερχείλισης_κινητής FE_OVERFLOW
+#define κδ_υπερχ FE_OVERFLOW
 
 /* FE_TONEAREST — Rounding mode προς την πλησιέστερη αναπαραστάσιμη τιμή. */
 #define στρογγύλευση_στο_πλησιέστερο FE_TONEAREST
+#define κδ_στρ_πλησ FE_TONEAREST
 
 /* FE_TOWARDZERO — Rounding mode προς το μηδέν. */
 #define στρογγύλευση_προς_μηδέν FE_TOWARDZERO
+#define κδ_στρ_μηδ FE_TOWARDZERO
 
 /* FE_UNDERFLOW — Μακροεντολή εξαίρεσης υποχείλισης κινητής υποδιαστολής. */
 #define εξαίρεση_υποχείλισης_κινητής FE_UNDERFLOW
+#define κδ_υποχ FE_UNDERFLOW
 
 /* FE_UPWARD — Rounding mode προς θετικό άπειρο. */
 #define στρογγύλευση_προς_τα_πάνω FE_UPWARD
+#define κδ_στρ_άνω FE_UPWARD
 
 /* feclearexcept — Καθαρίζει επιλεγμένα floating-point exception flags. */
 #define καθάρισε_εξαιρέσεις_κινητής feclearexcept
@@ -95,6 +106,7 @@
 
 /* FE_DFL_MODE — Δείκτης στις προεπιλεγμένες ρυθμίσεις κινητής υποδιαστολής για τη fesetmode. */
 #define προεπιλεγμένη_κατάσταση_λειτουργίας_κινητής FE_DFL_MODE
+#define κδ_λειτ_προ FE_DFL_MODE
 
 /* fegetmode — Αποθηκεύει τις ενεργές ρυθμίσεις κινητής υποδιαστολής σε χώρο που παρέχει ο καλών. */
 #define πάρε_κατάσταση_λειτουργίας_κινητής fegetmode
@@ -106,10 +118,12 @@
 
 /* __STDC_VERSION_FENV_H__ — Δηλώνει την έκδοση της κεφαλίδας `<fenv.h>` που παρέχει η υλοποίηση. */
 #define έκδοση_κεφαλίδας_περιβάλλοντος_κινητής_υποδιαστολής __STDC_VERSION_FENV_H__
+#define έκδ_περ_κδ __STDC_VERSION_FENV_H__
 #define έκδοση_προτύπου_fenv __STDC_VERSION_FENV_H__
 
 /* FE_TONEARESTFROMZERO — Στρογγυλοποιεί στον πλησιέστερο αριθμό και, σε περίπτωση ισοπαλίας, μακριά από το μηδέν. */
 #define στρογγύλευση_στο_πλησιέστερο_με_ισοπαλία_μακριά_από_το_μηδέν FE_TONEARESTFROMZERO
+#define κδ_στρ_πλησ_έξ FE_TONEARESTFROMZERO
 #define στρογγύλευση_στο_πλησιέστερο_μακριά_από_μηδέν_fenv FE_TONEARESTFROMZERO
 
 /* fesetexcept — Θέτει συγκεκριμένες floating-point exception flags χωρίς να απαιτείται η ίδια συμπεριφορά με την πρόκληση της εξαίρεσης. */

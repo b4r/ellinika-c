@@ -30,6 +30,7 @@
 
 /* __STDC_VERSION_STRING_H__ — Δηλώνει την έκδοση της κεφαλίδας `<string.h>` που παρέχει η υλοποίηση. */
 #define έκδοση_κεφαλίδας_συμβολοσειρών __STDC_VERSION_STRING_H__
+#define έκδ_συμβ __STDC_VERSION_STRING_H__
 #define έκδοση_προτύπου_string __STDC_VERSION_STRING_H__
 
 /* memchr — Βρίσκει το πρώτο μπάιτ με συγκεκριμένη τιμή μέσα σε περιοχή μνήμης. */

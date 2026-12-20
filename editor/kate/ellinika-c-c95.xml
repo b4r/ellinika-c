@@ -14,6 +14,28 @@
       <item>άμεση_έξοδος</item>
       <item>άνω_ακ_α</item>
       <item>άνω_ακ_ε</item>
+      <item>άπαξ_αρχ</item>
+      <item>έκδ_άλμ</item>
+      <item>έκδ_ακπ</item>
+      <item>έκδ_ατ</item>
+      <item>έκδ_βεβ</item>
+      <item>έκδ_βοηθ</item>
+      <item>έκδ_γεν_μαθ</item>
+      <item>έκδ_γιου</item>
+      <item>έκδ_εισξ</item>
+      <item>έκδ_ελ_ακ</item>
+      <item>έκδ_εχαρ</item>
+      <item>έκδ_κδ</item>
+      <item>έκδ_μαθ</item>
+      <item>έκδ_μιγ</item>
+      <item>έκδ_μορφ_ακ</item>
+      <item>έκδ_μπιτ</item>
+      <item>έκδ_ορισ</item>
+      <item>έκδ_ορισμ</item>
+      <item>έκδ_περ_κδ</item>
+      <item>έκδ_συμβ</item>
+      <item>έκδ_χρ</item>
+      <item>έκδ_όρια</item>
       <item>έκδοση_float</item>
       <item>έκδοση_limits</item>
       <item>έκδοση_math</item>
@@ -130,8 +152,10 @@
       <item>ακ_απόπχ_α</item>
       <item>ακ_απόπχ_ε</item>
       <item>ακ_εκθ</item>
+      <item>ακ_εκθ0</item>
       <item>ακ_εκθ_α</item>
       <item>ακ_εκθ_ε</item>
+      <item>ακ_εκθ_μηαρ</item>
       <item>ακ_μπιτ</item>
       <item>ακ_μπιτ_μεγπλ</item>
       <item>ακ_πλ</item>
@@ -257,6 +281,7 @@
       <item>αποκ</item>
       <item>αποκ_α</item>
       <item>αποκ_ε</item>
+      <item>αποκλ_δ</item>
       <item>αποκλειστικό_ή_ατομικά_ρητά</item>
       <item>αποκλειστικός</item>
       <item>αποκοπή_προς_μηδέν</item>
@@ -336,6 +361,7 @@
       <item>ατ_αακμεγ</item>
       <item>ατ_αβρ</item>
       <item>ατ_ακ</item>
+      <item>ατ_ακ_χκ</item>
       <item>ατ_ακδ</item>
       <item>ατ_ακμεγ</item>
       <item>ατ_αμακ</item>
@@ -351,6 +377,7 @@
       <item>ατ_αφαίρ_ρ</item>
       <item>ατ_αχαρ</item>
       <item>ατ_βρ</item>
+      <item>ατ_βρ_χκ</item>
       <item>ατ_γαακ16</item>
       <item>ατ_γαακ32</item>
       <item>ατ_γαακ64</item>
@@ -359,18 +386,24 @@
       <item>ατ_γακ32</item>
       <item>ατ_γακ64</item>
       <item>ατ_γακ8</item>
+      <item>ατ_δεικ_χκ</item>
       <item>ατ_εχαρ</item>
+      <item>ατ_εχαρ_χκ</item>
       <item>ατ_καθσ</item>
       <item>ατ_καθσ_ρ</item>
       <item>ατ_και</item>
       <item>ατ_και_ρ</item>
+      <item>ατ_λογ_χκ</item>
       <item>ατ_λογικ</item>
       <item>ατ_μακ</item>
+      <item>ατ_μακ_χκ</item>
       <item>ατ_μμακ</item>
+      <item>ατ_μμακ_χκ</item>
       <item>ατ_πρόσθ</item>
       <item>ατ_πρόσθ_ρ</item>
       <item>ατ_πχαρ</item>
       <item>ατ_σημ</item>
+      <item>ατ_σημ_αρχ</item>
       <item>ατ_συναλ_ασθ</item>
       <item>ατ_συναλ_ασθ_ρ</item>
       <item>ατ_συναλ_ισχ</item>
@@ -392,8 +425,12 @@
       <item>ατ_φόρτ_ρ</item>
       <item>ατ_χαρ</item>
       <item>ατ_χαρ16</item>
+      <item>ατ_χαρ16_χκ</item>
       <item>ατ_χαρ32</item>
+      <item>ατ_χαρ32_χκ</item>
       <item>ατ_χαρ8</item>
+      <item>ατ_χαρ8_χκ</item>
+      <item>ατ_χαρ_χκ</item>
       <item>ατομ</item>
       <item>ατομική_αφαίρεση</item>
       <item>ατομική_διαφορά_δεικτών</item>
@@ -512,6 +549,7 @@
       <item>γακ8_ελ</item>
       <item>γακ8_μεγ</item>
       <item>γακ8_πλ</item>
+      <item>γεν_επιλ</item>
       <item>γενική_αφαίρεση_σε_διπλή</item>
       <item>γενική_δεκαδική32_fma</item>
       <item>γενική_δεκαδική32_αφαίρεση</item>
@@ -537,6 +575,27 @@
       <item>γενικός_εκθέτης_κβάντου</item>
       <item>γενικός_πολλαπλασιασμός_και_πρόσθεση_σε_διπλή</item>
       <item>γενικός_πολλαπλασιασμός_σε_διπλή</item>
+      <item>γρ_αφαίρ_δ_ε</item>
+      <item>γρ_αφαίρ_σεα</item>
+      <item>γρ_αφαίρ_σεα_ε</item>
+      <item>γρ_διαιρ_δ_ε</item>
+      <item>γρ_διαιρ_σεα</item>
+      <item>γρ_διαιρ_σεα_ε</item>
+      <item>γρ_πολ_δ_ε</item>
+      <item>γρ_πολ_σεα</item>
+      <item>γρ_πολ_σεα_ε</item>
+      <item>γρ_πολπρ</item>
+      <item>γρ_πολπρ_α</item>
+      <item>γρ_πολπρ_δ_ε</item>
+      <item>γρ_πολπρ_ε</item>
+      <item>γρ_πολπρ_σεα</item>
+      <item>γρ_πολπρ_σεα_ε</item>
+      <item>γρ_πρόσθ_δ_ε</item>
+      <item>γρ_πρόσθ_σεα</item>
+      <item>γρ_πρόσθ_σεα_ε</item>
+      <item>γρ_ρίζα_δ_ε</item>
+      <item>γρ_ρίζα_σεα</item>
+      <item>γρ_ρίζα_σεα_ε</item>
       <item>γρήγορη_fma_διπλού_σε_απλή</item>
       <item>γρήγορη_fma_εκτεταμένης_σε_απλή</item>
       <item>γρήγορη_fma_εκτεταμένης_σε_διπλή</item>
@@ -603,6 +662,90 @@
       <item>δημιούργησε_μη_αριθμό_εκτεταμένης_ακρίβειας</item>
       <item>δημιούργησε_νήμα</item>
       <item>δημιούργησε_τοπικό_κλειδί_νήματος</item>
+      <item>διάβ_10_16</item>
+      <item>διάβ_10_32</item>
+      <item>διάβ_10_64</item>
+      <item>διάβ_10_8</item>
+      <item>διάβ_10_γ16</item>
+      <item>διάβ_10_γ32</item>
+      <item>διάβ_10_γ64</item>
+      <item>διάβ_10_γ8</item>
+      <item>διάβ_10_δ</item>
+      <item>διάβ_10_μεγ</item>
+      <item>διάβ_10_τ16</item>
+      <item>διάβ_10_τ32</item>
+      <item>διάβ_10_τ64</item>
+      <item>διάβ_10_τ8</item>
+      <item>διάβ_10α_16</item>
+      <item>διάβ_10α_32</item>
+      <item>διάβ_10α_64</item>
+      <item>διάβ_10α_8</item>
+      <item>διάβ_10α_γ16</item>
+      <item>διάβ_10α_γ32</item>
+      <item>διάβ_10α_γ64</item>
+      <item>διάβ_10α_γ8</item>
+      <item>διάβ_10α_δ</item>
+      <item>διάβ_10α_μεγ</item>
+      <item>διάβ_10α_τ16</item>
+      <item>διάβ_10α_τ32</item>
+      <item>διάβ_10α_τ64</item>
+      <item>διάβ_10α_τ8</item>
+      <item>διάβ_16_16</item>
+      <item>διάβ_16_32</item>
+      <item>διάβ_16_64</item>
+      <item>διάβ_16_8</item>
+      <item>διάβ_16_γ16</item>
+      <item>διάβ_16_γ32</item>
+      <item>διάβ_16_γ64</item>
+      <item>διάβ_16_γ8</item>
+      <item>διάβ_16_δ</item>
+      <item>διάβ_16_μεγ</item>
+      <item>διάβ_16_τ16</item>
+      <item>διάβ_16_τ32</item>
+      <item>διάβ_16_τ64</item>
+      <item>διάβ_16_τ8</item>
+      <item>διάβ_2_16</item>
+      <item>διάβ_2_32</item>
+      <item>διάβ_2_64</item>
+      <item>διάβ_2_8</item>
+      <item>διάβ_2_γ16</item>
+      <item>διάβ_2_γ32</item>
+      <item>διάβ_2_γ64</item>
+      <item>διάβ_2_γ8</item>
+      <item>διάβ_2_δ</item>
+      <item>διάβ_2_μεγ</item>
+      <item>διάβ_2_τ16</item>
+      <item>διάβ_2_τ32</item>
+      <item>διάβ_2_τ64</item>
+      <item>διάβ_2_τ8</item>
+      <item>διάβ_8_16</item>
+      <item>διάβ_8_32</item>
+      <item>διάβ_8_64</item>
+      <item>διάβ_8_8</item>
+      <item>διάβ_8_γ16</item>
+      <item>διάβ_8_γ32</item>
+      <item>διάβ_8_γ64</item>
+      <item>διάβ_8_γ8</item>
+      <item>διάβ_8_δ</item>
+      <item>διάβ_8_μεγ</item>
+      <item>διάβ_8_τ16</item>
+      <item>διάβ_8_τ32</item>
+      <item>διάβ_8_τ64</item>
+      <item>διάβ_8_τ8</item>
+      <item>διάβ_ακ_16</item>
+      <item>διάβ_ακ_32</item>
+      <item>διάβ_ακ_64</item>
+      <item>διάβ_ακ_8</item>
+      <item>διάβ_ακ_γ16</item>
+      <item>διάβ_ακ_γ32</item>
+      <item>διάβ_ακ_γ64</item>
+      <item>διάβ_ακ_γ8</item>
+      <item>διάβ_ακ_δ</item>
+      <item>διάβ_ακ_μεγ</item>
+      <item>διάβ_ακ_τ16</item>
+      <item>διάβ_ακ_τ32</item>
+      <item>διάβ_ακ_τ64</item>
+      <item>διάβ_ακ_τ8</item>
       <item>διάβασε_από_ευρεία_ενδιάμεση_μνήμη_με_λίστα_ορισμάτων</item>
       <item>διάβασε_από_ευρύ_buffer_va</item>
       <item>διάβασε_από_κείμενο_με_λίστα</item>
@@ -842,7 +985,120 @@
       <item>ελεγχόμενη_αφαίρεση</item>
       <item>ελεγχόμενη_πρόσθεση</item>
       <item>ελεγχόμενος_πολλαπλασιασμός</item>
+      <item>εμφ_10_16</item>
+      <item>εμφ_10_32</item>
+      <item>εμφ_10_64</item>
+      <item>εμφ_10_8</item>
+      <item>εμφ_10_γ16</item>
+      <item>εμφ_10_γ32</item>
+      <item>εμφ_10_γ64</item>
+      <item>εμφ_10_γ8</item>
+      <item>εμφ_10_δ</item>
+      <item>εμφ_10_μεγ</item>
+      <item>εμφ_10_τ16</item>
+      <item>εμφ_10_τ32</item>
+      <item>εμφ_10_τ64</item>
+      <item>εμφ_10_τ8</item>
+      <item>εμφ_10α_16</item>
+      <item>εμφ_10α_32</item>
+      <item>εμφ_10α_64</item>
+      <item>εμφ_10α_8</item>
+      <item>εμφ_10α_γ16</item>
+      <item>εμφ_10α_γ32</item>
+      <item>εμφ_10α_γ64</item>
+      <item>εμφ_10α_γ8</item>
+      <item>εμφ_10α_δ</item>
+      <item>εμφ_10α_μεγ</item>
+      <item>εμφ_10α_τ16</item>
+      <item>εμφ_10α_τ32</item>
+      <item>εμφ_10α_τ64</item>
+      <item>εμφ_10α_τ8</item>
+      <item>εμφ_16_16</item>
+      <item>εμφ_16_32</item>
+      <item>εμφ_16_64</item>
+      <item>εμφ_16_8</item>
+      <item>εμφ_16_γ16</item>
+      <item>εμφ_16_γ32</item>
+      <item>εμφ_16_γ64</item>
+      <item>εμφ_16_γ8</item>
+      <item>εμφ_16_δ</item>
+      <item>εμφ_16_μεγ</item>
+      <item>εμφ_16_τ16</item>
+      <item>εμφ_16_τ32</item>
+      <item>εμφ_16_τ64</item>
+      <item>εμφ_16_τ8</item>
+      <item>εμφ_16κ_16</item>
+      <item>εμφ_16κ_32</item>
+      <item>εμφ_16κ_64</item>
+      <item>εμφ_16κ_8</item>
+      <item>εμφ_16κ_γ16</item>
+      <item>εμφ_16κ_γ32</item>
+      <item>εμφ_16κ_γ64</item>
+      <item>εμφ_16κ_γ8</item>
+      <item>εμφ_16κ_δ</item>
+      <item>εμφ_16κ_μεγ</item>
+      <item>εμφ_16κ_τ16</item>
+      <item>εμφ_16κ_τ32</item>
+      <item>εμφ_16κ_τ64</item>
+      <item>εμφ_16κ_τ8</item>
+      <item>εμφ_2_16</item>
+      <item>εμφ_2_32</item>
+      <item>εμφ_2_64</item>
+      <item>εμφ_2_8</item>
+      <item>εμφ_2_γ16</item>
+      <item>εμφ_2_γ32</item>
+      <item>εμφ_2_γ64</item>
+      <item>εμφ_2_γ8</item>
+      <item>εμφ_2_δ</item>
+      <item>εμφ_2_μεγ</item>
+      <item>εμφ_2_τ16</item>
+      <item>εμφ_2_τ32</item>
+      <item>εμφ_2_τ64</item>
+      <item>εμφ_2_τ8</item>
+      <item>εμφ_2κ_16</item>
+      <item>εμφ_2κ_32</item>
+      <item>εμφ_2κ_64</item>
+      <item>εμφ_2κ_8</item>
+      <item>εμφ_2κ_γ16</item>
+      <item>εμφ_2κ_γ32</item>
+      <item>εμφ_2κ_γ64</item>
+      <item>εμφ_2κ_γ8</item>
+      <item>εμφ_2κ_δ</item>
+      <item>εμφ_2κ_μεγ</item>
+      <item>εμφ_2κ_τ16</item>
+      <item>εμφ_2κ_τ32</item>
+      <item>εμφ_2κ_τ64</item>
+      <item>εμφ_2κ_τ8</item>
+      <item>εμφ_8_16</item>
+      <item>εμφ_8_32</item>
+      <item>εμφ_8_64</item>
+      <item>εμφ_8_8</item>
+      <item>εμφ_8_γ16</item>
+      <item>εμφ_8_γ32</item>
+      <item>εμφ_8_γ64</item>
+      <item>εμφ_8_γ8</item>
+      <item>εμφ_8_δ</item>
+      <item>εμφ_8_μεγ</item>
+      <item>εμφ_8_τ16</item>
+      <item>εμφ_8_τ32</item>
+      <item>εμφ_8_τ64</item>
+      <item>εμφ_8_τ8</item>
+      <item>εμφ_ακ_16</item>
+      <item>εμφ_ακ_32</item>
+      <item>εμφ_ακ_64</item>
+      <item>εμφ_ακ_8</item>
+      <item>εμφ_ακ_γ16</item>
+      <item>εμφ_ακ_γ32</item>
+      <item>εμφ_ακ_γ64</item>
+      <item>εμφ_ακ_γ8</item>
+      <item>εμφ_ακ_δ</item>
+      <item>εμφ_ακ_μεγ</item>
+      <item>εμφ_ακ_τ16</item>
+      <item>εμφ_ακ_τ32</item>
+      <item>εμφ_ακ_τ64</item>
+      <item>εμφ_ακ_τ8</item>
       <item>ενημέρωσε_περιβάλλον_κινητής</item>
+      <item>ενσωμ</item>
       <item>ενσωματωμένος</item>
       <item>εξ_κιν</item>
       <item>εξαίρεση_διαίρεσης_με_μηδέν</item>
@@ -913,6 +1169,9 @@
       <item>εφαπτομένη_μιγαδικού</item>
       <item>εφαπτομένη_μιγαδικού_απλής_ακρίβειας</item>
       <item>εφαπτομένη_μιγαδικού_εκτεταμένης_ακρίβειας</item>
+      <item>εχαρ_γιου16</item>
+      <item>εχαρ_γιου32</item>
+      <item>εχαρ_γιου8</item>
       <item>εχαρ_ελ</item>
       <item>εχαρ_μεγ</item>
       <item>εχαρ_πλ</item>
@@ -936,6 +1195,7 @@
       <item>θέσε_φορτσημ</item>
       <item>θέσε_φορτσημ_α</item>
       <item>θέσε_φορτσημ_ε</item>
+      <item>θετ_άπ</item>
       <item>θετ_διαφ</item>
       <item>θετ_διαφ_α</item>
       <item>θετ_διαφ_ε</item>
@@ -980,20 +1240,38 @@
       <item>κατηγορία_υποκανονικού</item>
       <item>κβάντ</item>
       <item>κβάντο</item>
+      <item>κδ_άκυρ</item>
+      <item>κδ_άπ</item>
       <item>κδ_έγ</item>
       <item>κδ_έλεξ</item>
+      <item>κδ_ανακρ</item>
+      <item>κδ_διαίρ0</item>
       <item>κδ_ελσημ</item>
       <item>κδ_ενπερ</item>
+      <item>κδ_εξ_όλες</item>
       <item>κδ_θεξ</item>
       <item>κδ_θπερ</item>
       <item>κδ_θσημ</item>
       <item>κδ_θστρ</item>
       <item>κδ_θτρ</item>
       <item>κδ_καθεξ</item>
+      <item>κδ_καν</item>
+      <item>κδ_λειτ_προ</item>
+      <item>κδ_μηαρ</item>
+      <item>κδ_μηδ</item>
       <item>κδ_περ</item>
+      <item>κδ_περ_προ</item>
       <item>κδ_σημ</item>
       <item>κδ_στρ</item>
+      <item>κδ_στρ_άνω</item>
+      <item>κδ_στρ_κάτω</item>
+      <item>κδ_στρ_μηδ</item>
+      <item>κδ_στρ_πλησ</item>
+      <item>κδ_στρ_πλησ_έξ</item>
       <item>κδ_τρ</item>
+      <item>κδ_υπερχ</item>
+      <item>κδ_υποκ</item>
+      <item>κδ_υποχ</item>
       <item>κδ_φύλ</item>
       <item>κείμενο_σε_float</item>
       <item>κείμενο_σε_απλή_ακρίβεια</item>
@@ -1019,11 +1297,14 @@
       <item>κλίμακα_κατά_βάση_με_μακρύ_εκθέτη_απλής_ακρίβειας</item>
       <item>κλίμακα_κατά_βάση_με_μακρύ_εκθέτη_εκτεταμένης_ακρίβειας</item>
       <item>κλδ_άφ</item>
+      <item>κλδ_αναδ</item>
+      <item>κλδ_απλ</item>
       <item>κλδ_αρχ</item>
       <item>κλδ_δοκ</item>
       <item>κλδ_κλ</item>
       <item>κλδ_τέλ</item>
       <item>κλδ_χρ</item>
+      <item>κλδ_όριο</item>
       <item>κλείδωμα_με_χρονικό_όριο</item>
       <item>κλείδωσε_mutex</item>
       <item>κλείδωσε_mutex_μέχρι</item>
@@ -1075,6 +1356,7 @@
       <item>λογ2_σ1_ε</item>
       <item>λογ_α</item>
       <item>λογ_ε</item>
+      <item>λογ_ορισμ</item>
       <item>λογ_σ1</item>
       <item>λογ_σ1_α</item>
       <item>λογ_σ1_ε</item>
@@ -1187,9 +1469,14 @@
       <item>μέτρο_μιγαδικού</item>
       <item>μέτρο_μιγαδικού_απλής_ακρίβειας</item>
       <item>μέτρο_μιγαδικού_εκτεταμένης_ακρίβειας</item>
+      <item>μαθ_εξ</item>
+      <item>μαθ_κωδ_σφ</item>
+      <item>μαθ_χειρ_σφ</item>
       <item>μακ_εκθ</item>
+      <item>μακ_εκθ0</item>
       <item>μακ_εκθ_α</item>
       <item>μακ_εκθ_ε</item>
+      <item>μακ_εκθ_μηαρ</item>
       <item>μακ_πλ</item>
       <item>μακρύς_ακέραιος_εκθέτης</item>
       <item>μακρύς_ακέραιος_εκθέτης_απλής_ακρίβειας</item>
@@ -1208,10 +1495,12 @@
       <item>μεγ_π_ε</item>
       <item>μεγ_πλ</item>
       <item>μεγ_στοιχ</item>
+      <item>μη_αρ</item>
       <item>μη_αριθμός</item>
       <item>μηαρ</item>
       <item>μηαρ_α</item>
       <item>μηαρ_ε</item>
+      <item>μηαρ_μήκ_μεγ</item>
       <item>μιγ_ανυπεφ</item>
       <item>μιγ_ανυπεφ_α</item>
       <item>μιγ_ανυπεφ_ε</item>
@@ -1272,6 +1561,7 @@
       <item>μιγ_φαν</item>
       <item>μιγ_φαν_α</item>
       <item>μιγ_φαν_ε</item>
+      <item>μιγ_φαν_μον</item>
       <item>μιγ_όρ</item>
       <item>μιγ_όρ_α</item>
       <item>μιγ_όρ_ε</item>
@@ -1504,8 +1794,14 @@
       <item>νήμ_παρ</item>
       <item>νήμ_τρ</item>
       <item>νήμ_ύπ</item>
+      <item>νημ_απασ</item>
+      <item>νημ_επιτ</item>
+      <item>νημ_λήξη</item>
+      <item>νημ_σφ</item>
+      <item>νημ_χωρμ</item>
       <item>ξεκλείδωσε_mutex</item>
       <item>ξεκλείδωσε_αμοιβαία</item>
+      <item>οδηγ_υλ</item>
       <item>οδηγία_pragma</item>
       <item>ολ_διάτ</item>
       <item>ολ_διάτ_α</item>
@@ -1537,6 +1833,9 @@
       <item>παγ_χρρ</item>
       <item>παγκόσμιος_χρόνος_ασφαλής_επανεισόδου</item>
       <item>παραχώρησε_νήμα</item>
+      <item>πβ_γιου16</item>
+      <item>πβ_γιου32</item>
+      <item>πβ_γιου8</item>
       <item>πβ_χ16</item>
       <item>πβ_χ32</item>
       <item>πβ_χ8</item>
@@ -1848,7 +2147,16 @@
       <item>σε_προσημασμένη_ακέραιη_τιμή_με_ανακριβές</item>
       <item>σε_προσημασμένη_ακέραιη_τιμή_με_ανακριβές_απλής_ακρίβειας</item>
       <item>σε_προσημασμένη_ακέραιη_τιμή_με_ανακριβές_εκτεταμένης_ακρίβειας</item>
+      <item>σειρ_απκ</item>
+      <item>σειρ_απκ_απλ</item>
+      <item>σειρ_απλ</item>
+      <item>σειρ_διαδ</item>
+      <item>σειρ_εγγ</item>
+      <item>σειρ_κατ</item>
+      <item>σειρ_μεγ</item>
+      <item>σειρ_μικ</item>
       <item>σειρ_μν</item>
+      <item>σειρ_χαλ</item>
       <item>σειρά_byte_εγγενούς_συστήματος</item>
       <item>σειρά_byte_υψηλού_πρώτα</item>
       <item>σειρά_byte_χαμηλού_πρώτα</item>
@@ -1886,6 +2194,8 @@
       <item>στ_απ64</item>
       <item>στ_απ8</item>
       <item>στ_απμεγ</item>
+      <item>στ_βεβ</item>
+      <item>σταθ_έκφρ</item>
       <item>σταθερά_ακεραίου_16</item>
       <item>σταθερά_ακεραίου_32</item>
       <item>σταθερά_ακεραίου_64</item>
@@ -1901,6 +2211,8 @@
       <item>στη_γρήγορη_έξοδο</item>
       <item>στην_ταχέξ</item>
       <item>στοίχ_μν</item>
+      <item>στοίχ_του</item>
+      <item>στοίχ_ως</item>
       <item>στοίχισε_ως</item>
       <item>στοίχιση_μνήμης</item>
       <item>στοίχιση_του</item>
@@ -1908,6 +2220,11 @@
       <item>στρ_άρτ</item>
       <item>στρ_άρτ_α</item>
       <item>στρ_άρτ_ε</item>
+      <item>στρ_ακ_άνω</item>
+      <item>στρ_ακ_κάτω</item>
+      <item>στρ_ακ_μηδ</item>
+      <item>στρ_ακ_πλησ</item>
+      <item>στρ_ακ_πλησ_έξ</item>
       <item>στρ_περ</item>
       <item>στρ_περ_α</item>
       <item>στρ_περ_ε</item>
@@ -2076,6 +2393,8 @@
       <item>τελικές_μονάδες_μπιτ_απρόσημου_μακρού</item>
       <item>τελικές_μονάδες_μπιτ_απρόσημου_πολύ_μακρού</item>
       <item>τελικές_μονάδες_μπιτ_απρόσημου_χαρακτήρα</item>
+      <item>τεράστ_α</item>
+      <item>τεράστ_ε</item>
       <item>τεράστια_τιμή_μακρού_διπλού</item>
       <item>τεράστια_τιμή_πραγματικού</item>
       <item>τιμή_ακέραιου_εκθέτη_για_nan</item>
@@ -2085,6 +2404,7 @@
       <item>τιμή_μακρού_εκθέτη_για_μη_αριθμό</item>
       <item>τιμή_μακρού_εκθέτη_για_μηδέν</item>
       <item>τν_διαγ</item>
+      <item>τν_επαναλ</item>
       <item>τν_θέσε</item>
       <item>τν_νέο</item>
       <item>τν_πάρε</item>
@@ -2108,6 +2428,7 @@
       <item>τοξσυν_π</item>
       <item>τοξσυν_π_α</item>
       <item>τοξσυν_π_ε</item>
+      <item>τοπ_νημ</item>
       <item>τοπ_χρρ</item>
       <item>τοπικός_νήματος</item>
       <item>τοπικός_χρόνος_ασφαλής_επανεισόδου</item>
@@ -2171,6 +2492,7 @@
       <item>υπόλοιπο_και_πηλίκο_εκτεταμένης_ακρίβειας</item>
       <item>υπόλοιπο_πραγματικών_απλής_ακρίβειας</item>
       <item>υπόλοιπο_πραγματικών_εκτεταμένης_ακρίβειας</item>
+      <item>φαν_μον</item>
       <item>φαντ</item>
       <item>φανταστική_μονάδα</item>
       <item>φανταστική_μονάδα_πυρήνα</item>
@@ -2195,8 +2517,13 @@
       <item>χαρακτήρας16</item>
       <item>χαρακτήρας32</item>
       <item>χαρακτήρας8</item>
+      <item>χρ_εν</item>
+      <item>χρ_εν_νημ</item>
+      <item>χρ_μον</item>
       <item>χρ_νανο</item>
+      <item>χρ_πσκ</item>
       <item>χρονομετρημένο_mutex</item>
+      <item>χωρ_επ</item>
       <item>χωρίς_επιστροφή</item>
       <item>ψευδές</item>
       <item>ψηφία_δεκαδικής_επανάκτησης</item>
@@ -2246,6 +2573,7 @@
       <item>διακοπή</item>
       <item>επέστρεψε</item>
       <item>πήγαινε</item>
+      <item>στ_βεβ</item>
       <item>στατική_βεβαίωση</item>
       <item>συνέχισε</item>
     </list>
@@ -2506,8 +2834,10 @@
       <item>χρ_νανο</item>
     </list>
     <list name="StorageClass">
+      <item>αποκλ_δ</item>
       <item>αποκλειστικός</item>
       <item>αυτόματος</item>
+      <item>ενσωμ</item>
       <item>ενσωματωμένος</item>
       <item>εξωτερικός</item>
       <item>ευμετ</item>
@@ -2516,9 +2846,11 @@
       <item>ορ_τυπ</item>
       <item>ορισμός_τύπου</item>
       <item>σταθ</item>
+      <item>σταθ_έκφρ</item>
       <item>σταθερή_έκφραση</item>
       <item>σταθερός</item>
       <item>στατικός</item>
+      <item>τοπ_νημ</item>
       <item>τοπικός_νήματος</item>
     </list>
     <list name="Structure">
@@ -2528,8 +2860,11 @@
       <item>δομή</item>
     </list>
     <list name="Keyword">
+      <item>γεν_επιλ</item>
       <item>γενική_επιλογή</item>
+      <item>στοίχ_ως</item>
       <item>στοίχισε_ως</item>
+      <item>χωρ_επ</item>
       <item>χωρίς_επιστροφή</item>
     </list>
     <list name="Function">
@@ -4215,6 +4550,16 @@
       <item>ύπνος_νήματος</item>
     </list>
     <list name="Constant">
+      <item>άπαξ_αρχ</item>
+      <item>έκδ_άλμ</item>
+      <item>έκδ_ατ</item>
+      <item>έκδ_βεβ</item>
+      <item>έκδ_γεν_μαθ</item>
+      <item>έκδ_ελ_ακ</item>
+      <item>έκδ_μιγ</item>
+      <item>έκδ_μορφ_ακ</item>
+      <item>έκδ_μπιτ</item>
+      <item>έκδ_ορισμ</item>
       <item>έκδοση_κεφαλίδας_ατομικών_πράξεων</item>
       <item>έκδοση_κεφαλίδας_διαβεβαιώσεων</item>
       <item>έκδοση_κεφαλίδας_δυαδικών_ψηφίων</item>
@@ -4241,6 +4586,14 @@
       <item>απλό_mutex</item>
       <item>απλό_κλείδωμα</item>
       <item>αρχικοποίηση_σημαίας_άπαξ</item>
+      <item>ατ_βρ_χκ</item>
+      <item>ατ_εχαρ_χκ</item>
+      <item>ατ_μακ_χκ</item>
+      <item>ατ_μμακ_χκ</item>
+      <item>ατ_χαρ16_χκ</item>
+      <item>ατ_χαρ32_χκ</item>
+      <item>ατ_χαρ8_χκ</item>
+      <item>ατ_χαρ_χκ</item>
       <item>ατομικός_char16_χωρίς_κλείδωμα</item>
       <item>ατομικός_char32_χωρίς_κλείδωμα</item>
       <item>ατομικός_char8_χωρίς_κλείδωμα</item>
@@ -4252,14 +4605,60 @@
       <item>ατομικός_χαρακτήρας32_χωρίς_κλείδωμα</item>
       <item>ατομικός_χαρακτήρας8_χωρίς_κλείδωμα</item>
       <item>ατομικός_χαρακτήρας_χωρίς_κλείδωμα</item>
+      <item>διάβ_2_16</item>
+      <item>διάβ_2_32</item>
+      <item>διάβ_2_64</item>
+      <item>διάβ_2_8</item>
+      <item>διάβ_2_γ16</item>
+      <item>διάβ_2_γ32</item>
+      <item>διάβ_2_γ64</item>
+      <item>διάβ_2_γ8</item>
+      <item>διάβ_2_δ</item>
+      <item>διάβ_2_μεγ</item>
+      <item>διάβ_2_τ16</item>
+      <item>διάβ_2_τ32</item>
+      <item>διάβ_2_τ64</item>
+      <item>διάβ_2_τ8</item>
       <item>εγγενής_σειρά_μπάιτ</item>
+      <item>εμφ_2_16</item>
+      <item>εμφ_2_32</item>
+      <item>εμφ_2_64</item>
+      <item>εμφ_2_8</item>
+      <item>εμφ_2_γ16</item>
+      <item>εμφ_2_γ32</item>
+      <item>εμφ_2_γ64</item>
+      <item>εμφ_2_γ8</item>
+      <item>εμφ_2_δ</item>
+      <item>εμφ_2_μεγ</item>
+      <item>εμφ_2_τ16</item>
+      <item>εμφ_2_τ32</item>
+      <item>εμφ_2_τ64</item>
+      <item>εμφ_2_τ8</item>
+      <item>εμφ_2κ_16</item>
+      <item>εμφ_2κ_32</item>
+      <item>εμφ_2κ_64</item>
+      <item>εμφ_2κ_8</item>
+      <item>εμφ_2κ_γ16</item>
+      <item>εμφ_2κ_γ32</item>
+      <item>εμφ_2κ_γ64</item>
+      <item>εμφ_2κ_γ8</item>
+      <item>εμφ_2κ_δ</item>
+      <item>εμφ_2κ_μεγ</item>
+      <item>εμφ_2κ_τ16</item>
+      <item>εμφ_2κ_τ32</item>
+      <item>εμφ_2κ_τ64</item>
+      <item>εμφ_2κ_τ8</item>
       <item>επαναλήψεις_καταστροφέα_τοπικού_νήματος</item>
       <item>επιτυχία_νήματος</item>
       <item>κεν_δ</item>
       <item>κενός_δείκτης</item>
+      <item>κλδ_αναδ</item>
+      <item>κλδ_απλ</item>
+      <item>κλδ_όριο</item>
       <item>κλείδωμα_με_χρονικό_όριο</item>
       <item>λήξη_χρόνου_νήματος</item>
       <item>λιγότερο_σημαντικό_μπάιτ_πρώτα</item>
+      <item>λογ_ορισμ</item>
       <item>μορφή_ανάγνωσης_δυαδικού_16</item>
       <item>μορφή_ανάγνωσης_δυαδικού_32</item>
       <item>μορφή_ανάγνωσης_δυαδικού_64</item>
@@ -4302,14 +4701,24 @@
       <item>μορφή_εκτύπωσης_δυαδικού_τουλάχιστον_32</item>
       <item>μορφή_εκτύπωσης_δυαδικού_τουλάχιστον_64</item>
       <item>μορφή_εκτύπωσης_δυαδικού_τουλάχιστον_8</item>
+      <item>νημ_απασ</item>
+      <item>νημ_επιτ</item>
+      <item>νημ_λήξη</item>
+      <item>νημ_σφ</item>
+      <item>νημ_χωρμ</item>
       <item>ορίστηκαν_λογικές_μακροεντολές</item>
       <item>ουδέν</item>
       <item>περισσότερο_σημαντικό_μπάιτ_πρώτα</item>
+      <item>σειρ_εγγ</item>
+      <item>σειρ_κατ</item>
+      <item>σειρ_μεγ</item>
+      <item>σειρ_μικ</item>
       <item>σειρά_byte_εγγενούς_συστήματος</item>
       <item>σειρά_byte_υψηλού_πρώτα</item>
       <item>σειρά_byte_χαμηλού_πρώτα</item>
       <item>σειρά_μνήμης_κατανάλωσης</item>
       <item>σφάλμα_νήματος</item>
+      <item>τν_επαναλ</item>
       <item>χρονομετρημένο_mutex</item>
       <item>ψευδές</item>
     </list>
@@ -4336,7 +4745,9 @@
       <item>κατά_μπιτ_και</item>
       <item>κατά_μπιτ_και_ανάθεση</item>
       <item>μέγεθος</item>
+      <item>οδηγ_υλ</item>
       <item>οδηγία_pragma</item>
+      <item>στοίχ_του</item>
       <item>στοίχιση_του</item>
       <item>συμπλήρωμα_bit</item>
       <item>συμπλήρωμα_μπιτ</item>
@@ -4346,6 +4757,18 @@
     </list>
     <list name="Macro">
       <item>bits_ανά_χαρακτήρα</item>
+      <item>έκδ_ακπ</item>
+      <item>έκδ_βοηθ</item>
+      <item>έκδ_γιου</item>
+      <item>έκδ_εισξ</item>
+      <item>έκδ_εχαρ</item>
+      <item>έκδ_κδ</item>
+      <item>έκδ_μαθ</item>
+      <item>έκδ_ορισ</item>
+      <item>έκδ_περ_κδ</item>
+      <item>έκδ_συμβ</item>
+      <item>έκδ_χρ</item>
+      <item>έκδ_όρια</item>
       <item>έκδοση_float</item>
       <item>έκδοση_limits</item>
       <item>έκδοση_math</item>
@@ -4373,6 +4796,8 @@
       <item>έλεγξε_και_όρισε_σημαία</item>
       <item>ένα_δυφ</item>
       <item>έναρξη_μεταβλητών_ορισμάτων</item>
+      <item>έξ_αποτ</item>
+      <item>έξ_επιτ</item>
       <item>έχει_ένα_bit</item>
       <item>έχει_ένα_μπιτ</item>
       <item>έχει_αρνητικό_πρόσημο</item>
@@ -4413,6 +4838,8 @@
       <item>ακ8_ελ</item>
       <item>ακ8_μεγ</item>
       <item>ακ8_πλ</item>
+      <item>ακ_εκθ0</item>
+      <item>ακ_εκθ_μηαρ</item>
       <item>ακ_ελ</item>
       <item>ακ_μεγ</item>
       <item>ακ_μπιτ_μεγπλ</item>
@@ -4445,14 +4872,18 @@
       <item>αρχικοποίηση_ατομικής_σημαίας</item>
       <item>ατ_έλσ</item>
       <item>ατ_ή</item>
+      <item>ατ_ακ_χκ</item>
       <item>ατ_αντλ</item>
       <item>ατ_αποθ</item>
       <item>ατ_αποκλ</item>
       <item>ατ_αρχ</item>
       <item>ατ_αφαίρ</item>
+      <item>ατ_δεικ_χκ</item>
       <item>ατ_καθσ</item>
       <item>ατ_και</item>
+      <item>ατ_λογ_χκ</item>
       <item>ατ_πρόσθ</item>
+      <item>ατ_σημ_αρχ</item>
       <item>ατ_συναλ_ασθ</item>
       <item>ατ_συναλ_ισχ</item>
       <item>ατ_τιμ</item>
@@ -4527,6 +4958,27 @@
       <item>γενικός_εκθέτης_κβάντου</item>
       <item>γενικός_πολλαπλασιασμός_και_πρόσθεση_σε_διπλή</item>
       <item>γενικός_πολλαπλασιασμός_σε_διπλή</item>
+      <item>γρ_αφαίρ_δ_ε</item>
+      <item>γρ_αφαίρ_σεα</item>
+      <item>γρ_αφαίρ_σεα_ε</item>
+      <item>γρ_διαιρ_δ_ε</item>
+      <item>γρ_διαιρ_σεα</item>
+      <item>γρ_διαιρ_σεα_ε</item>
+      <item>γρ_πολ_δ_ε</item>
+      <item>γρ_πολ_σεα</item>
+      <item>γρ_πολ_σεα_ε</item>
+      <item>γρ_πολπρ</item>
+      <item>γρ_πολπρ_α</item>
+      <item>γρ_πολπρ_δ_ε</item>
+      <item>γρ_πολπρ_ε</item>
+      <item>γρ_πολπρ_σεα</item>
+      <item>γρ_πολπρ_σεα_ε</item>
+      <item>γρ_πρόσθ_δ_ε</item>
+      <item>γρ_πρόσθ_σεα</item>
+      <item>γρ_πρόσθ_σεα_ε</item>
+      <item>γρ_ρίζα_δ_ε</item>
+      <item>γρ_ρίζα_σεα</item>
+      <item>γρ_ρίζα_σεα_ε</item>
       <item>γρήγορη_fma_διπλού_σε_απλή</item>
       <item>γρήγορη_fma_εκτεταμένης_σε_απλή</item>
       <item>γρήγορη_fma_εκτεταμένης_σε_διπλή</item>
@@ -4563,6 +5015,76 @@
       <item>δεκαδικά_ψηφία_διπλής_ακρίβειας</item>
       <item>δεκαδικά_ψηφία_εκτεταμένης_ακρίβειας</item>
       <item>δεν_είναι_αριθμός</item>
+      <item>διάβ_10_16</item>
+      <item>διάβ_10_32</item>
+      <item>διάβ_10_64</item>
+      <item>διάβ_10_8</item>
+      <item>διάβ_10_γ16</item>
+      <item>διάβ_10_γ32</item>
+      <item>διάβ_10_γ64</item>
+      <item>διάβ_10_γ8</item>
+      <item>διάβ_10_δ</item>
+      <item>διάβ_10_μεγ</item>
+      <item>διάβ_10_τ16</item>
+      <item>διάβ_10_τ32</item>
+      <item>διάβ_10_τ64</item>
+      <item>διάβ_10_τ8</item>
+      <item>διάβ_10α_16</item>
+      <item>διάβ_10α_32</item>
+      <item>διάβ_10α_64</item>
+      <item>διάβ_10α_8</item>
+      <item>διάβ_10α_γ16</item>
+      <item>διάβ_10α_γ32</item>
+      <item>διάβ_10α_γ64</item>
+      <item>διάβ_10α_γ8</item>
+      <item>διάβ_10α_δ</item>
+      <item>διάβ_10α_μεγ</item>
+      <item>διάβ_10α_τ16</item>
+      <item>διάβ_10α_τ32</item>
+      <item>διάβ_10α_τ64</item>
+      <item>διάβ_10α_τ8</item>
+      <item>διάβ_16_16</item>
+      <item>διάβ_16_32</item>
+      <item>διάβ_16_64</item>
+      <item>διάβ_16_8</item>
+      <item>διάβ_16_γ16</item>
+      <item>διάβ_16_γ32</item>
+      <item>διάβ_16_γ64</item>
+      <item>διάβ_16_γ8</item>
+      <item>διάβ_16_δ</item>
+      <item>διάβ_16_μεγ</item>
+      <item>διάβ_16_τ16</item>
+      <item>διάβ_16_τ32</item>
+      <item>διάβ_16_τ64</item>
+      <item>διάβ_16_τ8</item>
+      <item>διάβ_8_16</item>
+      <item>διάβ_8_32</item>
+      <item>διάβ_8_64</item>
+      <item>διάβ_8_8</item>
+      <item>διάβ_8_γ16</item>
+      <item>διάβ_8_γ32</item>
+      <item>διάβ_8_γ64</item>
+      <item>διάβ_8_γ8</item>
+      <item>διάβ_8_δ</item>
+      <item>διάβ_8_μεγ</item>
+      <item>διάβ_8_τ16</item>
+      <item>διάβ_8_τ32</item>
+      <item>διάβ_8_τ64</item>
+      <item>διάβ_8_τ8</item>
+      <item>διάβ_ακ_16</item>
+      <item>διάβ_ακ_32</item>
+      <item>διάβ_ακ_64</item>
+      <item>διάβ_ακ_8</item>
+      <item>διάβ_ακ_γ16</item>
+      <item>διάβ_ακ_γ32</item>
+      <item>διάβ_ακ_γ64</item>
+      <item>διάβ_ακ_γ8</item>
+      <item>διάβ_ακ_δ</item>
+      <item>διάβ_ακ_μεγ</item>
+      <item>διάβ_ακ_τ16</item>
+      <item>διάβ_ακ_τ32</item>
+      <item>διάβ_ακ_τ64</item>
+      <item>διάβ_ακ_τ8</item>
       <item>διαιρ_δ</item>
       <item>διαιρ_δ32</item>
       <item>διαιρ_δ64</item>
@@ -4652,6 +5174,94 @@
       <item>ελεγχόμενη_αφαίρεση</item>
       <item>ελεγχόμενη_πρόσθεση</item>
       <item>ελεγχόμενος_πολλαπλασιασμός</item>
+      <item>εμφ_10_16</item>
+      <item>εμφ_10_32</item>
+      <item>εμφ_10_64</item>
+      <item>εμφ_10_8</item>
+      <item>εμφ_10_γ16</item>
+      <item>εμφ_10_γ32</item>
+      <item>εμφ_10_γ64</item>
+      <item>εμφ_10_γ8</item>
+      <item>εμφ_10_δ</item>
+      <item>εμφ_10_μεγ</item>
+      <item>εμφ_10_τ16</item>
+      <item>εμφ_10_τ32</item>
+      <item>εμφ_10_τ64</item>
+      <item>εμφ_10_τ8</item>
+      <item>εμφ_10α_16</item>
+      <item>εμφ_10α_32</item>
+      <item>εμφ_10α_64</item>
+      <item>εμφ_10α_8</item>
+      <item>εμφ_10α_γ16</item>
+      <item>εμφ_10α_γ32</item>
+      <item>εμφ_10α_γ64</item>
+      <item>εμφ_10α_γ8</item>
+      <item>εμφ_10α_δ</item>
+      <item>εμφ_10α_μεγ</item>
+      <item>εμφ_10α_τ16</item>
+      <item>εμφ_10α_τ32</item>
+      <item>εμφ_10α_τ64</item>
+      <item>εμφ_10α_τ8</item>
+      <item>εμφ_16_16</item>
+      <item>εμφ_16_32</item>
+      <item>εμφ_16_64</item>
+      <item>εμφ_16_8</item>
+      <item>εμφ_16_γ16</item>
+      <item>εμφ_16_γ32</item>
+      <item>εμφ_16_γ64</item>
+      <item>εμφ_16_γ8</item>
+      <item>εμφ_16_δ</item>
+      <item>εμφ_16_μεγ</item>
+      <item>εμφ_16_τ16</item>
+      <item>εμφ_16_τ32</item>
+      <item>εμφ_16_τ64</item>
+      <item>εμφ_16_τ8</item>
+      <item>εμφ_16κ_16</item>
+      <item>εμφ_16κ_32</item>
+      <item>εμφ_16κ_64</item>
+      <item>εμφ_16κ_8</item>
+      <item>εμφ_16κ_γ16</item>
+      <item>εμφ_16κ_γ32</item>
+      <item>εμφ_16κ_γ64</item>
+      <item>εμφ_16κ_γ8</item>
+      <item>εμφ_16κ_δ</item>
+      <item>εμφ_16κ_μεγ</item>
+      <item>εμφ_16κ_τ16</item>
+      <item>εμφ_16κ_τ32</item>
+      <item>εμφ_16κ_τ64</item>
+      <item>εμφ_16κ_τ8</item>
+      <item>εμφ_8_16</item>
+      <item>εμφ_8_32</item>
+      <item>εμφ_8_64</item>
+      <item>εμφ_8_8</item>
+      <item>εμφ_8_γ16</item>
+      <item>εμφ_8_γ32</item>
+      <item>εμφ_8_γ64</item>
+      <item>εμφ_8_γ8</item>
+      <item>εμφ_8_δ</item>
+      <item>εμφ_8_μεγ</item>
+      <item>εμφ_8_τ16</item>
+      <item>εμφ_8_τ32</item>
+      <item>εμφ_8_τ64</item>
+      <item>εμφ_8_τ8</item>
+      <item>εμφ_ακ_16</item>
+      <item>εμφ_ακ_32</item>
+      <item>εμφ_ακ_64</item>
+      <item>εμφ_ακ_8</item>
+      <item>εμφ_ακ_γ16</item>
+      <item>εμφ_ακ_γ32</item>
+      <item>εμφ_ακ_γ64</item>
+      <item>εμφ_ακ_γ8</item>
+      <item>εμφ_ακ_δ</item>
+      <item>εμφ_ακ_μεγ</item>
+      <item>εμφ_ακ_τ16</item>
+      <item>εμφ_ακ_τ32</item>
+      <item>εμφ_ακ_τ64</item>
+      <item>εμφ_ακ_τ8</item>
+      <item>εντ_γραμ</item>
+      <item>εντ_μέγεθ</item>
+      <item>εντ_πλήρ</item>
+      <item>εντ_χωρίς</item>
       <item>εξαίρεση_διαίρεσης_με_μηδέν</item>
       <item>εξαίρεση_μη_έγκυρης_πράξης</item>
       <item>εξαίρεση_μη_ακριβούς</item>
@@ -4666,9 +5276,16 @@
       <item>ευρύς_είναι_utf16</item>
       <item>ευρύς_είναι_utf32</item>
       <item>ευρύς_είναι_utf8</item>
+      <item>εχαρ_γιου16</item>
+      <item>εχαρ_γιου32</item>
+      <item>εχαρ_γιου8</item>
       <item>εχαρ_ελ</item>
       <item>εχαρ_μεγ</item>
       <item>εχαρ_πλ</item>
+      <item>θ_αρχή</item>
+      <item>θ_τέλος</item>
+      <item>θ_τώρα</item>
+      <item>θετ_άπ</item>
       <item>θετικό_άπειρο</item>
       <item>καθάρισε_ατομική_σημαία</item>
       <item>κατάργησε_εξάρτηση_μνήμης</item>
@@ -4686,6 +5303,24 @@
       <item>κατηγορία_υποκανονικού</item>
       <item>κβάντ</item>
       <item>κβάντο</item>
+      <item>κδ_άκυρ</item>
+      <item>κδ_άπ</item>
+      <item>κδ_ανακρ</item>
+      <item>κδ_διαίρ0</item>
+      <item>κδ_εξ_όλες</item>
+      <item>κδ_καν</item>
+      <item>κδ_λειτ_προ</item>
+      <item>κδ_μηαρ</item>
+      <item>κδ_μηδ</item>
+      <item>κδ_περ_προ</item>
+      <item>κδ_στρ_άνω</item>
+      <item>κδ_στρ_κάτω</item>
+      <item>κδ_στρ_μηδ</item>
+      <item>κδ_στρ_πλησ</item>
+      <item>κδ_στρ_πλησ_έξ</item>
+      <item>κδ_υπερχ</item>
+      <item>κδ_υποκ</item>
+      <item>κδ_υποχ</item>
       <item>κωδ_σφ</item>
       <item>κόψ_εξ</item>
       <item>λ_αντ</item>
@@ -4776,7 +5411,13 @@
       <item>μέγιστος_προσημασμένος_χαρακτήρας</item>
       <item>μέγιστος_χαρακτήρας</item>
       <item>μέθοδος_αξιολόγησης_κινητής</item>
+      <item>μήκ_προσ</item>
       <item>μήκος_προσωρινού_ονόματος</item>
+      <item>μαθ_εξ</item>
+      <item>μαθ_κωδ_σφ</item>
+      <item>μαθ_χειρ_σφ</item>
+      <item>μακ_εκθ0</item>
+      <item>μακ_εκθ_μηαρ</item>
       <item>μακ_ελ</item>
       <item>μακ_μεγ</item>
       <item>μακ_πλ</item>
@@ -4797,7 +5438,10 @@
       <item>μδιπ_ψηφ</item>
       <item>μεγ_μεγ</item>
       <item>μεγ_πλ</item>
+      <item>μη_αρ</item>
       <item>μη_αριθμός</item>
+      <item>μηαρ_μήκ_μεγ</item>
+      <item>μιγ_φαν_μον</item>
       <item>μιγδ</item>
       <item>μιγδ_α</item>
       <item>μιγδ_ε</item>
@@ -4959,6 +5603,9 @@
       <item>μορφή_εκτύπωσης_οκταδικού_τουλάχιστον_64</item>
       <item>μορφή_εκτύπωσης_οκταδικού_τουλάχιστον_8</item>
       <item>μπιτ_ανά_χαρακτήρα</item>
+      <item>πβ_γιου16</item>
+      <item>πβ_γιου32</item>
+      <item>πβ_γιου8</item>
       <item>πεπερ</item>
       <item>περ_αρ</item>
       <item>περ_δεξ</item>
@@ -5030,6 +5677,7 @@
       <item>πολυbyte_είναι_utf16</item>
       <item>πολυbyte_είναι_utf32</item>
       <item>πολυbyte_είναι_utf8</item>
+      <item>πολυβ_τρ_μεγ</item>
       <item>πολυμπάιτη_κωδικοποίηση_γιούνικοντ16</item>
       <item>πολυμπάιτη_κωδικοποίηση_γιούνικοντ32</item>
       <item>πολυμπάιτη_κωδικοποίηση_γιούνικοντ8</item>
@@ -5054,6 +5702,7 @@
       <item>προεπιλεγμένη_κατάσταση_λειτουργίας_κινητής</item>
       <item>προεπιλεγμένο_περιβάλλον_κινητής</item>
       <item>προεπιλεγμένος_χειριστής_σήματος</item>
+      <item>προσ_μεγ</item>
       <item>προτεινόμενο_μέγεθος_buffer</item>
       <item>προτεινόμενο_μέγεθος_ενδιάμεσης_μνήμης</item>
       <item>πρόσθ_δ</item>
@@ -5077,12 +5726,27 @@
       <item>ρίζα_δ</item>
       <item>ρίζα_δ32</item>
       <item>ρίζα_δ64</item>
+      <item>ροές_μεγ</item>
+      <item>σήμ_αγν</item>
+      <item>σήμ_ακυρ</item>
+      <item>σήμ_αριθ</item>
+      <item>σήμ_διακ</item>
+      <item>σήμ_εντ</item>
+      <item>σήμ_μνήμ</item>
+      <item>σήμ_προ</item>
+      <item>σήμ_σφ</item>
+      <item>σήμ_τερμ</item>
       <item>σήμα_ακύρωσης</item>
       <item>σήμα_αριθμητικής_εξαίρεσης</item>
       <item>σήμα_διακοπής</item>
       <item>σήμα_μη_έγκυρης_εντολής</item>
       <item>σήμα_μη_έγκυρης_μνήμης</item>
       <item>σήμα_τερματισμού</item>
+      <item>σειρ_απκ</item>
+      <item>σειρ_απκ_απλ</item>
+      <item>σειρ_απλ</item>
+      <item>σειρ_διαδ</item>
+      <item>σειρ_χαλ</item>
       <item>σειρά_απελευθέρωσης</item>
       <item>σειρά_απόκτησης</item>
       <item>σειρά_απόκτησης_απελευθέρωσης</item>
@@ -5098,6 +5762,11 @@
       <item>σηματοδοτών_μη_αριθμός_διπλής_ακρίβειας</item>
       <item>σηματοδοτών_μη_αριθμός_εκτεταμένης_ακρίβειας</item>
       <item>σημείο_επιστροφής</item>
+      <item>στρ_ακ_άνω</item>
+      <item>στρ_ακ_κάτω</item>
+      <item>στρ_ακ_μηδ</item>
+      <item>στρ_ακ_πλησ</item>
+      <item>στρ_ακ_πλησ_έξ</item>
       <item>στρογγύλευση_ακεραίου_προς_μηδέν</item>
       <item>στρογγύλευση_ακεραίου_προς_τα_κάτω</item>
       <item>στρογγύλευση_ακεραίου_προς_τα_πάνω</item>
@@ -5112,6 +5781,9 @@
       <item>συμμορφώνεται_με_πρότυπο_60559_απλής_ακρίβειας</item>
       <item>συμμορφώνεται_με_πρότυπο_60559_διπλής_ακρίβειας</item>
       <item>συμμορφώνεται_με_πρότυπο_60559_εκτεταμένης_ακρίβειας</item>
+      <item>σφ_εύρ</item>
+      <item>σφ_κωδ</item>
+      <item>σφ_πεδ</item>
       <item>σφάλμα_εύρους</item>
       <item>σφάλμα_κωδικοποίησης</item>
       <item>σφάλμα_πεδίου</item>
@@ -5154,6 +5826,9 @@
       <item>τελικά_μηδενικά_μπιτ</item>
       <item>τελικές_μονάδες_bit</item>
       <item>τελικές_μονάδες_μπιτ</item>
+      <item>τεράστ_α</item>
+      <item>τεράστ_δ</item>
+      <item>τεράστ_ε</item>
       <item>τεράστια_τιμή_διπλού</item>
       <item>τεράστια_τιμή_μακρού_διπλού</item>
       <item>τεράστια_τιμή_πραγματικού</item>
@@ -5163,6 +5838,12 @@
       <item>τιμή_μακρού_εκθέτη_για_nan</item>
       <item>τιμή_μακρού_εκθέτη_για_μη_αριθμό</item>
       <item>τιμή_μακρού_εκθέτη_για_μηδέν</item>
+      <item>τοπ_αρ</item>
+      <item>τοπ_νόμ</item>
+      <item>τοπ_ταξ</item>
+      <item>τοπ_χαρ</item>
+      <item>τοπ_χρόν</item>
+      <item>τοπ_όλα</item>
       <item>τοπικά_νομισματικά</item>
       <item>τοπική_ταξινόμηση</item>
       <item>τοπικοί_αριθμοί</item>
@@ -5178,7 +5859,9 @@
       <item>τυπική_έξοδος</item>
       <item>τυπική_είσοδος</item>
       <item>τυπικό_σφάλμα</item>
+      <item>τυχ_μεγ</item>
       <item>τύπος_μιγαδικού</item>
+      <item>φαν_μον</item>
       <item>φανταστική_μονάδα</item>
       <item>φανταστική_μονάδα_πυρήνα</item>
       <item>φόρτωσε_ατομικά</item>
@@ -5187,6 +5870,11 @@
       <item>χαρ_μεγ</item>
       <item>χαρ_μπιτ</item>
       <item>χαρ_πλ</item>
+      <item>χρ_εν</item>
+      <item>χρ_εν_νημ</item>
+      <item>χρ_μον</item>
+      <item>χρ_πσκ</item>
+      <item>χτύπ_δευτ</item>
       <item>χτύποι_ανά_δευτερόλεπτο</item>
       <item>χωρίς_προσωρινή_αποθήκευση</item>
       <item>ψηφία_ακρίβειας_double</item>
@@ -5204,6 +5892,7 @@
       <item>ψηφία_σημαντικού_μέρους_εκτεταμένης_ακρίβειας</item>
       <item>όλες_οι_εξαιρέσεις_κινητής</item>
       <item>όλες_οι_τοπικές_κατηγορίες</item>
+      <item>όν_αρ_μεγ</item>
     </list>
     <contexts>
       <context name="Normal" attribute="Normal Text" lineEndContext="#stay">

@@ -48,6 +48,7 @@
 
 /* __STDC_VERSION_UCHAR_H__ — Δηλώνει την έκδοση της κεφαλίδας `<uchar.h>` που παρέχει η υλοποίηση. */
 #define έκδοση_κεφαλίδας_χαρακτήρων_γιούνικοντ __STDC_VERSION_UCHAR_H__
+#define έκδ_γιου __STDC_VERSION_UCHAR_H__
 #define έκδοση_uchar __STDC_VERSION_UCHAR_H__
 
 #endif /* ELLINIKA_C_ELLINIKA_UCHAR_H */
