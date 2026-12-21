@@ -2,7 +2,7 @@
   "schema": 1,
   "editor": "sublime",
   "generated_from": "docs/catalog.json",
-  "ellinika_c_version": "1.6.0",
+  "ellinika_c_version": "1.7.1",
   "alias_count": 3328,
   "groups": {
     "Conditional": 9,

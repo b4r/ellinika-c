@@ -1,0 +1,42 @@
+name: Full Linux validation
+
+# Optional, read-only qualification on a host with editor runtimes and GnuPG.
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    container: debian:trixie-slim
+    timeout-minutes: 45
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Install GCC, Git, GnuPG and test runtimes
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ca-certificates build-essential python3 git gnupg file \
+            vim-nox neovim nodejs
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run regression, signing and editor checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          make -j2 build
+          make test CXX=g++ | tee build/regression.log
+          grep -F 'pinned community publisher signature + signed-tree enforcement' build/regression.log
+          ./build/ellinika-c editor test all | tee build/editors.log
+          grep -E '^Vim +PASS' build/editors.log
+          grep -E '^Neovim +PASS' build/editors.log
+      - name: Compile and run translated C and C++ examples
+        run: make test-translation-examples CXX=g++
+      - name: Check platform support and reproducibility
+        run: make validate-native validate-native-python reproducible

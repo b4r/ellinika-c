@@ -48,7 +48,7 @@ for name in ['community.schema.json','community-example.json','community-manifes
     if q.is_file(): resources.append((f'docs/{name}',q.read_text(encoding='utf-8')))
 
 PROJECT_DOCS = [
-    'README.md', 'START-HERE.txt', 'PHILOSOPHY.md', 'LLM-CONTINUITY.md',
+    'README.md', 'README.el.md', 'GUIDE.md', 'START-HERE.txt', 'PHILOSOPHY.md', 'LLM-CONTINUITY.md',
     'TODO.md', 'ROADMAP.md', 'TESTING.md', 'PROGRESS.md', 'PLATFORM-STATUS.md'
 ]
 for name in PROJECT_DOCS:

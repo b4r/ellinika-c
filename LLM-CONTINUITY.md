@@ -1,6 +1,6 @@
 # Ελληνικά-C maintenance guide
 
-This guide connects the design principles in `PHILOSOPHY.md` to the implementation and test suite. Start with `README.md` for the build instructions and `PROGRESS.md` for the current inventory.
+This guide connects the design principles in `PHILOSOPHY.md` to the implementation and test suite. Start with `README.md` or `README.el.md` for binary setup, `GUIDE.md` for the build instructions and `PROGRESS.md` for the current inventory.
 
 ## Short names and GCC checks
 
@@ -90,7 +90,7 @@ The executable embeds documentation, headers, editor runtimes and project contin
 ## 4. Required project behaviors and compatibility
 
 - **Real C remains authoritative.** Ελληνικά-C should not intercept/modify compiler warnings in the emitted compiler stream. The diagnostic teaching layer follows separately; `--raw-diagnostics` suppresses it. Preserve native return codes.
-- **Predictable lexical translation.** `translate` and `explain` map known Ελληνικά-C tokens to conventional C but should not change comments, strings/character literals or arbitrary Greek identifiers. Historical pre-C99 targets have a separate deterministic ASCII-safe bridge; preserve line/source diagnostics and reject unsupported future vocabulary.
+- **Predictable lexical translation.** `translate` converts known tokens in either direction for C and C++. Preserve comments, string and character literals and unknown names. Use `--to english` or `--to greek` for mixed files. The `explain` command remains specific to C. Historical pre-C99 targets have a separate deterministic ASCII-safe bridge; preserve line/source diagnostics and reject unsupported future vocabulary.
 - **Unicode care.** Support Greek identifiers and accents correctly; diagnostic lint distinguishes potentially confusing Unicode and should not assume visually similar scripts are identical. Greek accented identifiers in aliases are data, not decoration.
 - **Language lifecycle.** Deprecated, removed, conditional and opt-in facilities must remain present in the historical reference (with honest markings) instead of being erased because C23 exists. For example `ATOMIC_VAR_INIT`: introduced in C11, deprecated in C17, removed in C23, with accurate source/status claims.
 - **Target feature honesty.** A symbol in the catalog is *not* proof that the current libc provides it. Use compile-probes and platform validation. C23 `stdbit.h` / `stdckdint.h` examples are especially host-dependent.
@@ -153,6 +153,8 @@ When changing catalog or generator source:
 7. Package using the deterministic source archiver, inspect ZIP contents for no executable binaries, no redundant source archives, and presence of `src/`, `docs/catalog.json`, `include/`, `editor/vim/`, `tools/`, `tests/`.
 
 ## 7. C++ and verification
+
+Run `make test-drivers test-translate` after changes to compiler discovery or translation. Keep explicit compiler selections ahead of adjacent GCC One launchers and system search paths. Use `make test-translation-examples CXX=g++` to exercise translations of the reference corpus. Report native and adapted C results separately.
 
 The `cpp` and `literals` sections of the catalog hold C++ and numeric spellings. Run `make test-literals` for the C bridge and numeric examples. Update `tools/cpp_vocabulary.py`, `tools/cpp_manual.py`, `tools/cpp_reference.py` and the examples together. Each standard library member needs two Greek spellings, a header, two summaries and an example ID. Include its short name with `τυπ::` in the corresponding example so the offline spelling controls can switch both parts independently. The native CLI remains C17. A C++ compiler is needed to compile C++ programs and run `make test-cpp`. See `TESTING.md` for the separate test scopes and `PLATFORM-STATUS.md` for platform evidence.
 

@@ -143,7 +143,7 @@ The tool compiles source for the platform on which that native build is running.
 
 ## Transition invariant (introduced in v0.6)
 
-`translate` is a lexical vocabulary bridge, not a second language implementation. It may replace only recognized Ελληνικά-C identifier tokens outside comments and literals. User identifiers remain unchanged. It removes the Ελληνικά-C umbrella include and infers ordinary standard headers from recognized Greek or conventional C library symbols. `explain` uses the same token scanner so teaching output and translation cannot drift apart.
+`translate` converts known identifier tokens in either direction between Greek and conventional C or C++. It preserves comments, strings and character literals. It uses the original includes plus a vocabulary header when generating Greek C and recognizes supported qualified `std::` names for C++. When converting handwritten Greek code back, it removes wrapper includes and infers standard headers. `explain` uses the C catalog and the same alias and numeric literal lookup functions. Both commands work without a compiler. Compile and test any conversion involving macros or library names that also appear as local identifiers.
 
 Major-header coverage percentages are based on explicit primary-symbol manifests. Optional/conditional library extensions must never be silently treated as mandatory when computing 100%.
 

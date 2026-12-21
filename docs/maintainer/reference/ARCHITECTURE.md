@@ -68,11 +68,18 @@ Wrapper defaults are placed before the forwarded native argv where practical, so
 last-option-wins behavior remains available to advanced users. The wrapper still owns embedded-header
 materialization, UTF-8 input handling, C-standard defaults and the optional diagnostic teaching layer.
 
+## Compiler selection
+
+`find_driver` checks the language-specific override (`CC` or `CXX`), then the executable directory, then `PATH`. `self_executable_path` uses the native executable path on Linux, Windows and macOS. A local `g++` link keeps its original invocation name so that GCC One selects C++. A missing explicit compiler produces an error.
+
 ## Translation/explanation tokenizer
 
-`translate` and `explain` share a lexical scanner that distinguishes identifiers
-from comments, strings and character literals. Known aliases map to conventional C;
-programmer-owned Greek identifiers remain untouched.
+`src/translate.inc` scans C and C++ source into token spans. It copies gaps,
+comments and literal text verbatim. It selects a direction from the vocabulary
+or an explicit `--to`, maps catalog names, and treats qualified `std::` members
+as a unit. The C scanner for `explain` and the historical bridge share its C
+alias lookups and numeric literal handling. Run `make test-translate` after
+changing token recognition, header generation or the C++ namespace wrapper.
 
 ## Historical documentation model
 

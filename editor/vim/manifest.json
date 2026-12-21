@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "generated_from": "docs/catalog.json",
-  "ellinika_c_version": "1.6.0",
+  "ellinika_c_version": "1.7.1",
   "alias_count": 3328,
   "vim_keyword_alias_count": 3137,
   "vim_regex_alias_count": 191,

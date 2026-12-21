@@ -34,6 +34,9 @@
 #define PATH_MAX 32768
 #endif
 #else
+#if defined(__APPLE__)
+#include <mach-o/dyld.h>
+#endif
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
@@ -139,6 +142,33 @@ static const char *architecture_name(void) {
     return "arm";
 #else
     return "unknown";
+#endif
+}
+
+#if defined(_WIN32)
+static bool os_file_id(const char *path,BY_HANDLE_FILE_INFORMATION *id){
+    wchar_t *wide=utf8_to_wide(path);
+    if(!wide)return false;
+    HANDLE file=CreateFileW(wide,0,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,
+                            NULL,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,NULL);
+    free(wide);
+    if(file==INVALID_HANDLE_VALUE)return false;
+    bool ok=GetFileInformationByHandle(file,id)!=0;
+    CloseHandle(file);
+    return ok;
+}
+#endif
+
+static bool same_file(const char *a,const char *b){
+    if(!strcmp(a,b))return true;
+#if defined(_WIN32)
+    BY_HANDLE_FILE_INFORMATION x,y;
+    return os_file_id(a,&x) && os_file_id(b,&y) &&
+           x.dwVolumeSerialNumber==y.dwVolumeSerialNumber &&
+           x.nFileIndexHigh==y.nFileIndexHigh && x.nFileIndexLow==y.nFileIndexLow;
+#else
+    struct stat x,y;
+    return !stat(a,&x) && !stat(b,&y) && x.st_dev==y.st_dev && x.st_ino==y.st_ino;
 #endif
 }
 
@@ -399,47 +429,98 @@ static const char *category_label(const char *key){
     return key;
 }
 
+/* The command vocabulary is ASCII and precomposed Greek. Both occupy one
+   terminal cell per code point. printf field widths would count UTF-8 bytes. */
+static void help_row(FILE *f,const char *label,const char *args){
+    int cells=0;
+    for(const unsigned char *p=(const unsigned char *)label;*p;p++)
+        if((*p&0xc0)!=0x80)cells++;
+    fprintf(f,"  %s",label);
+    if(*args)fprintf(f,"%*s%s",cells<32?32-cells:2,"",args);
+    fputc('\n',f);
+}
+
 static void usage(FILE *f){
-    fprintf(f,
-"Ελληνικά-C %s — πραγματικό ISO C με ελληνικό λεξιλόγιο\n"
-"Πλατφόρμα: %s/%s\n\n"
-"Χρήση / Usage (ελληνικές και αγγλικές μορφές = ίδια εντολή):\n"
-"  help | βοήθεια                         version | έκδοση\n"
-"  learn | μάθηση                         history | ιστορία\n"
-"  standards | πρότυπα knr|c89|c90|c95|c99|c11|c17|c23|c2y  show | δείξε ΟΝΟΜΑ\n"
-"  search | αναζήτηση ΟΡΟΣ                coverage | κάλυψη\n"
-"  coverage | κάλυψη                      features | δυνατότητες\n"
-"  portability | φορητότητα ΠΗΓΗ.c         platform | πλατφόρμα\n"
-"  progress | πρόοδος                       doctor | διάγνωση\n"
-"  lint | έλεγχος ΠΗΓΗ.c                  diagnostics | διαγνωστικά\n"
-"  compile | μεταγλώττιση ΠΗΓΗ.c|.cpp     preprocess | προεπεξεργασία\n"
-"  literals | σταθερές [NAME]             β16(0ab3), β8(52), β2(101010), δ64(1.0)\n"
-"  cpp | συνσυν [NAME]                   .cpp .cc .cxx .C  (CXX)\n"
-"  --std c++17 (default), c++20, c++23   #include <ellinika-c/ελληνικά.hpp>\n"
-"  translate | μετάφρασε ΠΗΓΗ.c           explain | εξήγησε ΠΗΓΗ.c\n"
-"  docs | τεκμηρίωση [ΚΑΤΑΛΟΓΟΣ]          project | έργο [ΚΑΤΑΛΟΓΟΣ]\n"
-"  editor | επεξεργαστής TARGET [DIR]\n\n"
-"Long options / μακρές επιλογές:\n"
-"  --output | --έξοδος                    --std | --πρότυπο\n"
-"  --raw-diagnostics | --ακατέργαστα-διαγνωστικά\n"
-"  --warnings-ok | --προειδοποιήσεις-εντάξει\n"
-"  --rules | --κανόνες                    --json | --schema | --σχήμα\n"
-"  --save | --αποθήκευση FILE             --cache | --προσωρινή-αποθήκευση\n"
-"  --cached | --από-προσωρινή-αποθήκευση\n\n"
-"docs/τεκμηρίωση: install|εγκατάσταση, list|λίστα, update|ενημέρωση,\n"
-"  verify|επαλήθευση, status|κατάσταση, rehash|επανυπολογισμός, hash|κατακερματισμός,\n"
-"  trust|εμπιστοσύνη [status|κατάσταση | pin|όρισε FINGERPRINT | clear|καθάρισε],\n"
-"  --schema|--σχήμα, manifest-schema|σχήμα-αποθετηρίου.\n"
-"platform/πλατφόρμα: kit|κιτ [ΚΑΤΑΛΟΓΟΣ], validate|επικύρωση [--json] [--output FILE] [--text FILE], --schema|--σχήμα.\n"
-"editor/επεξεργαστής: vim|nvim|kate|vscode|sublime|textmate|all [ΚΑΤΑΛΟΓΟΣ]\n"
-"  test|δοκιμή [vim|nvim|all] executes installed Vim-family runtime tests.\n\n"
-"Άλλες: categories|κατηγορίες, header|κεφαλίδα, list|λίστα, man|εγχειρίδιο,\n"
-"headers|κεφαλίδες, export|εξαγωγή, catalog|κατάλογος.\n\n"
-"compile/preprocess: άγνωστα/native arguments προωθούνται αμετάβλητα στον compiler.\n"
-"Μετά από -- όλα τα επόμενα arguments προωθούνται χωρίς ερμηνεία από Ελληνικά-C.\n"
-"Τα short flags (-o, -I, -D κ.λπ.) και compiler flags παραμένουν συμβατικά.\n"
-"Τα typo suggestions είναι μόνο προτάσεις· ποτέ δεν εκτελούνται αυτόματα.\n",
-ELLINIKA_VERSION,platform_name(),architecture_name());
+    fprintf(f,"Ελληνικά-C %s  ·  %s/%s\n"
+              "Χρήση / Usage    ellinika-c COMMAND [OPTIONS]\n",
+            ELLINIKA_VERSION,platform_name(),architecture_name());
+    static const char *const rows[][2]={
+        {"","Κώδικας / Source"},
+        {"compile | μεταγλώττιση","FILE [-o FILE] [--std STD] [-- FLAGS]"},
+        {"preprocess | προεπεξεργασία","FILE [--std STD] [-- FLAGS]"},
+        {"translate | μετάφρασε","FILE [--to greek|english] [-o FILE]"},
+        {"  --to | --προς","greek (el) / english (en)"},
+        {"  --short | --σύντομα","Greek short names / σύντομες γραφές"},
+        {"  --full | --πλήρη","Greek full names / πλήρεις γραφές"},
+        {"explain | εξήγησε","FILE.c"},
+        {"lint | έλεγχος","FILE.c [--warnings-ok]"},
+        {"portability | φορητότητα","FILE.c [--std STD]"},
+        {"","Αναφορά / Reference"},
+        {"show | δείξε","NAME"},
+        {"search | αναζήτηση","TERM"},
+        {"cpp | συνσυν","[NAME]   e.g. τυπ::έξ_κ"},
+        {"literals | σταθερές","[NAME]   β16(0ab3), β8(52), β2(101010)"},
+        {"standards | πρότυπα","STD"},
+        {"header | κεφαλίδα","HEADER"},
+        {"list | λίστα","[CATEGORY]"},
+        {"categories | κατηγορίες",""},
+        {"coverage | κάλυψη",""},
+        {"learn | μάθηση",""},
+        {"history | ιστορία",""},
+        {"","Εργαλεία / Tools"},
+        {"help | βοήθεια","-h, --help"},
+        {"version | έκδοση","--version"},
+        {"doctor | διάγνωση",""},
+        {"features | δυνατότητες","[--std STD] [--json]"},
+        {"diagnostics | διαγνωστικά",""},
+        {"progress | πρόοδος",""},
+        {"platform | πλατφόρμα","[kit DIR | validate | --schema]"},
+        {"editor | επεξεργαστής","TARGET [DIR]"},
+        {"","Εξαγωγή / Export"},
+        {"docs | τεκμηρίωση","[DIR]"},
+        {"headers | κεφαλίδες","[DIR]"},
+        {"man | εγχειρίδιο","[DIR]"},
+        {"project | έργο","[DIR]"},
+        {"export | εξαγωγή","[DIR]"},
+        {"catalog | κατάλογος","[FILE]"},
+        {"","Επιλογές / Options"},
+        {"-o, --output | --έξοδος","FILE"},
+        {"--std | --πρότυπο","STD"},
+        {"--save | --αποθήκευση","FILE"},
+        {"--rules | --κανόνες",""},
+        {"--json",""},
+        {"--schema | --σχήμα",""},
+        {"--cache | --προσωρινή-αποθήκευση",""},
+        {"--cached | --από-προσωρινή-αποθήκευση",""},
+        {"--warnings-ok | --προειδοποιήσεις-εντάξει",""},
+        {"--raw-diagnostics | --ακατέργαστα-διαγνωστικά",""},
+        {"","Πρότυπα / Standards"},
+        {"C (CC)","knr c89 c90 c95 c99 c11 c17 c23 c2y"},
+        {"C++ (CXX)","c++17 c++20 c++23   (.cpp .cc .cxx .C)"},
+        {"Default / Προεπιλογή","c17 / c++17"},
+        {"","Υποεντολές / Subcommands"},
+        {"docs","install | list | path | update | verify"},
+        {"τεκμηρίωση","εγκατάσταση | λίστα | διαδρομή | ενημέρωση"},
+        {"docs","status | rehash | hash | manifest-schema"},
+        {"τεκμηρίωση","κατάσταση | επανυπολογισμός | κατακερματισμός"},
+        {"τεκμηρίωση","επαλήθευση | σχήμα-αποθετηρίου"},
+        {"docs trust","status | pin FINGERPRINT | clear"},
+        {"τεκμηρίωση εμπιστοσύνη","κατάσταση | όρισε FINGERPRINT | καθάρισε"},
+        {"πλατφόρμα","κιτ [DIR] | επικύρωση | --σχήμα"},
+        {"platform validate","[--json] [--output FILE] [--text FILE]"},
+        {"editor","vim nvim kate vscode sublime textmate all"},
+        {"editor test | δοκιμή","[vim|nvim|all]"},
+    };
+    for(size_t i=0;i<sizeof(rows)/sizeof(*rows);i++){
+        if(*rows[i][0])help_row(f,rows[i][0],rows[i][1]);
+        else if(*rows[i][1])fprintf(f,"\n%s\n",rows[i][1]);
+    }
+    fputs("\n  translate main.cpp --to greek --short -o greek.cpp\n"
+          "  compile main.c -o main.s -- -S -O0 -fverbose-asm\n"
+          "\n  Compiler order    CC/CXX, local gcc/g++ beside ellinika-c, then PATH\n"
+          "  Μεταγλωττιστής    CC/CXX, gcc/g++ δίπλα στο ellinika-c, έπειτα PATH\n"
+          "\n  After --, compile and preprocess forward flags to the compiler.\n"
+          "  Μετά το -- οι επιλογές περνούν αυτούσιες στον μεταγλωττιστή.\n",f);
 }
 
 static int cmd_learn(void){
@@ -737,6 +818,7 @@ static int wait_exec(char *const argv[]);
 static int wait_exec_silent(char *const argv[]);
 static int wait_exec_capture_stdout(char *const argv[],char **captured,size_t *captured_size);
 static char *find_in_path(const char *name);
+static int self_executable_path(char *out,size_t cap);
 
 static char *read_whole_file(const char *path,size_t *size_out){
     FILE *f=os_fopen(path,"rb");if(!f)return NULL;if(fseek(f,0,SEEK_END)){fclose(f);return NULL;}long n=ftell(f);if(n<0||n>16*1024*1024){fclose(f);return NULL;}rewind(f);char *buf=(char*)malloc((size_t)n+1);if(!buf){fclose(f);return NULL;}size_t got=fread(buf,1,(size_t)n,f);fclose(f);if(got!=(size_t)n){free(buf);return NULL;}buf[got]='\0';if(size_out)*size_out=got;return buf;
@@ -1006,29 +1088,10 @@ static int cmd_explain_source(const char *path){
 
 static int entry_newer_than_profile(const struct Entry *e,const char *profile);
 
-static int cmd_translate_source(const char *path,const char *output){
-    size_t len=0;char *raw=read_entire_file(path,&len);if(!raw){fprintf(stderr,"Δεν διαβάζεται: %s\n",path);return 2;}
-    size_t clean_len=0;char *src=without_shim_includes(raw,len,&clean_len);free(raw);if(!src)return 2;
-    size_t *counts=(size_t*)calloc(ENTRY_COUNT,sizeof(*counts)),*first=(size_t*)calloc(ENTRY_COUNT,sizeof(*first)),*uses=(size_t*)calloc(ENTRY_COUNT,sizeof(*uses));
-    if(!counts||!first||!uses){free(src);free(counts);free(first);free(uses);return 2;}
-    scan_alias_tokens(src,clean_len,counts,first,uses,NULL,NULL);
-    FILE *out=stdout;
-    if(output&&strcmp(output,"-")){out=os_fopen(output,"wb");if(!out){fprintf(stderr,"Δεν μπορώ να γράψω %s: %s\n",output,strerror(errno));free(src);free(counts);free(first);free(uses);return 2;}}
-    fprintf(out,"/* Generated from Ελληνικά-C source by ellinika-c %s. */\n",ELLINIKA_VERSION);
-    const char *headers[128];size_t hcount=0;
-    for(size_t i=0;i<ENTRY_COUNT;i++)if(uses[i]&&ENTRIES[i].header[0]){
-        const char *h=ENTRIES[i].header;bool seen=false;for(size_t j=0;j<hcount;j++)if(!strcmp(headers[j],h)){seen=true;break;}
-        if(!seen&&hcount<sizeof(headers)/sizeof(headers[0]))headers[hcount++]=h;
-    }
-    for(size_t i=0;i<hcount;i++)fprintf(out,"#include <%s>\n",headers[i]);
-    if(hcount)fputc('\n',out);
-    scan_alias_tokens(src,clean_len,counts,first,NULL,out,NULL);
-    if(out!=stdout){if(fclose(out)){fprintf(stderr,"Σφάλμα εγγραφής %s\n",output);free(src);free(counts);free(first);free(uses);return 2;}printf("Translated conventional C source: %s\n",output);}
-    free(src);free(counts);free(first);free(uses);return 0;
-}
-
-
+static bool cpp_source(const char *src);
 static int token_has_nonascii(const char *p,size_t n){for(size_t i=0;i<n;i++)if((unsigned char)p[i]>=0x80)return 1;return 0;}
+#include "translate.inc"
+
 static void write_ascii_identifier(FILE *out,const char *p,size_t n){
     static const char hex[]="0123456789abcdef";fputs("ellc_u_",out);
     for(size_t i=0;i<n;i++){unsigned char c=(unsigned char)p[i];fputc(hex[c>>4],out);fputc(hex[c&15],out);}
@@ -1089,34 +1152,53 @@ static int build_historical_bridge_source(const char *path,const char *profile,c
 }
 
 #if defined(_WIN32)
+static bool executable_file(const char *path){
+    wchar_t *wide=utf8_to_wide(path);
+    if(!wide)return false;
+    DWORD attrs=GetFileAttributesW(wide);
+    free(wide);
+    return attrs!=INVALID_FILE_ATTRIBUTES && !(attrs&FILE_ATTRIBUTE_DIRECTORY);
+}
 static char *find_in_path(const char *name){
     wchar_t *wn=utf8_to_wide(name);if(!wn)return NULL;
     if(wcschr(wn,L'\\')||wcschr(wn,L'/')||(wcslen(wn)>1&&wn[1]==L':')){
-        free(wn);return os_access(name,0)==0?xstrdup(name):NULL;
+        free(wn);return executable_file(name)?xstrdup(name):NULL;
     }
-    DWORD need=SearchPathW(NULL,wn,NULL,0,NULL,NULL);
+    /* Search only configured directories, never an implicit current folder. */
+    const wchar_t *path=_wgetenv(L"PATH");
+    if(!path || !*path){free(wn);return NULL;}
+    DWORD need=SearchPathW(path,wn,NULL,0,NULL,NULL);
     wchar_t *buf=NULL;
-    if(!need){need=SearchPathW(NULL,wn,L".exe",0,NULL,NULL);}
+    if(!need){need=SearchPathW(path,wn,L".exe",0,NULL,NULL);}
     if(need){
         buf=(wchar_t*)malloc(((size_t)need+2)*sizeof(*buf));
         if(buf){
-            DWORD got=SearchPathW(NULL,wn,NULL,need+1,buf,NULL);
-            if(!got) got=SearchPathW(NULL,wn,L".exe",need+1,buf,NULL);
+            DWORD got=SearchPathW(path,wn,NULL,need+1,buf,NULL);
+            if(!got) got=SearchPathW(path,wn,L".exe",need+1,buf,NULL);
             if(!got){free(buf);buf=NULL;}
         }
     }
-    free(wn);if(!buf)return NULL;char *out=wide_to_utf8(buf);free(buf);return out;
+    free(wn);if(!buf)return NULL;
+    char *out=wide_to_utf8(buf);
+    free(buf);
+    if(out && !executable_file(out)){free(out);return NULL;}
+    return out;
 }
 #else
+static bool executable_file(const char *path){
+    struct stat st;
+    return stat(path,&st)==0 && S_ISREG(st.st_mode) && os_access(path,X_OK)==0;
+}
 static char *find_in_path(const char *name){
-    if(strchr(name,'/')) return os_access(name,X_OK)==0?xstrdup(name):NULL;
+    if(strchr(name,'/'))return executable_file(name)?xstrdup(name):NULL;
     const char *path=getenv("PATH");if(!path)path="/usr/bin:/bin";
+    if(!*path)return NULL;
     size_t n=strlen(path);char *copy=(char*)malloc(n+1);if(!copy)return NULL;memcpy(copy,path,n+1);
     char *cur=copy;
     while(cur){
         char *sep=strchr(cur,':');if(sep)*sep='\0';
         const char *dir=*cur?cur:".";char p[PATH_MAX];
-        if(snprintf(p,sizeof(p),"%s/%s",dir,name)<(int)sizeof(p)&&os_access(p,X_OK)==0){free(copy);return xstrdup(p);}
+        if(snprintf(p,sizeof(p),"%s/%s",dir,name)<(int)sizeof(p)&&executable_file(p)){free(copy);return xstrdup(p);}
         if(!sep) break;
         cur=sep+1;
     }
@@ -1153,14 +1235,33 @@ static bool cpp_profile(const char *s){
     return !strcmp(s,"c++17") || !strcmp(s,"c++20") || !strcmp(s,"c++23");
 }
 
+/* GCC One dispatches on the name it is run under. Resolve our own
+   executable, never the g++ link, and do not implicitly search the caller's
+   working directory. Explicit CC and CXX selections always take priority. */
+static char *companion_driver(bool cpp){
+    char self[PATH_MAX],dir[PATH_MAX],candidate[PATH_MAX];
+    if(self_executable_path(self,sizeof(self)) || parent_dir(self,dir,sizeof(dir)))return NULL;
+#if defined(_WIN32)
+    const char *name=cpp?"g++.exe":"gcc.exe";
+#else
+    if(self[0]!='/')return NULL;
+    const char *name=cpp?"g++":"gcc";
+#endif
+    if(path_join(candidate,sizeof(candidate),dir,name) || !executable_file(candidate) ||
+       same_file(self,candidate))return NULL;
+    return xstrdup(candidate);
+}
+
 static struct Compiler find_driver(bool cpp){
     struct Compiler out={NULL,COMPILER_GNUISH};
     const char *configured=getenv(cpp?"CXX":"CC");
     if(configured && *configured){
         out.path=find_in_path(configured);
-        if(out.path){out.kind=compiler_kind(out.path);return out;}
-        if(cpp)return out;
+        if(out.path)out.kind=compiler_kind(out.path);
+        return out;
     }
+    out.path=companion_driver(cpp);
+    if(out.path)return out;
 #if defined(_WIN32)
     const char *c_names[]={"cc.exe","gcc.exe","clang.exe","cl.exe","clang-cl.exe",NULL};
     const char *cpp_names[]={"g++.exe","clang++.exe","cl.exe","clang-cl.exe",NULL};
@@ -1583,6 +1684,11 @@ static int cmd_compile(const char *src,const char *output,bool preprocess,const 
     if(cpp)raw_diagnostics=true;
     struct Compiler cc=find_driver(cpp);
     if(!cc.path){
+        const char *key=cpp?"CXX":"CC",*value=getenv(key);
+        if(value && *value){
+            fprintf(stderr,"%s=%s: δεν βρέθηκε εκτελέσιμο / compiler not found or not executable\n",key,value);
+            return 2;
+        }
         if(cpp){
             fprintf(stderr,"Δεν βρέθηκε μεταγλωττιστής C++ / C++ compiler unavailable. Set CXX to a C++ driver (g++, clang++ or cl).\n");
             return 2;
@@ -1663,6 +1769,11 @@ static int cmd_doctor(void){
     printf("%s   native C compiler  %s%s\n",cc.path?"OK":"FAIL",cc.path?cc.path:"MISSING",cc.path?(cc.kind==COMPILER_MSVC?" [MSVC-style]":" [GCC/Clang-style]"):"");
     struct Compiler cxx=find_driver(true);
     printf("INFO optional C++       %s\n",cxx.path?cxx.path:"unavailable (set CXX)");
+    const char *configured_c=getenv("CC"),*configured_cpp=getenv("CXX");
+    if(!cc.path && configured_c && *configured_c)
+        printf("FAIL CC=%s is missing or not executable\n",configured_c);
+    if(!cxx.path && configured_cpp && *configured_cpp)
+        printf("INFO CXX=%s is missing or not executable\n",configured_cpp);
     free(cxx.path);
     printf("OK   HTML generator     embedded (%d pages/assets)\n",HTML_RESOURCE_COUNT);
     printf("OK   man generator      embedded\n");
@@ -1698,7 +1809,7 @@ static int app_main(int argc,char **argv){
         return cmd_cpp(argc>2?argv[2]:NULL);
     }
     if(argc>2 && cpp_source(argv[2]) &&
-       (!strcmp(cmd,"translate") || !strcmp(cmd,"explain") || !strcmp(cmd,"lint") || !strcmp(cmd,"portability"))){
+       (!strcmp(cmd,"explain") || !strcmp(cmd,"lint") || !strcmp(cmd,"portability"))){
         fprintf(stderr,"%s: μόνο για C / C only. For C++ use preprocess or compile.\n",cmd);
         return 2;
     }
@@ -1761,10 +1872,7 @@ static int app_main(int argc,char **argv){
     if(!strcmp(cmd,"export"))return cmd_export(argc>=3?argv[2]:"./ellinika-c-export");
     if(!strcmp(cmd,"catalog"))return cmd_catalog(argc>=3?argv[2]:"-");
     if(!strcmp(cmd,"explain")){if(argc<3){fprintf(stderr,"explain/εξήγησε: χρειάζεται ΠΗΓΗ.c\n");return 2;}return cmd_explain_source(argv[2]);}
-    if(!strcmp(cmd,"translate")){
-        if(argc<3){fprintf(stderr,"translate/μετάφρασε: χρειάζεται ΠΗΓΗ.c\n");return 2;}
-        const char *out=NULL;for(int i=3;i<argc;i++){const char *v=NULL;if(!strcmp(argv[i],"-o")&&i+1<argc)out=argv[++i];else if(longopt_is(argv[i],"output","έξοδος")&&!strchr(argv[i],'=')&&i+1<argc)out=argv[++i];else if((v=longopt_inline_value(argv[i],"output","έξοδος")))out=v;else{fprintf(stderr,"translate: άγνωστη επιλογή: %s\n",argv[i]);return 2;}}return cmd_translate_source(argv[2],out);
-    }
+    if(!strcmp(cmd,"translate"))return cmd_translate(argc,argv);
     if(!strcmp(cmd,"compile")){
         if(argc<3){fprintf(stderr,"compile/μεταγλώττιση: χρειάζεται ΠΗΓΗ.c ή ΠΗΓΗ.cpp\n");return 2;}
         const char *out=NULL,*std=NULL;bool raw_diagnostics=false,pass_all=false;

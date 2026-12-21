@@ -100,9 +100,9 @@ def render(data, lang, t, section, paragraph, block, output_block, token):
                         output_block(expected, lang))
     body += '<p><a href="numbers.html">' + t('Numeric literals in C and C++', 'Αριθμητικές σταθερές σε C και C++') + '</a></p>'
     body += section('tools', t('Look up a name', 'Αναζήτηση ονόματος'),
-        block('ellinika-c cpp τυπ::διάνυσμα\nellinika-c preprocess hello.cpp') +
-        paragraph(t('Run `ellinika-c cpp` to list all names. Preprocessing expands macros and standard headers. The `translate`, `explain`, `lint`, `features` and `portability` commands cover C only. C++ diagnostics come from the selected compiler.',
-                    'Η εντολή `ellinika-c cpp` εμφανίζει όλα τα ονόματα. Η προεπεξεργασία αναπτύσσει τις μακροεντολές και τις τυπικές κεφαλίδες. Οι εντολές `translate`, `explain`, `lint`, `features` και `portability` αφορούν μόνο τη C. Τα διαγνωστικά της C++ προέρχονται από τον επιλεγμένο μεταγλωττιστή.')))
+        block('ellinika-c cpp τυπ::διάνυσμα\nellinika-c translate hello.cpp --to english -o plain.cpp\nellinika-c translate plain.cpp --to greek --short -o short.cpp\nellinika-c preprocess hello.cpp') +
+        paragraph(t('Run `ellinika-c cpp` to list all names. Preprocessing expands macros and standard headers. Use `translate` in either direction. For example, `std::cout` becomes `τυπική_βιβλιοθήκη::ροή_εξόδου` or `τυπ::έξ_κ`. The `explain`, `lint`, `features` and `portability` commands cover C only. C++ diagnostics come from the selected compiler.',
+                    'Η εντολή `ellinika-c cpp` εμφανίζει όλα τα ονόματα. Η προεπεξεργασία αναπτύσσει τις μακροεντολές και τις τυπικές κεφαλίδες. Με την εντολή `translate` μεταφράζεις και προς τις δύο κατευθύνσεις. Για παράδειγμα, το `std::cout` γίνεται `τυπική_βιβλιοθήκη::ροή_εξόδου` ή `τυπ::έξ_κ`. Οι εντολές `explain`, `lint`, `features` και `portability` αφορούν μόνο τη C. Τα διαγνωστικά της C++ προέρχονται από τον επιλεγμένο μεταγλωττιστή.')))
     for key, title, group in [
         ('shared', t('Names shared with C', 'Κοινά ονόματα με τη C'), rows[:len(data['cpp']['shared'])]),
         ('keywords', t('C++ keywords and specifiers', 'Λέξεις κλειδιά και προσδιοριστές της C++'), [e for e in data['cpp']['entries'] if not e.get('header')]),

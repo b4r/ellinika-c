@@ -1,7 +1,11 @@
 Ελληνικά-C — source and documentation
 =====================================
 
-From this directory on Linux run
+Using a downloaded binary? Start with README.md or README.el.md for
+Linux, Windows and macOS. GUIDE.md covers GCC One, the Apple SDK, C++,
+assembly output and release commands.
+
+To build from this source directory on Linux, run
 
     make
     ./build/ellinika-c show εμφάνισε
@@ -27,7 +31,15 @@ For Greek numeric spellings run ./build/ellinika-c literals and open
 docs/site/en/numbers.html or docs/site/el/numbers.html.
 
 The vector example prints 12. Read docs/site/en/cpp.html or docs/site/el/cpp.html.
-Use CC to select a C compiler and CXX to select a C++ compiler.
+Set CC or CXX to select a compiler. Otherwise the CLI checks for gcc or g++
+beside its own executable, then searches PATH. On Windows use the .exe suffix.
+
+To translate the vector example, run
+
+    ./build/ellinika-c translate examples/cpp-vector.cpp --to english -o build/plain.cpp
+    ./build/ellinika-c translate build/plain.cpp --short -o build/short.cpp
+    ./build/ellinika-c translate build/short.cpp --full -o build/full.cpp
+    make test-translate test-drivers
 
 Read README.md and PROGRESS.md first. See TESTING.md for reproducibility,
 optional dependencies and test scope. The current open items are in TODO.md.

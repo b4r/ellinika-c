@@ -47,8 +47,18 @@ static int self_executable_path(char *out,size_t cap){
     wchar_t wbuf[32768];DWORD n=GetModuleFileNameW(NULL,wbuf,(DWORD)(sizeof(wbuf)/sizeof(wbuf[0])));
     if(!n||n>=sizeof(wbuf)/sizeof(wbuf[0]))return -1;
     char *u8=wide_to_utf8(wbuf);if(!u8)return -1;size_t m=strlen(u8);if(m>=cap){free(u8);return -1;}memcpy(out,u8,m+1);free(u8);return 0;
+#elif defined(__APPLE__)
+    char raw[PATH_MAX],resolved[PATH_MAX];
+    uint32_t size=(uint32_t)sizeof(raw);
+    if(!_NSGetExecutablePath(raw,&size) && realpath(raw,resolved)){
+        size_t len=strlen(resolved);
+        if(len>=cap)return -1;
+        memcpy(out,resolved,len+1);
+        return 0;
+    }
 #elif defined(__linux__)
-    ssize_t n=readlink("/proc/self/exe",out,cap-1);if(n>0&&(size_t)n<cap){out[n]='\0';return 0;}
+    ssize_t n=readlink("/proc/self/exe",out,cap);
+    if(n>0 && (size_t)n<cap){out[n]='\0';return 0;}
 #endif
     if(g_program_argv0&&*g_program_argv0){
         if(strchr(g_program_argv0,'/')||strchr(g_program_argv0,'\\')){

@@ -1,4 +1,4 @@
-Ελληνικά-C 1.6.0 — σύντομος οδηγός μάθησης
+Ελληνικά-C 1.7.1 — σύντομος οδηγός μάθησης
 
 ΣΚΟΠΟΣ
   Το Ελληνικά-C είναι πραγματικό ISO C με ελληνικά λεξιλογικά aliases.
@@ -54,7 +54,8 @@
   ellinika-c portability πρόγραμμα.c --std c17
   ellinika-c lint πρόγραμμα.c
   ellinika-c explain πρόγραμμα.c
-  ellinika-c translate πρόγραμμα.c -o program.c
+  ellinika-c translate πρόγραμμα.c --to english -o program.c
+  ellinika-c translate program.cpp --to greek --short -o ελληνικά.cpp
   ellinika-c project ./project-state
   ellinika-c docs ./reference
   ellinika-c docs trust status

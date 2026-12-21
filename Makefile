@@ -28,13 +28,13 @@ MAC_CC ?= clang
 LINUX_CC ?= cc
 MUSL_CC ?= musl-gcc
 EXAMPLE_SOURCES := $(wildcard examples/*.c examples/*.cpp)
-PROJECT_DOCS := README.md START-HERE.txt PHILOSOPHY.md LLM-CONTINUITY.md TODO.md \
+PROJECT_DOCS := README.md README.el.md GUIDE.md START-HERE.txt PHILOSOPHY.md LLM-CONTINUITY.md TODO.md \
                 ROADMAP.md PROGRESS.md TESTING.md PLATFORM-STATUS.md \
                 $(wildcard docs/maintainer/reference/*) \
                 docs/maintainer/history/CHANGELOG.md \
                 docs/DESIGN.md docs/SOURCES.md docs/SOURCES.el.md
 
-.PHONY: all build resources docs test test-cpp test-literals clean install uninstall release unicode-tables \
+.PHONY: all build resources docs test test-cpp test-literals test-translate test-drivers test-translation-examples clean install uninstall release unicode-tables \
         linux-static linux-musl windows-x86_64 macos-native portability-info platform-preflight validate-native validate-native-python vim-support editor-support \
         reproducible release-check source-archive version check-version
 all: build
@@ -103,7 +103,7 @@ src/generated.inc: tools/literals.py tools/number_manual.py tools/cpp_manual.py 
 
 build: $(BIN)
 
-$(BIN): src/ellinika_c.c src/lint.inc src/diagnostics.inc src/platform_validate.inc src/community.inc src/sha256.inc src/unicode_tables.inc src/generated.inc
+$(BIN): src/ellinika_c.c src/translate.inc src/lint.inc src/diagnostics.inc src/platform_validate.inc src/community.inc src/sha256.inc src/unicode_tables.inc src/generated.inc
 	mkdir -p build
 	$(CC) -std=c17 $(CFLAGS) -Wno-overlength-strings -DELLINIKA_BUILD_STATIC=$(if $(filter macos,$(HOST_OS)),0,1) src/ellinika_c.c $(HOST_LDFLAGS) -o $(BIN)
 
@@ -152,7 +152,21 @@ test-literals: $(BIN)
 test-cpp: $(BIN)
 	$(PYTHON) tests/cpp.py $(BIN)
 
+test-drivers: $(BIN)
+	$(PYTHON) tests/drivers.py $(BIN)
+
+test-translation-examples: $(BIN)
+	gcc -std=c23 -Wall -Wextra -Wpedantic -Werror tests/gcc-labs/check.c -lm -o build/gcc-lab-controls
+	./build/gcc-lab-controls
+	$(PYTHON) docs/learning-labs/test.py --compilers gcc --gcc-adapters --translate-with $(BIN) --output build/gcc-translations.json
+	$(PYTHON) tests/cpp.py $(BIN) --translations
+
+test-translate: $(BIN)
+	$(PYTHON) tests/translate.py $(BIN)
+
 test: $(BIN)
+	$(PYTHON) tests/drivers.py $(BIN)
+	$(PYTHON) tests/translate.py $(BIN) --optional
 	$(PYTHON) tests/version.py
 	$(PYTHON) tests/release.py --optional
 	$(PYTHON) tests/cpp.py $(BIN) --optional

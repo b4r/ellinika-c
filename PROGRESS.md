@@ -1,6 +1,6 @@
 # Ελληνικά-C documentation and Linux validation
 
-The published baseline is 1.0.0. Run `make version` for the current source
+Run `make version` for the current source
 version or `ellinika-c --version` for an installed executable. The last
 published tag and a working tree can differ. The current manual contains
 1,593 entries in each language, 1,543 full Greek names, 1,527 short forms, 258 compatibility aliases and 50 reference-only entries.
@@ -8,6 +8,8 @@ published tag and a working tree can differ. The current manual contains
 | Material | Scope |
 |---|---|
 | C++ starter guide | 188 mappings with 355 macro spellings, two namespace forms, nine introductory pairs and 31 worked pairs for 110 library names. C++ counts are separate from the C reference. |
+| Compiler discovery | `CC` and `CXX` take precedence, followed by GCC One next to the executable and then the system search path. |
+| Source translation | Both directions for C and C++. Full and short Greek spellings can also be selected for existing Greek code. The optional full example check generates three new variants per pair. |
 | Reference | 844 C declarations or generic and macro synopses, including 68 callable macro entries tracked in addition to the original 776 interfaces |
 | Numeric literals | Six helpers with full and short names. The integer helpers work in both languages. C decimal support depends on the compiler. |
 | Practice | 1,558 paired reference programs, 31 paired header programs and 16 paired introductory lessons |

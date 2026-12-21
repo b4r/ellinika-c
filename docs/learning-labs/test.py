@@ -78,7 +78,7 @@ ADAPTERS = {
 }
 
 
-def check(compiler, name, spec, with_adapters=False, shorts=False):
+def check(compiler, name, spec, with_adapters=False, shorts=False, translator=None):
     standard, reason = select_standard(compiler, spec)
     adapter = None
     if standard is None:
@@ -94,6 +94,10 @@ def check(compiler, name, spec, with_adapters=False, shorts=False):
     variants = ['c','el']
     if shorts and spec.get('short'):
         variants.append('short')
+    translations = {'to-english': ('el', '--to', 'english'),
+                    'to-greek': ('c', '--full'), 'to-short': ('c', '--short')}
+    if translator:
+        variants.extend(translations)
     for flavour in variants:
         source = LABS / f'{name}-{flavour}.c'
         with TemporaryDirectory() as tmp:
@@ -107,6 +111,14 @@ def check(compiler, name, spec, with_adapters=False, shorts=False):
             if flavour=='short':
                 source = work / (name+'-short.c')
                 source.write_text(abbreviated(spec['code'], spec['full'], spec['short']),encoding='utf-8')
+            if flavour in translations:
+                origin, *flags = translations[flavour]
+                source = work / f'{name}-{flavour}.c'
+                subprocess.run([translator, 'translate', LABS / f'{name}-{origin}.c',
+                                *flags, '-o', source], check=True, timeout=30)
+                translated = source.read_text(encoding='utf-8')
+                if ('ellinika-c/' in translated) != (origin == 'c'):
+                    raise RuntimeError(f'{source}: unexpected headers for {flavour}')
             exe = work / 'program' 
             cmd = [compiler, '-std='+standard, '-O1', '-Wall', '-Wextra', '-Wpedantic',
                    '-Werror', *extra, '-I'+str(ROOT/'include'), str(source), '-lm', '-pthread',
@@ -129,12 +141,14 @@ def check(compiler, name, spec, with_adapters=False, shorts=False):
         raise RuntimeError(f'Paired output mismatch for {compiler}: {name}: {outputs}')
     return dict(compiler=compiler, standard=standard, name=name, paired=True,
                 adapter=adapter, native_probe_error=reason, short_checked='short' in variants,
+                translations_checked=len(translations) if translator else 0,
                 expected_checked='expected' in spec, output=outputs['c'][0].decode(errors='replace'))
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--compilers', nargs='+', default=['gcc'])
+    parser.add_argument('--translate-with', type=Path, help='also compile and run translations of both sources')
     parser.add_argument('--shorts', action='store_true', help='also run the abbreviated Greek versions')
     parser.add_argument('--gcc-adapters', action='store_true',
                         help='test unsupported examples using separate test-only GCC adapters')
@@ -144,6 +158,7 @@ def main():
     args = parser.parse_args()
     if args.gcc_adapters and args.compilers != ['gcc']:
         parser.error('--gcc-adapters uses the gcc driver only')
+    translator = args.translate_with.resolve() if args.translate_with else None
     specs = examples()
     skipped, results = [], []
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
@@ -151,7 +166,7 @@ def main():
             if not shutil.which(compiler):
                 skipped.append(f'{compiler} not available')
                 continue
-            jobs = [pool.submit(check, compiler, k, specs[k], args.gcc_adapters, args.shorts) for k in sorted(specs)]
+            jobs = [pool.submit(check, compiler, k, specs[k], args.gcc_adapters, args.shorts, translator) for k in sorted(specs)]
             for job in jobs:
                 value = job.result()
                 (skipped if isinstance(value, str) else results).append(value)
@@ -159,11 +174,14 @@ def main():
         raise SystemExit('No examples executed. No validation claim.')
     adapted = sum(bool(x['adapter']) for x in results)
     short_runs = sum(x['short_checked'] for x in results)
+    translations = sum(x['translations_checked'] for x in results)
     status = 'PASS_WITH_SKIPS' if skipped else 'PASS_WITH_ADAPTERS' if adapted else 'PASS'
     summary = dict(status=status, source_pairs=len(specs), paired_checks=len(results),
                    native_pairs=len(results)-adapted, adapter_pairs=adapted,
                    shorthand_runs=short_runs,
-                   program_compilations=2*len(results)+short_runs,
+                   program_compilations=2*len(results)+short_runs+translations,
+                   translation_runs=translations,
+                   translation_output_checks=sum(x['translations_checked'] for x in results if x['expected_checked']),
                    shorthand_output_checks=sum(x['short_checked'] and x['expected_checked'] for x in results),
                    expected_output_checks=2*sum(x['expected_checked'] for x in results),
                    skipped=skipped, compilers=args.compilers)

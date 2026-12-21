@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.7.1 — Compiler lookup and translation fixes
+
+- Find GCC One beside the running CLI even when invoked from another folder. Honor `CC` and `CXX` first and report an invalid explicit selection. Fall back to the system search path when no override or companion is available.
+- Apply `--short` and `--full` to existing Greek names in C and C++, including namespace prefixes, legacy aliases and literal helpers.
+- Restore native header imports in place when translating C wrapper includes. Preserve conditional branches, comments and continued include lines.
+- Add compiler discovery tests, a full translation check for the reference examples, and a manual Linux validation workflow that exercises editor runtimes and community signatures.
+
+## 1.7.0 — Translate C and C++ in both directions
+
+- Added conventional C and C++ to Greek translation, including qualified `std::` names and optional `--short` spellings. Greek source still translates to conventional code. Use `--to greek` or `--to english` for mixed files.
+- Added a vocabulary header for translated C files that retains the original include choices. Translation leaves comments and strings intact and refuses to overwrite the input.
+- Aligned the bilingual help, removed the duplicate coverage entry and added compiler selection, translation and C++20 examples to both quick starts.
+- Added `make test-translate` and release-binary checks for translated C and C++ programs.
+
 ## 1.6.0 — Release helpers and C++ examples
 
 - Added `make help` and a short command guide after a default build. `make bump` previews versions. Explicit bumps update the catalog and regenerate resources.

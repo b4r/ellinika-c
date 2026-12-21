@@ -580,10 +580,16 @@ int main(void) {
         p(t('Compare the translation with the C version and look up printf.',
             'Σύγκρινε τη μετάφραση με την έκδοση σε C και αναζήτησε τη συνάρτηση printf.'))+
         block('./build/ellinika-c translate hello.c\n./build/ellinika-c show printf'))
+    tools += section('translate',t('Translate C and C++','Μετάφραση C και C++'),
+        p(t('Try both directions with the first lesson. Use --to english for conventional source or --to greek for full Greek names. Use --short or --full to change the spelling of existing Greek names too. Omit -o to preview the result.',
+            'Δοκίμασε και τις δύο κατευθύνσεις με το πρώτο μάθημα. Χρησιμοποίησε --to english για συμβατικό κώδικα ή --to greek για πλήρη ελληνικά ονόματα. Με --short ή --full αλλάζεις και τα υπάρχοντα ελληνικά ονόματα. Παράλειψε το -o για προεπισκόπηση.'))+
+        block('./build/ellinika-c translate hello.c --to english -o plain.c\n./build/ellinika-c translate plain.c --to greek --short -o short.c\n./build/ellinika-c compile short.c -o short\n./short')+
+        p(t('Without a direction, Greek vocabulary or an Ελληνικά-C header selects English output. Otherwise the output is Greek. Use a .cpp file for C++. The translator replaces known tokens and preserves strings and comments. Check macros and local names that match library names, then compile and test the result.',
+            'Η αυτόματη επιλογή παράγει συμβατικό κώδικα όταν εντοπίζει ελληνικό λεξιλόγιο ή κεφαλίδα του Ελληνικά-C. Διαφορετικά παράγει ελληνικά ονόματα. Για C++ χρησιμοποίησε αρχείο .cpp. Η μετάφραση διατηρεί τις συμβολοσειρές και τα σχόλια. Έλεγξε τις μακροεντολές και τα τοπικά ονόματα που συμπίπτουν με ονόματα της βιβλιοθήκης. Μετά μεταγλώττισε και δοκίμασε το αποτέλεσμα.')))
     tools += section('cpp',t('Optional C++ compiler','Προαιρετικός μεταγλωττιστής C++'),
-        p(t('Install a C++17 compiler and its standard library to run the C++ examples. Set CXX to select the compiler.',
-            'Για τα παραδείγματα της C++ εγκατάστησε μεταγλωττιστή C++17 και την τυπική βιβλιοθήκη του. Επίλεξε μεταγλωττιστή με τη μεταβλητή CXX.'))+
-        block('CXX=g++ ./build/ellinika-c compile examples/cpp-vector.cpp -o build/vector\n./build/vector\nmake test-cpp')+
+        p(t('Install a C++17 compiler and its standard library to run the C++ examples. Set CXX to choose the compiler. Otherwise the CLI checks for g++ beside the executable and then searches PATH.',
+            'Για τα παραδείγματα της C++ εγκατάστησε μεταγλωττιστή C++17 και την τυπική βιβλιοθήκη του. Επίλεξε μεταγλωττιστή με τη μεταβλητή CXX. Αλλιώς το πρόγραμμα ψάχνει πρώτα για g++ δίπλα στο εκτελέσιμο και μετά στο PATH.'))+
+        block('CXX=g++ ./build/ellinika-c compile examples/cpp-vector.cpp --std c++20 -o build/vector\n./build/vector\nmake test-cpp')+
         '<p>'+link('cpp.html',t('Getting started with C++','Πρώτα βήματα στη C++'))+'</p>')
     tools += section('docs',t('Offline reference','Εγχειρίδιο εκτός σύνδεσης'),
         p(t('The executable includes both editions. Export them together and choose a language on the opening page.',

@@ -26,6 +26,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Test release commands and Git reminders in a temporary repository
+        run: make test-version
       - id: catalog
         shell: bash
         run: |
@@ -102,6 +104,10 @@ jobs:
             make build CC="$CC"
           fi
           python3 tools/ci_binary.py "$TARGET_OS" "$TARGET_ARCH"
+
+      - name: Test C and C++ translation, compiler modes and numeric literals
+        if: matrix.os == 'linux'
+        run: make test-cpp test-literals test-translate test-drivers CXX=g++
 
       - name: Compile and check Windows binary
         if: runner.os == 'Windows'

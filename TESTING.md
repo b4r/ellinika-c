@@ -6,6 +6,16 @@ Tests protect **intended current behavior**. When the standard-facing definition
 or intended project behavior changes deliberately, update implementation, tests,
 documentation and changelog/decisions together.
 
+## Source translation
+
+Run `make test-translate` for the bilingual help, explicit and automatic directions, C and C++ round trips, namespace spellings, protected text, include handling and file safety. The test compiles the original and the translated programs and compares their output. The full suite can skip C++ compilation when there is no C++ compiler. Release builds also exercise both directions with the packaged executable outside the checkout.
+
+### Compiler discovery and full example checks
+
+- `make test-drivers` runs the CLI from a different directory and checks local compiler names, overrides, missing executables and `PATH` lookup. On Linux it uses real GCC and G++ through links. Testing the standalone GCC One distribution itself requires its downloaded launcher.
+- `make test-translation-examples CXX=g++` builds the original C and Greek programs, translates Greek to C and generates both full and short Greek variants from the C original. It compares stdout, stderr and exit status using the lab inputs. See `build/gcc-translations.json` for counts, feature probes and test-only adapters. The same target checks all C++ examples in the manual with the selected C++ driver.
+- On GitHub, choose **Actions → Full Linux validation → Run workflow** to run the Debian checks, including a temporary signing fixture, installed Vim and Neovim, translation examples and reproducible builds. The workflow has read-only repository access. It runs separately from release publishing.
+
 ## Release helpers
 
 `make test-version` uses a temporary repository with a private Git configuration. It checks read-only previews, all three numeric increments, prerelease ordering, invalid requests, staged versus unstaged versions, annotated and lightweight tags and preservation of existing hooks. The test only installs hooks in that temporary repository. The build checks the actual CLI, guides, manuals and editor package versions through `tests/version.py`.

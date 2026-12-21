@@ -76,13 +76,26 @@ def reference_programs(lang, catalog, members):
     return programs
 
 
+def example_variants(greek, plain):
+    yield greek
+    yield plain
+    if '--translations' not in sys.argv:
+        return
+    original = work/'original.cpp'
+    for source, flags in [(greek, ('--to', 'english')), (plain, ('--full',)), (plain, ('--short',))]:
+        original.write_text(source, encoding='utf-8')
+        generated = run(binary, 'translate', original, *flags)
+        assert ('ellinika-c/' in generated) == (source == plain)
+        yield generated
+
+
 with tempfile.TemporaryDirectory() as tmp:
     work = Path(tmp)
     run(binary, 'docs', 'manual')
     programs = list(examples('en'))
     assert programs == list(examples('el'))
     for greek, plain, expected in programs:
-        for code in (greek, plain):
+        for code in example_variants(greek, plain):
             (work/'example.cpp').write_text(code, encoding='utf-8')
             run(binary, 'compile', 'example.cpp', '-o', exe)
             assert run(work/exe) == expected
@@ -140,7 +153,7 @@ int main() {
     assert library == reference_programs('el', catalog, members)
     for key, pair in library.items():
         meta = catalog['cpp']['examples'][key]
-        for code in pair:
+        for code in example_variants(*pair):
             (work/'example.cpp').write_text(code, encoding='utf-8')
             run(binary, 'compile', 'example.cpp', '-o', exe)
             assert run(work/exe, stdin=meta['stdin'], stderr=meta.get('stderr', '')) == meta['expected'], key
@@ -159,7 +172,7 @@ int main() {
         (work/file).write_text(source, encoding='utf-8')
         expanded = run(binary, 'preprocess', file)
         assert not expanded.startswith('+') and 'int main()' in expanded
-    for cmd in ('explain', 'lint', 'translate', 'portability'):
+    for cmd in ('explain', 'lint', 'portability'):
         assert 'C only' in run(binary, cmd, file, fail=True)
     for std in ('c17', 'c++11', 'c++26'):
         assert 'C++' in run(binary, 'compile', file, '--std', std, fail=True)
@@ -186,3 +199,5 @@ int main() {
         run(binary, 'compile', 'sample.cpp', '--', '-Werror', '-Wall')
         run(work/('sample.exe' if os.name == 'nt' else 'sample'))
     print(f'PASS  C++ compiler, profiles, exported headers, {len(names)} macro spellings, {len(members)} namespace members and {len(programs)+len(library)} bilingual example pairs')
+    if '--translations' in sys.argv:
+        print(f'PASS  {3*(len(programs)+len(library))} generated C++ programs, both translation directions')

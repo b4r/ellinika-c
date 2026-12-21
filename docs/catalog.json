@@ -1,7 +1,7 @@
 {
   "project": {
     "name": "Ελληνικά-C",
-    "version": "1.6.0",
+    "version": "1.7.1",
     "description_el": "Ελληνικά ονόματα για την ISO C και βασικό λεξιλόγιο για τη C++ από την έκδοση C++17.",
     "description_en": "Greek names for ISO C and a starter vocabulary for C++17 and later.",
     "description": "Ελληνικό λεξιλόγιο και εκπαιδευτική αναφορά για ISO C με πλήρη primary header audits, διατηρημένη ιστορική τεκμηρίωση, host feature probes και Unicode-aware Greek source linting.",

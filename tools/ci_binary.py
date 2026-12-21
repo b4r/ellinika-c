@@ -97,6 +97,19 @@ def smoke(binary, system, arch):
             if run(work/program) != ('1 2 3 4' if name == 'cpp-mixed' else '42'):
                 raise ValueError(f'{name} produced unexpected output')
         print('PASS  C++17 namespace and numeric literals')
+        for src, ext, expected in [('sample.c', '.c', '42'),
+                                   (ROOT/'examples/cpp-mixed.cpp', '.cpp', '1 2 3 4')]:
+            plain, greek = 'plain'+ext, 'greek'+ext
+            run(binary, 'translate', src, '--to', 'english', '-o', plain)
+            run(binary, 'translate', plain, '--short', '-o', greek)
+            if 'ellinika-c/' in (work/plain).read_text(encoding='utf-8') or \
+                    'κύρια' not in (work/greek).read_text(encoding='utf-8'):
+                raise ValueError(f'Translation did not switch vocabulary for {src}')
+            for path in (plain, greek):
+                run(binary, 'compile', path, '-o', program)
+                if run(work/program) != expected:
+                    raise ValueError(f'{path} produced unexpected output')
+        print('PASS  C and C++ translation in both directions')
 
 
 

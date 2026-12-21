@@ -4,6 +4,10 @@
   make docs             export both manuals to build/generated-html
   make test             run regression tests
   make test-cpp         run C++ tests with CXX
+  make test-drivers     check compiler selection and local GCC One filenames
+  make test-translate   check C and C++ translation in both directions
+  make test-translation-examples
+                        compile and run all translated examples with GCC/G++
   make gcc-examples     test C examples including compatibility cases
   make install          install the CLI under PREFIX
   make uninstall        remove the installed CLI
