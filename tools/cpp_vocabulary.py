@@ -2,13 +2,25 @@
 from vocabulary import norm, greek_identifier, spellings
 
 
+def headers_for(row):
+    if not row.get('header'):
+        return ()
+    headers = [row['header']]
+    if row.get('also_in'):
+        headers.append(row['also_in'])
+    return (*headers, *row.get('additional_headers', ()))
+
+
 def entries(data):
     shared = data['cpp']['shared']
     common = {e['c']: e for e in data['entries'] if e.get('aliasable', True)}
     result = []
     for c, target in shared.items():
         src = common[c]
-        result.append(dict(c=target, greek=src['greek'], short=src.get('short', '')))
+        description = data['cpp'].get('shared_summaries', {}).get(c, src)
+        result.append(dict(c=target, greek=src['greek'], short=src.get('short', ''),
+                           summary_en=description['summary_en'], summary_el=description['summary_el'],
+                           standard=data['cpp'].get('shared_standards', {}).get(c, 'C++17')))
     occupied = {norm(n) for e in data['entries']
                 for n in (e['c'], e['greek'], *spellings(e), *e.get('c_aliases', []))}
     ns = data['cpp']['namespace']
@@ -18,22 +30,55 @@ def entries(data):
             if not e.get('short') or len(e['short']) >= len(e['greek']):
                 raise ValueError(f'Missing or ineffective C++ shorthand: {e["c"]}')
         if e.get('header'):
-            if not e['c'].startswith('std::') or not e['c'][5:].isidentifier():
+            hs = headers_for(e)
+            if len(hs) != len(set(hs)) or any(h not in data['cpp']['headers'] for h in hs):
+                raise ValueError(f'Invalid set of headers for {e["c"]}')
+            if e['c'].count('::') > 2 or not e['c'].startswith('std::') or not all(p.isidentifier() for p in e['c'][5:].split('::')):
                 raise ValueError(f'Invalid standard library name: {e["c"]}')
-            if e.get('example_id') not in data['cpp']['examples'] or not all(
-                    e.get('summary_' + lang) for lang in ('el', 'en')):
+            if e.get('example_id') not in data['cpp']['examples']:
                 raise ValueError(f'Incomplete C++ reference: {e["c"]}')
         for name in spellings(e):
             if norm(name) in occupied:
                 raise ValueError(f'C++ name conflicts with another spelling: {name}')
             occupied.add(norm(name))
         if e is not data['cpp']['namespace']:
-            result.append(e)
+            result.append(dict(e))
+    for e in result:
+        if not e.get('header'):
+            e['example_id'] = data['cpp']['language_examples'][e['c']]
+        if not all(e.get('summary_' + lang) for lang in ('el','en')):
+            raise ValueError(f'Missing C++ explanation for {e["c"]}')
+        mode = e.get('standard', 'C++17')
+        if mode not in ('C++17', 'C++20', 'C++23'):
+            raise ValueError(f'Unsupported C++ mode for {e["c"]}')
+        if mode != data['cpp']['examples'][e['example_id']].get('standard', 'C++17'):
+            raise ValueError(f'Example mode differs from the reference for {e["c"]}')
     if len({e['c'] for e in result}) != len(result):
         raise ValueError('Duplicate C++ target')
     names = [*spellings(ns)] + [name for e in result for name in spellings(e)]
     if not all(map(greek_identifier, names)) or len(set(names)) != len(names):
         raise ValueError('C++ identifiers must be unique Greek names')
+    occupied.update(map(norm, names))
+    methods = data['cpp']['members']
+    if len({m['c'] for m in methods}) != len(methods):
+        raise ValueError('Duplicate C++ method')
+    demos = data['cpp']['member_examples']
+    if set(demos) != {m.get('example_id') for m in methods}:
+        raise ValueError('Each method needs an example and each example must be used')
+    for key, demo in demos.items():
+        if demo['standard'] not in ('C++17','C++20','C++23') or not all(
+                demo.get(k) for k in ('receivers','title_en','title_el','why_en','why_el','expected')):
+            raise ValueError(f'Incomplete C++ member example {key}')
+    for method in methods:
+        if len(method['short']) >= len(method['greek']) or not all(
+                method.get('summary_' + lang) for lang in ('en','el')):
+            raise ValueError(f'Incomplete C++ method {method["c"]}')
+        if not method['c'].isidentifier() or not method.get('short'):
+            raise ValueError(f'Invalid method {method}')
+        for name in spellings(method):
+            if not greek_identifier(name) or norm(name) in occupied:
+                raise ValueError(f'Conflicting C++ member spelling {name}')
+            occupied.add(norm(name))
     return result
 
 
@@ -54,12 +99,30 @@ def write_headers(data, dest):
               '    using namespace ::std;',
               '}',
               'namespace ' + ns['short'] + ' = ' + ns['greek'] + ';']
+    active = 'C++17'
     for e in entries(data):
+        mode = e.get('standard', 'C++17')
+        if mode != active:
+            if active != 'C++17':
+                lines.append('#endif')
+            if mode != 'C++17':
+                comparison = '>= 202002L' if mode == 'C++20' else '> 202002L'
+                lines.append(f'#if (defined(_MSVC_LANG) && _MSVC_LANG {comparison}) || '
+                             f'(!defined(_MSVC_LANG) && __cplusplus {comparison})')
+            active = mode
         if e.get('header'):
             lines.append('/* <' + e['header'] + '> */')
         lines.extend('#define ' + n + ' ' + e['c'] for n in spellings(e))
+    if active != 'C++17':
+        lines.append('#endif')
     lines += ['#endif', '#endif', '']
     (dest/'ellinika.hpp').write_text('\n'.join(lines), encoding='utf-8')
+    methods = ['/* Optional macros. Include after all other headers. */',
+               '#ifndef ELLINIKA_MEMBERS_HPP', '#define ELLINIKA_MEMBERS_HPP',
+               '#include "ellinika.hpp"']
+    for e in data['cpp']['members']:
+        methods.extend('#define ' + n + ' ' + e['c'] for n in spellings(e))
+    (dest/'ellinika_members.hpp').write_text('\n'.join(methods + ['#endif', '']), encoding='utf-8')
     (dest/'ελληνικά.hpp').write_text('#include "ellinika.hpp"\n', encoding='utf-8')
 
 
@@ -67,21 +130,46 @@ def anchor(e):
     return 'cpp-' + e['c'].replace('::', '-')
 
 
+OPERATORS = dict(zip('! && || != & | ^ ~ &= |= ^='.split(),
+                     'not and or ne bitand bitor xor compl and-eq or-eq xor-eq'.split()))
+
+
 def member_path(e):
-    return 'cpp/' + e['c'][5:] + '.html'
+    if e.get('header'):
+        return 'cpp/' + e['c'][5:].replace('::', '-') + '.html'
+    return 'cpp/lang-' + OPERATORS.get(e['c'], e['c']) + '.html'
 
 
 def search_rows(data):
     ns = data['cpp']['namespace']
-    for e in [ns, *data['cpp']['entries']]:
+    yield dict(greek='', c='C++ register', short='', aliases=['register c++'], category='C++',
+               category_key='cpp-reserved', summary='Δεσμευμένη λέξη χωρίς χρήση από τη C++17.',
+               summary_en='Reserved and unused since C++17.', header='', standard='C++17',
+               kind='C++', url='cpp.html#reserved')
+    for m in data['cpp']['members']:
+        demo = data['cpp']['member_examples'][m['example_id']]
+        yield dict(greek=m['greek'], c='.'+m['c'], short=m['short'],
+                   aliases=[m['c'], 'c++ .'+m['c'], *('.'+s for s in spellings(m))],
+                   category='C++', category_key='cpp-member', summary=m['summary_el'],
+                   summary_en=m['summary_en'], header='ellinika_members.hpp', standard=demo['standard'],
+                   kind='C++', url='cpp-members.html#member-'+m['c'])
+    for h, info in data['cpp']['headers'].items():
+        sample = data['cpp']['examples'][info['example_id']]
+        yield dict(greek='', c=f'<{h}>', short='', aliases=['c++ '+h, '#include <'+h+'>'],
+                   category='C++', category_key='cpp-header', summary=sample['title_el'],
+                   summary_en=sample['title_en'], header=h, standard=info['standard'],
+                   kind='C++', url=f'cpp-headers/{h}.html')
+    for e in [ns, *entries(data)]:
         header = e.get('header', '')
         aliases = list(spellings(e))[1:]
+        if e is not ns:
+            aliases.extend('c++ ' + word for word in (e['c'], *spellings(e)))
         if header:
             aliases.extend(a + '::' + b for a in spellings(ns)
-                           for b in (*spellings(e), e['c'].split('::')[-1]))
+                           for b in (*spellings(e), e['c'][5:]))
         yield dict(greek=e['greek'], c=e['c'], short=e.get('short', ''),
                    aliases=aliases, category='C++', category_key='cpp',
-                   summary=e['summary_el'] if header else 'Ο ελληνικός χώρος ονομάτων της τυπικής βιβλιοθήκης C++.' if e is ns else f"Το {e['greek']} αντιστοιχεί στο {e['c']} στη C++.",
-                   summary_en=e['summary_en'] if header else 'Greek namespace for the C++ standard library.' if e is ns else f"{e['greek']} expands to {e['c']} in C++.",
-                   header=header, standard='C++17', kind='C++',
-                   url=member_path(e) if header else 'cpp.html#' + anchor(e))
+                   summary='Ο ελληνικός χώρος ονομάτων της τυπικής βιβλιοθήκης C++.' if e is ns else e['summary_el'],
+                   summary_en='Greek namespace for the C++ standard library.' if e is ns else e['summary_en'],
+                   header=header, standard=e.get('standard', 'C++17'), kind='C++',
+                   url='cpp.html#' + anchor(e) if e is ns else member_path(e))

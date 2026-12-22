@@ -47,8 +47,7 @@ for edition, names in {
         assert by_name[name]['standard'] == edition, (name, edition)
 assert len({slug(e).casefold() for e in entries}) == len(entries), 'Duplicate reference paths'
 for e in entries:
-    if e['kind'] in {'keyword','type-alias','typedef-alias','tag-alias'}:
-        assert e.get('examples'), ('missing type or keyword example',e['c'])
+    assert e.get('examples'), ('missing paired example',e['c'])
     for field in ('summary', 'history', 'notes', 'warning', 'portability', 'returns', 'exercises'):
         assert bool(e.get(field+'_en')) == bool(e.get(field+'_el')), (e['id'], field)
     path = man / ('ellinika-c-' + slug(e)[:-5] + '.7')
@@ -67,6 +66,13 @@ for e in entries:
             assert e['greek'] in ex['code'] and e['c'] in ex['c_code'], ex['lab']
         if not ex.get('expected_verified'):
             assert all(ex.get('expected_scope_'+l) for l in ('en','el')), ex['lab']
+guides = json.loads((site.parent/'header-guides.json').read_text(encoding='utf-8'))
+assert len(guides) == 31
+for header, guide in guides.items():
+    assert guide['lesson_symbols'] and all(guide['lesson_'+lang] for lang in ('en','el')), header
+    for lang in ('en','el'):
+        page = site/lang/'headers'/(header.removesuffix('.h')+'.html')
+        assert 'id="practice"' in page.read_text(encoding='utf-8'), page
 report['callable_macros_in_scope'] = sum(bool(e.get('callable_macro')) for e in entries)
 report['paired_examples_pending_native_execution'] = sum(not x.get('expected_verified') for e in entries for x in e.get('examples',[]))
 from html import unescape, escape

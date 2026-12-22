@@ -1,0 +1,24 @@
+#include <cstdio>
+#include <memory>
+#include <cstdarg>
+#include <iostream>
+#include <ellinika-c/ελληνικά.hpp>
+
+ακ pass_args(τυπ::β_τύπ_αρχ* file, σταθ χαρ* fmt, ...) {
+    τυπ::κατ_μετ_ορ args;
+    va_start(args, fmt);
+    ακ result = τυπ::β_λ_διάβ_ρ(file, fmt, args);
+    va_end(args);
+    επίστ result;
+}
+
+ακ κύρια() {
+    τυπ::μον_δείκ<τυπ::β_τύπ_αρχ, ακ (*)(τυπ::β_τύπ_αρχ*)> file(τυπ::β_προσ_αρχ(), &τυπ::β_κλ_αρχ);
+    αν (!file) επίστ 1;
+    αυτ* f = file.get();
+    αν (τυπ::β_γράψ_γ("42", f) < 0) επίστ 1;
+    τυπ::β_αρχή_ρ(f);
+    ακ n{};
+    αν (pass_args(f, "%2d", &n) != 1) επίστ 1;
+    τυπ::έξ_κ << n << '\n';
+}

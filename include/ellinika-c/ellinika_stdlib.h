@@ -73,11 +73,11 @@
 #define κείμενο_σε_μακρύ strtol
 #define κσε_μ strtol
 
-/* strtold — Μετατρέπει C string σε `long double`. */
+/* strtold — Μετατρέπει το αρχικό αριθμητικό τμήμα του κειμένου σε τιμή τύπου `long double`. */
 #define κείμενο_σε_εκτεταμένο_πραγματικό strtold
 #define κσε_ε strtold
 
-/* strtoll — Μετατρέπει C string σε `long long` με επιλεγόμενη βάση. */
+/* strtoll — Μετατρέπει το αρχικό αριθμητικό τμήμα του κειμένου σε τιμή τύπου `long long` με την επιλεγμένη βάση. */
 #define κείμενο_σε_πολύ_μακρύ strtoll
 #define κσε_μμ strtoll
 
@@ -85,7 +85,7 @@
 #define κείμενο_σε_απρόσημο_μακρύ strtoul
 #define κσε_αμ strtoul
 
-/* strtoull — Μετατρέπει C string σε `unsigned long long` με επιλεγόμενη βάση. */
+/* strtoull — Μετατρέπει το αρχικό αριθμητικό τμήμα του κειμένου σε τιμή τύπου `unsigned long long`. */
 #define κείμενο_σε_απρόσημο_πολύ_μακρύ strtoull
 #define κσε_αμμ strtoull
 
@@ -139,7 +139,7 @@
 #define δέσμευσε_στοιχισμένα aligned_alloc
 #define στοιχδέσμ aligned_alloc
 
-/* calloc — Δεσμεύει χώρο για πίνακα και μηδενίζει όλα τα bytes. */
+/* calloc — Δεσμεύει μνήμη για πίνακα αντικειμένων και μηδενίζει όλα τα μπάιτ της. */
 #define δέσμευσε_μηδενισμένα calloc
 #define μηδδέσμ calloc
 
@@ -167,7 +167,7 @@
 #define αναδέσμευσε realloc
 #define αναδέσμ realloc
 
-/* _Exit — Τερματίζει χωρίς να καλεί συναρτήσεις atexit ή να εκκενώνει ανοικτές ροές C. */
+/* _Exit — Τερματίζει αμέσως το πρόγραμμα χωρίς να εκτελέσει τις συναρτήσεις που καταχωρίστηκαν με `atexit`. */
 #define άμεση_έξοδος _Exit
 #define άμ_έξ _Exit
 
@@ -199,11 +199,11 @@
 #define μεταβλητή_περιβάλλοντος getenv
 #define τιμ_περ getenv
 
-/* quick_exit — Τερματίζει το πρόγραμμα εκτελώντας handlers του `at_quick_exit`, αλλά όχι την πλήρη κανονική διαδικασία `exit`. */
+/* quick_exit — Τερματίζει το πρόγραμμα αφού εκτελέσει τις συναρτήσεις που καταχωρίστηκαν με `at_quick_exit`. */
 #define γρήγορη_έξοδος quick_exit
 #define ταχ_έξ quick_exit
 
-/* system — Ζητά από το host environment να εκτελέσει command processor command. */
+/* system — Ζητά από τον διερμηνέα εντολών του συστήματος να εκτελέσει μια εντολή. Με μηδενικό δείκτη ελέγχει αν υπάρχει διαθέσιμος διερμηνέας. */
 #define εκτέλεσε_εντολή_συστήματος system
 #define εντ_συσ system
 
@@ -215,7 +215,7 @@
 #define μέγιστο_τυχαίου RAND_MAX
 #define τυχ_μεγ RAND_MAX
 
-/* srand — Θέτει την αρχική τιμή της ακολουθίας που παράγει η rand. */
+/* srand — Ορίζει την αρχική τιμή της ψευδοτυχαίας ακολουθίας που παράγει η `rand`. */
 #define όρισε_σπόρο srand
 #define σπ_τυχ srand
 

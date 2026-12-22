@@ -1,6 +1,6 @@
 # Ελληνικά-C for Kate / KSyntaxHighlighting
 
-Generated from `docs/catalog.json` (3,328 usable Greek aliases) and layered over KDE's built-in C syntax via `IncludeRules context="##C"`.
+Generated from `docs/catalog.json` (3,350 usable Greek aliases) and layered over KDE's built-in C syntax via `IncludeRules context="##C"`.
 No colors are hard-coded; KDE's default semantic styles and your active theme remain authoritative.
 
 ## Install

@@ -243,8 +243,17 @@ th { background:var(--code) }
   pre,tr { break-inside:avoid }
 }
 
+.cpp-table { overflow-x:auto; max-width:100% }
+.cpp-table table { min-width:36rem }
+.cpp-table th:last-child { width:8rem }
+.cpp-table .cpp-meaning p { margin:0 }
+.cpp-table .cpp-meaning td { padding:.55rem .65rem 1rem }
 .cpp-forms { list-style:none; padding:0; display:grid; gap:.65rem }
 .cpp-forms code { overflow-wrap:anywhere; white-space:normal }
 .cpp-choices:not([hidden]) { display:flex; flex-wrap:wrap; gap:.75rem 1.25rem; margin:.75rem 0 }
 .cpp-choices label { display:grid; gap:.25rem; min-width:0; font-size:.95rem; font-weight:600 }
 .cpp-choices select { width:100%; min-width:0; font-weight:400 }
+
+.algorithm-list { table-layout:fixed; width:100% }
+.algorithm-list th, .algorithm-list td { width:50%; vertical-align:top; line-height:1.75 }
+.algorithm-list code { overflow-wrap:anywhere; white-space:normal }

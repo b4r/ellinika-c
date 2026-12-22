@@ -98,12 +98,12 @@ editor-support:
 	$(PYTHON) tools/build_vim.py
 	$(PYTHON) tools/build_editors.py
 
-src/generated.inc: tools/literals.py tools/number_manual.py tools/cpp_manual.py tools/cpp_reference.py tools/cpp_vocabulary.py tools/project_version.py tools/vocabulary.py tools/localized_manual.py tools/manual_lessons.py $(wildcard docs/manual-assets/*) tools/manual_model.py docs/header-guides.json $(wildcard docs/learning-labs/*) docs/catalog.json docs/diagnostics.json docs/community.schema.json docs/community-example.json docs/community-manifest.schema.json docs/community-manifest-example.json docs/features.schema.json docs/portability.schema.json docs/platform-validation.schema.json $(wildcard platform-kit/*) tools/build.py tools/build_vim.py tools/build_editors.py tools/standard_profiles.py tools/embed.py $(EXAMPLE_SOURCES) $(PROJECT_DOCS)
+src/generated.inc: tools/cpp_coverage.py tools/cpp_headers.py tools/literals.py tools/number_manual.py tools/cpp_manual.py tools/cpp_reference.py tools/cpp_vocabulary.py tools/project_version.py tools/vocabulary.py tools/localized_manual.py tools/manual_lessons.py $(wildcard docs/manual-assets/*) tools/manual_model.py docs/header-guides.json $(wildcard docs/learning-labs/*) docs/catalog.json docs/diagnostics.json docs/community.schema.json docs/community-example.json docs/community-manifest.schema.json docs/community-manifest-example.json docs/features.schema.json docs/portability.schema.json docs/platform-validation.schema.json $(wildcard platform-kit/*) tools/build.py tools/build_vim.py tools/build_editors.py tools/standard_profiles.py tools/embed.py $(EXAMPLE_SOURCES) $(PROJECT_DOCS)
 	$(PYTHON) tools/embed.py
 
 build: $(BIN)
 
-$(BIN): src/ellinika_c.c src/translate.inc src/lint.inc src/diagnostics.inc src/platform_validate.inc src/community.inc src/sha256.inc src/unicode_tables.inc src/generated.inc
+$(BIN): src/ellinika_c.c src/translate.inc src/cpp_analysis.inc src/cpp_features.inc src/lint.inc src/diagnostics.inc src/platform_validate.inc src/community.inc src/sha256.inc src/unicode_tables.inc src/generated.inc
 	mkdir -p build
 	$(CC) -std=c17 $(CFLAGS) -Wno-overlength-strings -DELLINIKA_BUILD_STATIC=$(if $(filter macos,$(HOST_OS)),0,1) src/ellinika_c.c $(HOST_LDFLAGS) -o $(BIN)
 
@@ -149,13 +149,25 @@ docs: $(BIN)
 test-literals: $(BIN)
 	$(PYTHON) tests/numeric.py $(BIN)
 
-test-cpp: $(BIN)
+.PHONY: test-cpp-features test-reference
+
+test-cpp-features: $(BIN)
+	$(PYTHON) tests/cpp-features.py $(BIN)
+
+test-reference: $(BIN)
+	$(PYTHON) tests/reference-programs.py $(BIN)
+
+test-cpp: $(BIN) test-cpp-features test-reference
+	$(PYTHON) tests/cpp-members.py $(BIN)
+	$(PYTHON) tests/cpp-modules.py $(BIN)
+	$(PYTHON) tests/cpp-tools.py $(BIN)
 	$(PYTHON) tests/cpp.py $(BIN)
 
 test-drivers: $(BIN)
 	$(PYTHON) tests/drivers.py $(BIN)
 
 test-translation-examples: $(BIN)
+	$(PYTHON) tests/cpp-tools.py $(BIN)
 	gcc -std=c23 -Wall -Wextra -Wpedantic -Werror tests/gcc-labs/check.c -lm -o build/gcc-lab-controls
 	./build/gcc-lab-controls
 	$(PYTHON) docs/learning-labs/test.py --compilers gcc --gcc-adapters --translate-with $(BIN) --output build/gcc-translations.json
@@ -164,7 +176,12 @@ test-translation-examples: $(BIN)
 test-translate: $(BIN)
 	$(PYTHON) tests/translate.py $(BIN)
 
-test: $(BIN)
+test: $(BIN) test-reference
+	$(PYTHON) tests/annex-k.py $(BIN)
+	$(PYTHON) tests/cpp-members.py $(BIN) --optional
+	$(PYTHON) tests/cpp-modules.py $(BIN)
+	$(PYTHON) tests/cpp-features.py $(BIN) --optional
+	$(PYTHON) tests/cpp-tools.py $(BIN)
 	$(PYTHON) tests/drivers.py $(BIN)
 	$(PYTHON) tests/translate.py $(BIN) --optional
 	$(PYTHON) tests/version.py

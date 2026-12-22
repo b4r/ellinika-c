@@ -13,7 +13,9 @@ struct TrSource {
     size_t len, bom, insert;
     struct TrToken *tokens;
     size_t count, capacity;
-    bool cpp, greek, umbrella, vocabulary;
+    bool cpp, greek, umbrella, vocabulary, module_unit, global_fragment;
+    bool method_header, method_used;
+    const char *receivers;
 };
 
 static bool tr_equal(const char *p,size_t n,const char *name){
@@ -52,6 +54,7 @@ static bool tr_shim(struct TrSource *src,const char *p,size_t n){
     snprintf(path,sizeof(path),"include/ellinika-c/%.*s",(int)n,p);
     if(!find_resource(path))return false;
     src->greek=true;
+    if(tr_equal(p,n,"ellinika_members.hpp"))src->method_header=src->umbrella=true;
     if(tr_equal(p,n,"ellinika_translate.h"))src->vocabulary=true;
     if(tr_equal(p,n,"ellinika.h") || tr_equal(p,n,"ελληνικά.h") ||
        tr_equal(p,n,"ellinika.hpp") || tr_equal(p,n,"ελληνικά.hpp"))src->umbrella=true;
@@ -127,6 +130,44 @@ static size_t tr_skip_space(const char *s,size_t n,size_t i,bool *has_comment){
         break;
     }
     return i;
+}
+
+/* C++ module control lines must be recognized before macro expansion.
+   Keep the module name, partitions, header imports and leading export token
+   verbatim. Ordinary export declarations remain translatable. */
+static void tr_module_lines(struct TrSource *src){
+    for(size_t i=0;i<src->count;i++){
+        struct TrToken *first=&src->tokens[i];
+        if(first->directive || first->kind!=TR_WORD)continue;
+        if(i && !src->tokens[i-1].directive && !tr_is(src,i-1,";") && !tr_is(src,i-1,"}"))continue;
+        size_t key=i+(tr_is(src,i,"export")?1:0);
+        bool module=tr_is(src,key,"module");
+        if(!module && !tr_is(src,key,"import"))continue;
+        if(key+1>=src->count)continue;
+        size_t end=key+1;
+        if(module && tr_is(src,end,";") && key==i){
+            src->global_fragment=true;
+            /* The shim belongs after the global module fragment marker and
+               any following ordinary includes, outside conditional code. */
+            src->insert=src->len;
+            for(size_t k=end+1;k<src->count;k++){
+                const struct TrToken *t=&src->tokens[k];
+                if(!t->directive || (t->kind==TR_OTHER && src->s[t->start]=='#' &&
+                    t->end-t->start>=3 && !memcmp(src->s+t->start,"#if",3))){
+                    src->insert=t->start;
+                    break;
+                }
+            }
+        }else{
+            if(src->tokens[end].kind!=TR_WORD && !tr_is(src,end,":") &&
+               !tr_is(src,end,"<") && src->s[src->tokens[end].start]!='"')continue;
+            while(end<src->count && !src->tokens[end].directive && !tr_is(src,end,";"))end++;
+            if(end>=src->count || !tr_is(src,end,";"))continue;
+            if(module)src->module_unit=true;
+        }
+        for(size_t k=i;k<=end;k++)src->tokens[k].kind=TR_OTHER;
+        i=end;
+    }
 }
 
 static bool tr_lex(struct TrSource *src){
@@ -226,6 +267,7 @@ static bool tr_lex(struct TrSource *src){
         if(!tr_add(src,i,j,kind,directive))return false;
         i=j;
     }
+    if(src->cpp)tr_module_lines(src);
     /* Preserve indentation, even after a leading multi-line comment. */
     while(src->insert>src->bom && (s[src->insert-1]==' ' || s[src->insert-1]=='\t'))src->insert--;
     return true;
@@ -235,8 +277,13 @@ static bool tr_namespace(const struct TrSource *src,size_t i){
     return tr_is(src,i,CPP_NAMESPACE) || tr_is(src,i,CPP_NAMESPACE_SHORT);
 }
 
+static bool tr_cpp_qualified(const struct TrSource *src,size_t i){
+    return i>=2 && src->tokens[i-1].kind==TR_SCOPE &&
+                   (tr_is(src,i-2,"std") || tr_namespace(src,i-2));
+}
+
 static const struct CppAlias *tr_cpp_alias(const char *p,size_t n,bool greek,bool member){
-    for(size_t k=0;k<sizeof(CPP_ALIASES)/sizeof(*CPP_ALIASES);k++){
+    for(size_t k=0;k<CPP_ALIAS_COUNT;k++){
         const struct CppAlias *e=&CPP_ALIASES[k];
         if(greek){
             if(tr_equal(p,n,e->name) || tr_equal(p,n,e->short_name))return e;
@@ -245,7 +292,25 @@ static const struct CppAlias *tr_cpp_alias(const char *p,size_t n,bool greek,boo
     return NULL;
 }
 
-static size_t tr_literal(const struct TrSource *src,const struct TrToken *t,FILE *out){
+/* A nested target such as std::filesystem::path maps to one Greek word.
+   Work with tokens so comments and spaces on either side of :: survive. */
+static const struct CppAlias *tr_cpp_nested(const struct TrSource *src,size_t i){
+    if(i<4 || !tr_cpp_qualified(src,i-2) || src->tokens[i-1].kind!=TR_SCOPE ||
+       src->tokens[i-2].kind!=TR_WORD)return NULL;
+    const struct TrToken *scope=&src->tokens[i-2];
+    for(size_t k=0;k<CPP_ALIAS_COUNT;k++){
+        const struct CppAlias *e=&CPP_ALIASES[k];
+        if(!*e->header)continue;
+        const char *path=e->target+5,*sep=strstr(path,"::");
+        if(sep && (size_t)(sep-path)==scope->end-scope->start &&
+           !memcmp(src->s+scope->start,path,(size_t)(sep-path)) &&
+           tr_is(src,i,sep+2))return e;
+    }
+    return NULL;
+}
+
+static size_t tr_literal_use(const struct TrSource *src,const struct TrToken *t,FILE *out,
+                             struct LiteralUse *uses,size_t line){
     if((unsigned char)src->s[t->start]<128)return 0;
     size_t limit=src->len;
     if(t->directive){
@@ -255,7 +320,11 @@ static size_t tr_literal(const struct TrSource *src,const struct TrToken *t,FILE
             if(src->s[i]=='\n' && !tr_continued(src->s,i)){limit=i;break;}
         }
     }
-    return literal_call(src->s,limit,t->start,t->end,out,NULL,0);
+    return literal_call(src->s,limit,t->start,t->end,out,uses,line,src->cpp);
+}
+
+static size_t tr_literal(const struct TrSource *src,const struct TrToken *t,FILE *out){
+    return tr_literal_use(src,t,out,NULL,0);
 }
 
 static bool tr_detect(const struct TrSource *src){
@@ -275,28 +344,69 @@ static bool tr_detect(const struct TrSource *src){
 }
 
 struct TrHeaders {
-    const char *names[ELLINIKA_HEADER_COUNT + sizeof(CPP_ALIASES)/sizeof(*CPP_ALIASES)];
+    const char *names[ELLINIKA_HEADER_COUNT + CPP_ALIAS_COUNT];
     size_t count;
 };
+
+static bool tr_includes(const struct TrSource *src,const char *name){
+    for(size_t i=0;i<src->count;i++){
+        const struct TrToken *t=&src->tokens[i];
+        if(t->kind==TR_INCLUDE && tr_is(src,i,name))return true;
+        if(t->kind==TR_WRAPPER && (!strcmp(t->replacement,name) ||
+           (t->second_header && !strcmp(t->second_header,name))))return true;
+    }
+    return false;
+}
 
 static void tr_need(const struct TrSource *src,struct TrHeaders *headers,const char *name){
     if(!name || !*name)return;
     for(size_t j=0;j<headers->count;j++)if(!strcmp(headers->names[j],name))return;
-    for(size_t i=0;i<src->count;i++){
-        const struct TrToken *t=&src->tokens[i];
-        if(t->kind==TR_INCLUDE && tr_is(src,i,name))return;
-        if(t->kind==TR_WRAPPER && (!strcmp(t->replacement,name) ||
-           (t->second_header && !strcmp(t->second_header,name))))return;
+    if(!tr_includes(src,name))headers->names[headers->count++]=name;
+}
+
+/* Restrict automatic method renaming to named receivers. A token scanner
+   cannot infer types or decide whether a user class also defines size(). */
+static bool tr_receiver(const struct TrSource *src,size_t i){
+    if(!src->receivers || !tr_is(src,i+1,"("))return false;
+    size_t r;
+    if(i>=2 && tr_is(src,i-1,"."))r=i-2;
+    else if(i>=3 && tr_is(src,i-2,"-") && tr_is(src,i-1,">") &&
+            src->tokens[i-2].end==src->tokens[i-1].start)r=i-3;
+    else return false;
+    if(src->tokens[r].kind!=TR_WORD)return false;
+    if(r && (tr_is(src,r-1,".") || tr_is(src,r-1,"::") ||
+             (r>=2 && tr_is(src,r-2,"-") && tr_is(src,r-1,">"))))return false;
+    const char *p=src->receivers;
+    while(*p){
+        size_t n=strcspn(p,",");
+        const struct TrToken *obj=&src->tokens[r];
+        if(obj->end-obj->start==n && !memcmp(src->s+obj->start,p,n))return true;
+        p+=n;
+        if(*p)p++;
     }
-    headers->names[headers->count++]=name;
+    return false;
+}
+
+static bool tr_method(struct TrSource *src,size_t i,bool to_greek,bool compact){
+    bool selected=tr_receiver(src,i);
+    if(!selected && !src->method_header)return false;
+    for(size_t j=0;j<CPP_METHOD_COUNT;j++){
+        const struct CppMethod *m=&CPP_METHODS[j];
+        bool alias=tr_is(src,i,m->name) || tr_is(src,i,m->short_name);
+        if(!alias && !(selected && to_greek && tr_is(src,i,m->target)))continue;
+        src->tokens[i].replacement=to_greek?(compact?m->short_name:m->name):m->target;
+        src->method_used=true;
+        return true;
+    }
+    return false;
 }
 
 /* A Greek member macro already expands to std::name. The namespace bridge
    accepts both qualified and bare spellings. Emit exactly one std:: on return. */
 static void tr_cpp_word(struct TrSource *src,size_t i,bool to_greek,bool compact,struct TrHeaders *h){
     struct TrToken *t=&src->tokens[i];
-    bool qualified=i>=2 && src->tokens[i-1].kind==TR_SCOPE &&
-                   (tr_is(src,i-2,"std") || tr_namespace(src,i-2));
+    if(tr_method(src,i,to_greek,compact))return;
+    bool qualified=tr_cpp_qualified(src,i);
     if(tr_namespace(src,i)){
         t->replacement=to_greek?(compact?CPP_NAMESPACE_SHORT:CPP_NAMESPACE):"std";
         return;
@@ -306,12 +416,24 @@ static void tr_cpp_word(struct TrSource *src,size_t i,bool to_greek,bool compact
     bool greek=token_has_nonascii(p,n);
     if(!to_greek && !greek)return;
     const struct CppAlias *e=tr_cpp_alias(p,n,greek,qualified);
+    if(!e && to_greek && !greek && (e=tr_cpp_nested(src,i))){
+        src->tokens[i-4].replacement=compact?CPP_NAMESPACE_SHORT:CPP_NAMESPACE;
+        src->tokens[i-2].replacement="";
+        src->tokens[i-1].replacement="";
+    }
     if(!e)return;
     if(to_greek){
         if(qualified)src->tokens[i-2].replacement=compact?CPP_NAMESPACE_SHORT:CPP_NAMESPACE;
         t->replacement=compact && *e->short_name?e->short_name:e->name;
     }else{
         t->replacement=qualified && *e->header?e->target+5:e->target;
+        /* libstdc++ 14 exposes the C++23 numeric algorithm in <algorithm>. */
+        if(*e->extra_include)tr_need(src,h,e->extra_include);
+        /* Preserve the source's choice of overload header. For example,
+           std::get on a variant has no dependency on <tuple>. Only trust
+           explicit includes here, not guesses made for earlier tokens. */
+        for(size_t j=0;e->other_headers[j];j++)
+            if(tr_includes(src,e->other_headers[j]))return;
         tr_need(src,h,e->header);
     }
 }
@@ -373,8 +495,11 @@ static bool tr_write(struct TrSource *src,FILE *out,bool to_greek,bool compact){
         if(src->cpp)tr_cpp_word(src,i,to_greek,compact,&h);
         else tr_c_word(src,i,to_greek,compact,&h);
     }
-    if(to_greek && !src->umbrella && !src->vocabulary)
-        tr_need(src,&h,src->cpp?"ellinika-c/ελληνικά.hpp":"ellinika-c/ellinika_translate.h");
+    if(to_greek && src->method_used && !src->method_header)
+        tr_need(src,&h,"ellinika-c/ellinika_members.hpp");
+    else if(to_greek && !src->umbrella && !src->vocabulary)
+        tr_need(src,&h,src->cpp?(src->module_unit?"ellinika-c/ellinika.hpp":"ellinika-c/ελληνικά.hpp"):
+                "ellinika-c/ellinika_translate.h");
 
     const char *newline=strstr(s,"\r\n")?"\r\n":"\n";
     size_t pos=0;
@@ -384,6 +509,7 @@ static bool tr_write(struct TrSource *src,FILE *out,bool to_greek,bool compact){
             fwrite(s+pos,1,src->insert-pos,out);
             pos=src->insert;
             if(pos>src->bom && s[pos-1]!='\n')fputs(newline,out);
+            if(src->module_unit && !src->global_fragment)fprintf(out,"module;%s",newline);
             for(size_t k=0;k<h.count;k++)fprintf(out,"#include <%s>%s",h.names[k],newline);
             h.count=0;
         }
@@ -404,16 +530,19 @@ static bool tr_write(struct TrSource *src,FILE *out,bool to_greek,bool compact){
     return !ferror(out);
 }
 
-static int tr_run(const char *path,const char *output,int direction,bool compact){
+static int tr_run(const char *path,const char *output,int direction,bool compact,const char *receivers){
     bool file=output && strcmp(output,"-");
     if(file && same_file(path,output)){
         fputs("translate: choose a different output file / επίλεξε διαφορετικό αρχείο εξόδου\n",stderr);
         return 2;
     }
-    const char *ext=strrchr(path,'.');
     struct TrSource src={0};
-    src.cpp=cpp_source(path) || (ext && (!strcasecmp(ext,".hpp") ||
-            !strcasecmp(ext,".hh") || !strcasecmp(ext,".hxx") || !strcmp(ext,".H")));
+    src.cpp=cpp_source(path);
+    src.receivers=receivers;
+    if(receivers && !src.cpp){
+        fputs("--members requires C++ input / Η επιλογή --μέλη απαιτεί C++\n",stderr);
+        return 2;
+    }
     char *text=read_entire_file(path,&src.len);
     src.s=text;
     int rc=2;
@@ -450,13 +579,14 @@ done:
 static int tr_help(FILE *f){
     fputs("ellinika-c translate FILE [-o FILE] [--to greek|english] [--short|--full]\n"
           "ellinika-c μετάφρασε ΠΗΓΗ [--έξοδος ΑΡΧΕΙΟ] [--προς el|en] [--σύντομα|--πλήρη]\n"
+          "C++: --members=v,p | --μέλη=v,p   v.push_back(1) -> v.πρόσθεσε(1)\n"
           "C / C++  English to Greek by default, Greek input to English.\n"
           "Αυτόματη κατεύθυνση. Για μικτό κώδικα επίλεξε --προς el ή --προς en.\n",f);
     return f==stdout?0:2;
 }
 
 static int cmd_translate(int argc,char **argv){
-    const char *path=NULL,*out=NULL;
+    const char *path=NULL,*out=NULL,*receivers=NULL;
     int direction=0,style=0;
     bool options=true;
     for(int i=2;i<argc;i++){
@@ -480,6 +610,20 @@ static int cmd_translate(int argc,char **argv){
             style=longopt_is(a,"short","σύντομα")?1:-1;
             continue;
         }
+        if(longopt_is(a,"members","μέλη")){
+            if(receivers)return tr_help(stderr);
+            receivers=longopt_inline_value(a,"members","μέλη");
+            if(!receivers && i+1<argc)receivers=argv[++i];
+            if(!receivers || !*receivers)return tr_help(stderr);
+            bool start=true;
+            for(const unsigned char *p=(const unsigned char *)receivers;*p;p++){
+                if(*p==',' && !start){start=true;continue;}
+                if(!ident_byte(*p) || (start && isdigit(*p)))return tr_help(stderr);
+                start=false;
+            }
+            if(start)return tr_help(stderr);
+            continue;
+        }
         if(direction)return tr_help(stderr);
         if(!strcmp(a,"--to-greek"))direction=1;
         else if(!strcmp(a,"--to-english"))direction=-1;
@@ -493,5 +637,5 @@ static int cmd_translate(int argc,char **argv){
         }else return tr_help(stderr);
     }
     if(!path || (direction<0 && style))return tr_help(stderr);
-    return tr_run(path,out,style?1:direction,style==1);
+    return tr_run(path,out,style?1:direction,style==1,receivers);
 }

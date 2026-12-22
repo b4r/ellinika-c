@@ -48,7 +48,8 @@ LESSONS = [
 
 def plain_example(data, rows, token, src):
     """Expand only the names used in these examples, preserving quoted text."""
-    src = src.replace('#include <ellinika-c/ελληνικά.hpp>\n', '')
+    for shim in ('ελληνικά.hpp', 'ellinika.hpp', 'ellinika_members.hpp'):
+        src = src.replace(f'#include <ellinika-c/{shim}>\n', '')
     words = {n:e['c'] for e in rows for n in spellings(e)}
     namespaces = set(spellings(data['cpp']['namespace']))
     bases = {n:e['prefix'] for e in data['literals'] if 'prefix' in e for n in spellings(e)}
@@ -78,6 +79,10 @@ def render(data, lang, t, section, paragraph, block, output_block, token):
     body = ('<p><a href="#library">' + t('Browse the C++ standard library', 'Τυπική βιβλιοθήκη της C++') +
             '</a> · <a href="cpp/cout.html">' + t('Try all four forms of ', 'Δοκίμασε τις τέσσερις γραφές του ') +
             '<code>std::cout</code></a></p>')
+    body += '<p><a href="cpp-headers.html">' + t('Explore all C++ headers and exercises', 'Όλες οι κεφαλίδες και οι ασκήσεις της C++') + '</a></p>'
+    body += '<p><a href="cpp-members.html">' + t('Use Greek methods such as v.πρόσθεσε(42)', 'Μέθοδοι στα ελληνικά όπως v.πρόσθεσε(42)') + '</a></p>'
+    body += paragraph(t('Select any C++ name in the tables for a worked example. Search for `c++ auto` to go straight to type deduction. Plain `auto` also finds the C entry.',
+                        'Επίλεξε οποιοδήποτε όνομα C++ στους πίνακες για να δεις παράδειγμα με εξήγηση. Αναζήτησε `c++ auto` για την αυτόματη εξαγωγή τύπου. Με σκέτο `auto` θα βρεις και την καταχώριση της C.'))
     body += section('start', t('Compile a C++ program', 'Μεταγλώττιση προγράμματος C++'),
         paragraph(t('Save the first example as `hello.cpp` in UTF-8. Install a C++ compiler and its standard library. The driver uses `CXX` if set, for example `g++` or `clang++`. The CLI and C programs still build with a C compiler alone.',
                     'Αποθήκευσε το πρώτο παράδειγμα ως `hello.cpp` σε UTF-8. Εγκατάστησε μεταγλωττιστή C++ και την τυπική βιβλιοθήκη του. Αν έχεις ορίσει τη μεταβλητή `CXX`, το εργαλείο χρησιμοποιεί την τιμή της, για παράδειγμα `g++` ή `clang++`. Για το ίδιο το εργαλείο και τα προγράμματα C αρκεί μεταγλωττιστής C.')) +
@@ -86,6 +91,9 @@ def render(data, lang, t, section, paragraph, block, output_block, token):
                     'Οι καταλήξεις `.cpp`, `.cc`, `.cxx` και `.C` επιλέγουν αυτόματα C++17. Μπορείς να δώσεις `--std c++20` ή `--std c++23` αν υποστηρίζεται. Για τη δεύτερη επιλογή ο MSVC χρησιμοποιεί `/std:c++latest`. Στα Windows εκτέλεσε `.\\hello.exe`.')) +
         paragraph(t('Include the required standard headers first. Use `ελληνικά.hpp` or `ellinika.hpp` for C++. Keep `ελληνικά.h` for C. The Greek names are preprocessor macros, so avoid reusing them as variable names.',
                     'Πρόσθεσε πρώτα τις απαραίτητες τυπικές κεφαλίδες. Για C++ χρησιμοποίησε `ελληνικά.hpp` ή `ellinika.hpp`. Η `ελληνικά.h` προορίζεται για C. Τα ελληνικά ονόματα είναι μακροεντολές του προεπεξεργαστή, οπότε απόφυγε να τα χρησιμοποιείς ως ονόματα μεταβλητών.')))
+    body += section('reserved',t('What happened to register?', 'Τι έγινε με το register;'),
+        paragraph(t('In C++17 and later, `register` is reserved and has no use as a storage specifier. Replace an old declaration such as `register int i = 0;` with `int i = 0;`. The C spelling remains available when writing C.',
+                    'Από τη C++17 η λέξη `register` παραμένει δεσμευμένη χωρίς χρήση ως προσδιοριστής αποθήκευσης. Αντί για την παλιά δήλωση `register int i = 0;` γράψε `int i = 0;`. Η γραφή της C παραμένει διαθέσιμη σε κώδικα C.')))
     body += section('cpp-std', t('The standard namespace', 'Ο χώρος ονομάτων της τυπικής βιβλιοθήκης'),
         paragraph(t('Use `τυπική_βιβλιοθήκη::` or `τυπ::` with Greek library names. With `<vector>` included, `τυπ::διάνυσμα<ακ>`, `τυπ::διάν<ακ>` and `διάνυσμα<ακ>` all name `std::vector<int>`. You can also write `τυπ::vector<int>`.',
                     'Γράψε `τυπική_βιβλιοθήκη::` ή `τυπ::` πριν από ελληνικά ονόματα της βιβλιοθήκης. Με την κεφαλίδα `<vector>`, οι γραφές `τυπ::διάνυσμα<ακ>`, `τυπ::διάν<ακ>` και `διάνυσμα<ακ>` δηλώνουν τον ίδιο τύπο `std::vector<int>`. Μπορείς επίσης να γράψεις `τυπ::vector<int>`.')) +
@@ -100,25 +108,32 @@ def render(data, lang, t, section, paragraph, block, output_block, token):
                         output_block(expected, lang))
     body += '<p><a href="numbers.html">' + t('Numeric literals in C and C++', 'Αριθμητικές σταθερές σε C και C++') + '</a></p>'
     body += section('tools', t('Look up a name', 'Αναζήτηση ονόματος'),
-        block('ellinika-c cpp τυπ::διάνυσμα\nellinika-c translate hello.cpp --to english -o plain.cpp\nellinika-c translate plain.cpp --to greek --short -o short.cpp\nellinika-c preprocess hello.cpp') +
-        paragraph(t('Run `ellinika-c cpp` to list all names. Preprocessing expands macros and standard headers. Use `translate` in either direction. For example, `std::cout` becomes `τυπική_βιβλιοθήκη::ροή_εξόδου` or `τυπ::έξ_κ`. The `explain`, `lint`, `features` and `portability` commands cover C only. C++ diagnostics come from the selected compiler.',
-                    'Η εντολή `ellinika-c cpp` εμφανίζει όλα τα ονόματα. Η προεπεξεργασία αναπτύσσει τις μακροεντολές και τις τυπικές κεφαλίδες. Με την εντολή `translate` μεταφράζεις και προς τις δύο κατευθύνσεις. Για παράδειγμα, το `std::cout` γίνεται `τυπική_βιβλιοθήκη::ροή_εξόδου` ή `τυπ::έξ_κ`. Οι εντολές `explain`, `lint`, `features` και `portability` αφορούν μόνο τη C. Τα διαγνωστικά της C++ προέρχονται από τον επιλεγμένο μεταγλωττιστή.')))
+        block('ellinika-c cpp τυπ::διάνυσμα\nellinika-c cpp --header algorithm --std c++20\nellinika-c translate hello.cpp --to english -o plain.cpp\nellinika-c translate plain.cpp --to greek --short -o short.cpp\nellinika-c preprocess hello.cpp\nellinika-c explain hello.cpp\nellinika-c lint hello.cpp\nellinika-c portability hello.cpp --std c++20\nellinika-c features --std c++20 --json') +
+        paragraph(t('Run `ellinika-c cpp` to list all names. Preprocessing expands macros and standard headers. Use `translate` in either direction. For example, `std::cout` becomes `τυπική_βιβλιοθήκη::ροή_εξόδου` or `τυπ::έξ_κ`. Use `explain`, `lint` and `portability` offline. Run `features --std c++23` to check your C++ compiler and library. C++ diagnostics come from the selected compiler.',
+                    'Η εντολή `ellinika-c cpp` εμφανίζει όλα τα ονόματα. Η προεπεξεργασία αναπτύσσει τις μακροεντολές και τις τυπικές κεφαλίδες. Με την εντολή `translate` μεταφράζεις και προς τις δύο κατευθύνσεις. Για παράδειγμα, το `std::cout` γίνεται `τυπική_βιβλιοθήκη::ροή_εξόδου` ή `τυπ::έξ_κ`. Οι εντολές `explain`, `lint` και `portability` λειτουργούν τοπικά. Η `features --std c++23` ελέγχει τον μεταγλωττιστή και τη βιβλιοθήκη C++. Τα διαγνωστικά της C++ προέρχονται από τον επιλεγμένο μεταγλωττιστή.')))
+    body += section('modes', t('Choosing a C++ mode', 'Επιλογή έκδοσης C++'),
+        paragraph(t('The tables show the earliest mode supported by Ελληνικά-C for each name. C++17 is the default. Try parsing integers with `std::from_chars`, viewing an array with `std::span` or returning a value or error with `std::expected`. Run these commands from the source directory.',
+                    'Οι πίνακες δείχνουν την πρώτη έκδοση που υποστηρίζει το Ελληνικά-C για κάθε όνομα. Η προεπιλογή είναι η C++17. Δοκίμασε να διαβάσεις ακεραίους με `std::from_chars`, να προσπελάσεις έναν πίνακα με `std::span` ή να επιστρέψεις τιμή ή σφάλμα με `std::expected`. Εκτέλεσε τις εντολές από τον κατάλογο του πηγαίου κώδικα.')) +
+        block('ellinika-c compile examples/cpp-lib-parse.cpp -o parse\nellinika-c compile examples/cpp-lib-span.cpp --std c++20 -o span\nellinika-c compile examples/cpp-lib-expected.cpp --std c++23 -o expected'))
     for key, title, group in [
         ('shared', t('Names shared with C', 'Κοινά ονόματα με τη C'), rows[:len(data['cpp']['shared'])]),
         ('keywords', t('C++ keywords and specifiers', 'Λέξεις κλειδιά και προσδιοριστές της C++'), [e for e in data['cpp']['entries'] if not e.get('header')]),
         ('library', t('Standard library', 'Τυπική βιβλιοθήκη'), [e for e in rows if e.get('header')])]:
-        head = ['C++', t('Full name', 'Πλήρες όνομα'), t('Short form', 'Σύντομη γραφή')]
+        head = ['C++', t('Full name', 'Πλήρες όνομα'), t('Short form', 'Σύντομη γραφή'), t('Minimum mode', 'Ελάχιστη έκδοση')]
         if key == 'library':
             head.append(t('Header', 'Κεφαλίδα'))
-        table = '<table><thead><tr>' + ''.join('<th scope="col">'+v+'</th>' for v in head) + '</tr></thead><tbody>'
+        table = f'<div class="cpp-table" tabindex="0" role="region" aria-label="{escape(title)}"><table><thead><tr>' + ''.join('<th scope="col">'+v+'</th>' for v in head) + '</tr></thead><tbody>'
         for e in sorted(group, key=lambda x:x['c']):
-            values = [e['c'], e['greek'], e.get('short') or '—']
+            values = [e['c'], e['greek'], e.get('short') or '—', e.get('standard', 'C++17')]
             if e.get('header'):
                 values.append('<' + e['header'] + '>')
             row_tag = '<tr>' if key == 'shared' else f'<tr id="{anchor(e)}">'
             cells = ['<code>' + escape(v) + '</code>' for v in values]
-            if key == 'library':
-                cells[0] = f'<a href="{member_path(e)}">{cells[0]}</a>'
+            if e.get('header'):
+                cells[-1] = f'<a href="cpp-headers/{e["header"]}.html">{cells[-1]}</a>'
+            cells[0] = f'<a href="{member_path(e)}">{cells[0]}</a>'
             table += row_tag + ''.join('<td>' + v + '</td>' for v in cells) + '</tr>'
-        body += section(key, title, table + '</tbody></table>')
+            if key != 'library':
+                table += f'<tr class="cpp-meaning"><td colspan="{len(head)}">' + paragraph(e['summary_' + lang]) + '</td></tr>'
+        body += section(key, title, table + '</tbody></table></div>')
     return body

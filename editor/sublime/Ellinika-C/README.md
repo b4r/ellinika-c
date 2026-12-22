@@ -1,6 +1,6 @@
 # Ελληνικά-C for Sublime Text 4
 
-Generated from `docs/catalog.json` (3,328 usable aliases). The syntax definitions inherit Sublime Text's built-in C grammar and prepend Ελληνικά-C semantic scopes; no colors are hard-coded.
+Generated from `docs/catalog.json` (3,350 usable aliases). The syntax definitions inherit Sublime Text's built-in C grammar and prepend Ελληνικά-C semantic scopes; no colors are hard-coded.
 
 ## Install
 

@@ -10,6 +10,8 @@ import struct
 import subprocess
 import tarfile
 import tempfile
+import shutil
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -80,6 +82,9 @@ def smoke(binary, system, arch):
             if len(pages) != len(catalog['entries']) or any(
                     not (edition/page).is_file() for page in ('cpp.html','numbers.html','index.html')):
                 raise ValueError(f'Incomplete {lang} manual ({len(pages)} entries)')
+            header_pages = list((edition/'cpp-headers').glob('*.html'))
+            if len(header_pages)!=107 or not (edition/'cpp-members.html').is_file():
+                raise ValueError(f'Incomplete C++ header or method guides in {lang}')
         # Only the compiler bridge can supply these headers in this directory.
         source = """#include <ellinika-c/ellinika_language.h>
 #include <ellinika-c/ellinika_stdio.h>
@@ -96,7 +101,22 @@ def smoke(binary, system, arch):
             run(binary, 'compile', ROOT/'examples'/(name+'.cpp'), '-o', program)
             if run(work/program) != ('1 2 3 4' if name == 'cpp-mixed' else '42'):
                 raise ValueError(f'{name} produced unexpected output')
-        print('PASS  C++17 namespace and numeric literals')
+        run(binary, 'compile', ROOT/'examples/cpp-members.cpp', '-o', program)
+        if run(work/program) != '42':
+            raise ValueError('Greek method calls failed')
+        print('PASS  C++17 namespace, method calls and numeric literals')
+        source = ROOT/'examples/cpp-lib-span.cpp'
+        run(binary, 'lint', source)
+        if 'std::span' not in run(binary, 'explain', source):
+            raise ValueError('Missing C++20 name in explanation')
+        audit = json.loads(run(binary, 'portability', source, '--std', 'c++20', '--json'))
+        if audit['target_standard'] != 'c++20' or audit['issues']:
+            raise ValueError('Incorrect C++20 portability result')
+        if run(binary, 'cpp', 'std::span', '--example') != source.read_text(encoding='utf-8').strip():
+            raise ValueError('Missing standalone Greek example')
+        if 'std::span' not in run(binary, 'cpp', 'std::span', '--example=en'):
+            raise ValueError('Missing standalone C++ example')
+        print('PASS  C++ source analysis')
         for src, ext, expected in [('sample.c', '.c', '42'),
                                    (ROOT/'examples/cpp-mixed.cpp', '.cpp', '1 2 3 4')]:
             plain, greek = 'plain'+ext, 'greek'+ext
@@ -111,6 +131,36 @@ def smoke(binary, system, arch):
                     raise ValueError(f'{path} produced unexpected output')
         print('PASS  C and C++ translation in both directions')
 
+
+
+def package_binary(build, system, arch, members):
+    """Write one native release asset with fixed metadata and root-level names."""
+    stem = f'ellinika-c-{system}-{arch}'
+    if system == 'windows':
+        archive = build / (stem + '.zip')
+        with zipfile.ZipFile(archive, 'w') as out:
+            for path, name, mode in members:
+                # A new ZipInfo fixes the timestamp at the ZIP epoch and avoids
+                # carrying local paths, Windows attributes or extended fields.
+                info = zipfile.ZipInfo(name)
+                info.create_system = 3
+                info.external_attr = (0o100000 | mode) << 16
+                info.compress_type = zipfile.ZIP_DEFLATED
+                with path.open('rb') as src, out.open(info, 'w') as dest:
+                    shutil.copyfileobj(src, dest)
+        return archive
+
+    archive = build / (stem + '.tar.gz')
+    with archive.open('wb') as raw, gzip.GzipFile(
+            filename='', mode='wb', fileobj=raw, mtime=0, compresslevel=6) as gz:
+        with tarfile.open(fileobj=gz, mode='w') as out:
+            for path, name, mode in members:
+                info = tarfile.TarInfo(name)
+                info.mode = mode
+                info.size = path.stat().st_size
+                with path.open('rb') as stream:
+                    out.addfile(info, stream)
+    return archive
 
 
 def main():
@@ -129,17 +179,7 @@ def main():
         verify_musl(binary, args.arch)
         members.append((Path('/usr/share/doc/musl/copyright'), 'musl-COPYRIGHT', 0o644))
     smoke(binary, system, args.arch)
-    archive = build/f'ellinika-c-{args.system}-{args.arch}.tar.gz'
-    # Do not publish local account names, paths, IDs or file timestamps.
-    with archive.open('wb') as raw, gzip.GzipFile(
-            filename='', mode='wb', fileobj=raw, mtime=0, compresslevel=6) as gz:
-        with tarfile.open(fileobj=gz, mode='w') as out:
-            for path, name, mode in members:
-                info = tarfile.TarInfo(name)
-                info.mode = mode
-                info.size = path.stat().st_size
-                with path.open('rb') as stream:
-                    out.addfile(info, stream)
+    archive = package_binary(build, args.system, args.arch, members)
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     print(f'{digest}  {archive.name}')
     if os.environ.get('GITHUB_STEP_SUMMARY'):

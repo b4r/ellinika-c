@@ -37,7 +37,7 @@ cd "$TMP"
 ./ellinika-c history | grep '<stdalign.h>' >/dev/null
 pass 'embedded CLI manual/search/learning/history guide'
 ./ellinika-c βοήθεια | grep 'compile | μεταγλώττιση' >/dev/null || fail 'Greek help alias regression'
-./ellinika-c πρόοδος | grep '1,593' >/dev/null || fail 'consolidated progress/handoff missing'
+./ellinika-c πρόοδος | grep '1,604' >/dev/null || fail 'consolidated progress/handoff missing'
 if ./ellinika-c complie >typo.out 2>typo.err; then fail 'typo command unexpectedly executed'; fi
 grep -q 'compile' typo.err || fail 'command typo suggestion missing'
 if ./ellinika-c show αποδεσμεφσε >show-typo.out 2>show-typo.err; then fail 'misspelled symbol unexpectedly matched exactly'; fi
@@ -96,7 +96,7 @@ for line in syntax:
         if m:
             seen.append(m.group(1).replace(r'\\/', '/').replace(r'\\\\','\\'))
 assert set(seen)==expected, (len(set(seen)),len(expected),sorted(expected-set(seen))[:10],sorted(set(seen)-expected)[:10])
-assert len(seen)==len(expected)==manifest['alias_count']==3328
+assert len(seen)==len(expected)==manifest['alias_count']==3350
 long_names={g for g in expected if len(g.encode('utf-8'))>80}
 assert manifest['vim_keyword_alias_count']==len(expected - long_names)
 assert manifest['vim_regex_alias_count']==len(long_names)

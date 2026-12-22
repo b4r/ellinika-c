@@ -49,7 +49,8 @@
       li.append(link, element('span', greek ? 'Μάθημα C' : 'Learn C', 'meta'));
       return li;
     }
-    li.append(link, element('code', row.greek, 'alias'));
+    li.append(link);
+    if (row.greek) li.append(element('code', row.greek, 'alias'));
     if (row.short) {
       const tag = element('span', '', 'short-form');
       tag.append(greek ? 'Σύντομη γραφή ' : 'Short form ', element('code', row.short));

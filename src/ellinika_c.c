@@ -414,6 +414,14 @@ static bool alias_list_matches(const char *aliases,const char *q){
     return false;
 }
 static const struct Entry *find_entry_exact(const char *name){
+    /* C identifiers are case-sensitive. Try literal spellings first so that
+       PRIX32 and PRIx32, for instance, do not collapse into the same row. */
+    if(!name || !*name)return NULL;
+    for(size_t i=0;i<ENTRY_COUNT;i++)if(!strcmp(ENTRIES[i].c,name))return &ENTRIES[i];
+    for(size_t i=0;i<ENTRY_COUNT;i++){
+        const struct Entry *e=&ENTRIES[i];
+        if(!strcmp(e->id,name) || !strcmp(e->greek,name) || !strcmp(e->short_name,name))return e;
+    }
     char q[1024];normalize(name,q,sizeof(q));
     for(size_t i=0;i<ENTRY_COUNT;i++){
         char a[512],b[512],c[512];
@@ -452,13 +460,15 @@ static void usage(FILE *f){
         {"  --to | --προς","greek (el) / english (en)"},
         {"  --short | --σύντομα","Greek short names / σύντομες γραφές"},
         {"  --full | --πλήρη","Greek full names / πλήρεις γραφές"},
-        {"explain | εξήγησε","FILE.c"},
-        {"lint | έλεγχος","FILE.c [--warnings-ok]"},
-        {"portability | φορητότητα","FILE.c [--std STD]"},
+        {"explain | εξήγησε","FILE"},
+        {"lint | έλεγχος","FILE [--warnings-ok]"},
+        {"portability | φορητότητα","FILE [--std STD]"},
         {"","Αναφορά / Reference"},
-        {"show | δείξε","NAME"},
+        {"show | δείξε","NAME [--example[=el|en]]"},
         {"search | αναζήτηση","TERM"},
-        {"cpp | συνσυν","[NAME]   e.g. τυπ::έξ_κ"},
+        {"cpp | συνσυν","[NAME [--example[=el|en]]]  τυπ::έξ_κ"},
+        {"  --header | --κεφαλίδα","[HEADER] [--std c++17|c++20|c++23]"},
+        {"  --example | --παράδειγμα","el: Ελληνικά / en: C, C++"},
         {"literals | σταθερές","[NAME]   β16(0ab3), β8(52), β2(101010)"},
         {"standards | πρότυπα","STD"},
         {"header | κεφαλίδα","HEADER"},
@@ -496,7 +506,7 @@ static void usage(FILE *f){
         {"--raw-diagnostics | --ακατέργαστα-διαγνωστικά",""},
         {"","Πρότυπα / Standards"},
         {"C (CC)","knr c89 c90 c95 c99 c11 c17 c23 c2y"},
-        {"C++ (CXX)","c++17 c++20 c++23   (.cpp .cc .cxx .C)"},
+        {"C++ (CXX)","c++17 c++20 c++23   (.cpp .cc .cxx .C .cppm)"},
         {"Default / Προεπιλογή","c17 / c++17"},
         {"","Υποεντολές / Subcommands"},
         {"docs","install | list | path | update | verify"},
@@ -537,9 +547,20 @@ static int cmd_history(void){
     return 0;
 }
 
+static bool cpp_profile(const char *s);
+static void print_cpp_alias(const struct CppAlias *e,bool detailed);
+
 static int cmd_standards(const char *edition){
+    if(cpp_profile(edition)){
+        printf("Ελληνικά-C++ %s — supported names / διαθέσιμα ονόματα\n",edition);
+        printf("ellinika-c features --std %s\n\n",edition);
+        for(size_t i=0;i<CPP_ALIAS_COUNT;i++)
+            if(atoi(CPP_ALIASES[i].standard+3)<=atoi(edition+3))
+                print_cpp_alias(&CPP_ALIASES[i],false);
+        return 0;
+    }
     const char *key=canonical_c_standard(edition);
-    if(!key){fprintf(stderr,"standards/πρότυπα: επίλεξε knr, c89, c90, c95, c99, c11, c17, c23 ή c2y\n");return 2;}
+    if(!key){fprintf(stderr,"standards/πρότυπα: επίλεξε knr, c89, c90, c95, c99, c11, c17, c23, c2y, c++17, c++20, c++23\n");return 2;}
     char path[64];snprintf(path,sizeof(path),"docs/standards-%s.txt",key);
     const struct Resource *r=find_resource(path);
     if(!r){fprintf(stderr,"Embedded standards guide missing: %s\n",path);return 1;}
@@ -649,8 +670,10 @@ static void print_cpp_alias(const struct CppAlias *e,bool detailed){
     printf("%s",e->name);
     if(*e->short_name)printf(" / %s",e->short_name);
     printf(" -> %s  [C++]",e->target);
+    if(*e->header)printf(" <%s>",e->header);
+    for(size_t j=0;e->other_headers[j];j++)printf(" <%s>",e->other_headers[j]);
+    printf("  [%s]",e->standard);
     if(*e->header){
-        printf(" <%s>",e->header);
         if(detailed){
             const char *prefixes[]={CPP_NAMESPACE,CPP_NAMESPACE_SHORT};
             for(size_t i=0;i<2;i++){
@@ -662,7 +685,21 @@ static void print_cpp_alias(const struct CppAlias *e,bool detailed){
     putchar('\n');
 }
 
-static size_t cpp_matches(const char *name,bool search){
+enum ExampleMode { EX_NONE, EX_GREEK, EX_PLAIN, EX_INVALID };
+
+static enum ExampleMode example_option(const char *arg){
+    if(!longopt_is(arg,"example","παράδειγμα"))return EX_INVALID;
+    const char *value=longopt_inline_value(arg,"example","παράδειγμα");
+    if(!value || !strcmp(value,"el"))return EX_GREEK;
+    return !strcmp(value,"en")?EX_PLAIN:EX_INVALID;
+}
+
+static int emit_source(const struct SourcePair *pair,enum ExampleMode mode){
+    const char *code=mode==EX_GREEK?pair->greek:pair->plain;
+    return fputs(code,stdout)==EOF || fflush(stdout)!=0;
+}
+
+static size_t cpp_matches(const char *name,bool search,const struct CppAlias **selected){
     char query[2048]="";
     if(name)normalize(name,query,sizeof(query));
     if(name && !*query)return 0;
@@ -675,11 +712,11 @@ static size_t cpp_matches(const char *name,bool search){
         if(normalized_equal(prefix,CPP_NAMESPACE) || normalized_equal(prefix,CPP_NAMESPACE_SHORT)){
             qualified=true;
             name=scope+2;
-            if(strstr(name,"::"))return 0;
+            if(!strncmp(name,"std::",5))return 0;
             normalize(name,query,sizeof(query));
         }
     }
-    if(!qualified && (!name || normalized_equal(name,"std") ||
+    if(!selected && !qualified && (!name || normalized_equal(name,"std") ||
         normalized_equal(name,CPP_NAMESPACE) || normalized_equal(name,CPP_NAMESPACE_SHORT))){
         printf("%s / %s -> std  [C++]\n",CPP_NAMESPACE,CPP_NAMESPACE_SHORT);
         matches++;
@@ -689,6 +726,10 @@ static size_t cpp_matches(const char *name,bool search){
         const struct CppAlias *e=&CPP_ALIASES[i];
         if(qualified && !*e->header)continue;
         if(qualified && (!*name || normalized_equal(name,e->target+5))){
+            if(selected){
+                if(!*name)return 0;
+                *selected=e;return 1;
+            }
             print_cpp_alias(e,*name!=0);matches++;continue;
         }
         if(search){
@@ -698,14 +739,107 @@ static size_t cpp_matches(const char *name,bool search){
             if(!strstr(normalized,query))continue;
         }else if(name && !normalized_equal(name,e->target) && !normalized_equal(name,e->name) &&
                  (!*e->short_name || !normalized_equal(name,e->short_name)))continue;
+        if(selected){*selected=e;return 1;}
         print_cpp_alias(e,name && *name && (!search || qualified));
         matches++;
     }
     return matches;
 }
 
+static bool cpp_method_matches(const struct CppMethod *m,const char *name){
+    return normalized_equal(name,m->target) || normalized_equal(name,m->name) ||
+           normalized_equal(name,m->short_name);
+}
+
+static int cmd_example(bool cpp,const char *name,const char *opt){
+    enum ExampleMode mode=example_option(opt);
+    if(mode==EX_INVALID || !*name){
+        fputs("Usage: ellinika-c show|cpp NAME --example[=el|en]\n",stderr);
+        return 2;
+    }
+    if(!cpp){
+        const struct Entry *e=find_entry_exact(name);
+        if(e)return emit_source(&C_PROGRAMS[e-ENTRIES],mode);
+    }else if(name[0]=='.' && name[1]){
+        for(size_t i=0;i<CPP_METHOD_COUNT;i++){
+            const struct CppMethod *m=&CPP_METHODS[i];
+            if(cpp_method_matches(m,name+1))
+                return emit_source(&CPP_METHOD_PROGRAMS[m->example],mode);
+        }
+    }
+    const struct CppAlias *selected=NULL;
+    if(cpp_matches(name,false,&selected))
+        return emit_source(&CPP_PROGRAMS[selected-CPP_ALIASES],mode);
+    fprintf(stderr,"No example / Δεν βρέθηκε παράδειγμα: %s\n",name);
+    return 1;
+}
+
+/* Catalog lookup is intentionally independent of the installed compiler.
+   A name can be declared by multiple headers, e.g. std::move. */
+static bool cpp_in_header(const struct CppAlias *e,const char *header){
+    if(!strcmp(e->header,header))return true;
+    for(size_t i=0;e->other_headers[i];i++)
+        if(!strcmp(e->other_headers[i],header))return true;
+    return false;
+}
+
+static int cmd_cpp_header(int argc,char **argv){
+    const char *header=longopt_inline_value(argv[2],"header","κεφαλίδα");
+    const char *mode="c++23";
+    int i=3;
+    if(!header && i<argc && strncmp(argv[i],"--",2))header=argv[i++];
+    if(header && !*header)goto bad;
+    if(i<argc){
+        if(!longopt_is(argv[i],"std","πρότυπο"))goto bad;
+        mode=longopt_inline_value(argv[i++],"std","πρότυπο");
+        if(!mode && i<argc)mode=argv[i++];
+        if(!mode || !cpp_profile(mode) || i!=argc)goto bad;
+    }
+    int level=atoi(mode+3);
+    for(size_t h=0;h<CPP_HEADER_COUNT;h++){
+        const struct CppHeader *guide=&CPP_HEADERS[h];
+        if(header && strcmp(header,guide->name))continue;
+        if(atoi(guide->standard+3)>level){
+            if(!header)continue;
+            fprintf(stderr,"<%s> requires / απαιτεί %s\n",header,guide->standard);
+            return 1;
+        }
+        size_t count=0;
+        for(size_t j=0;j<CPP_ALIAS_COUNT;j++){
+            const struct CppAlias *e=&CPP_ALIASES[j];
+            if(atoi(e->standard+3)>level || !cpp_in_header(e,guide->name))continue;
+            if(header)print_cpp_alias(e,false);
+            count++;
+        }
+        printf("<%s>  [%s]  %zu names / ονόματα\n",guide->name,mode,count);
+        if(header)return 0;
+    }
+    if(!header)return 0;
+    fprintf(stderr,"Unknown C++ header / Άγνωστη κεφαλίδα C++: %s\n",header);
+    return 1;
+bad:
+    fputs("Usage: ellinika-c cpp --header [HEADER] [--std c++17|c++20|c++23]\n",stderr);
+    return 2;
+}
+
 static int cmd_cpp(const char *name){
-    if(cpp_matches(name,false))return 0;
+    if(name && normalized_equal(name,"register")){
+        puts("register  [C++] reserved and unused from C++17. Omit it in new code.");
+        puts("Δεσμευμένη λέξη χωρίς χρήση από τη C++17. Παράλειψέ την σε νέο κώδικα.");
+        return 0;
+    }
+    if(name && name[0]=='.'){
+        size_t count=0;
+        for(size_t i=0;i<CPP_METHOD_COUNT;i++){
+            const struct CppMethod *m=&CPP_METHODS[i];
+            if(name[1] && !cpp_method_matches(m,name+1))continue;
+            printf(".%s / .%s -> .%s  [C++] <ellinika-c/ellinika_members.hpp>\n",
+                   m->name,m->short_name,m->target);
+            count++;
+        }
+        if(count)return 0;
+    }
+    if(cpp_matches(name,false,NULL))return 0;
     fprintf(stderr,"Άγνωστο όνομα C++ / Unknown C++ name: %s\n",name?name:"");
     return 1;
 }
@@ -722,7 +856,7 @@ static int cmd_search(int argc,char **argv){
         if(e->short_name[0]) printf("  Σύντομη γραφή / Short form  %s\n",e->short_name);
         found++;
     }
-    if(cpp_matches(query,true))found++;
+    if(cpp_matches(query,true,NULL))found++;
     if(literal_matches(query,true))found++;
     if(!found){fprintf(stderr,"Δεν βρέθηκαν αποτελέσματα.\n");suggest_entries(query,stderr);return 1;} return 0;
 }
@@ -730,7 +864,7 @@ static int cmd_search(int argc,char **argv){
 static int cmd_show(const char *name){
     const struct Entry *e=find_entry_exact(name);
     if(!e){
-        if(cpp_matches(name,false) || literal_matches(name,false))return 0;
+        if(cpp_matches(name,false,NULL) || literal_matches(name,false))return 0;
         fprintf(stderr,"Δεν υπάρχει ακριβές ταίριασμα για '%s'.\n",name);
         suggest_entries(name,stderr);
         return 1;
@@ -798,6 +932,17 @@ static int cmd_coverage(void){
     printf("C17 incorporated DRs      %d/%d (0 major edition changes)\n",COVERAGE_C17_DR_DOCUMENTED,COVERAGE_C17_DR_TOTAL);
     printf("C23 evolution changes     %d/%d\n",COVERAGE_C23_EVOLUTION_DOCUMENTED,COVERAGE_C23_EVOLUTION_TOTAL);
     printf("C23 lifecycle             %d/%d removed; %d/%d deprecated\n",COVERAGE_C23_REMOVED_DOCUMENTED,COVERAGE_C23_REMOVED_TOTAL,COVERAGE_C23_DEPRECATED_DOCUMENTED,COVERAGE_C23_DEPRECATED_TOTAL);
+    printf("C++23 keyword mappings    %d/%d (register is reserved and unused)\n",CPP_KEYWORDS,CPP_TOTAL_KEYWORDS);
+    printf("C++ header guides         %zu (C++17 through C++23)\n",CPP_HEADER_COUNT);
+    printf("C++ opt-in methods        %zu\n",CPP_METHOD_COUNT);
+    printf("C++ method example pairs  %zu\n",sizeof(CPP_METHOD_PROGRAMS)/sizeof(*CPP_METHOD_PROGRAMS));
+    printf("C++ library names         %zu\n",CPP_LIBRARY_COUNT);
+    puts("C++ name inventories (selected names only, overloads excluded)");
+    for(size_t i=0;i<sizeof(CPP_INVENTORIES)/sizeof(*CPP_INVENTORIES);i++){
+        const struct CppInventory *p=&CPP_INVENTORIES[i];
+        printf("  %-20s  %d/%d\n",p->header,p->mapped,p->total);
+    }
+    printf("C++ example pairs         %zu (reference and header guides)\n",CPP_EXAMPLE_COUNT);
     puts("\nPrimary header audits:");
     for(size_t i=0;i<HEADER_AUDIT_COUNT;i++){
         printf("  %-12s %d/%d%s\n",HEADER_AUDITS[i].header,HEADER_AUDITS[i].covered,HEADER_AUDITS[i].total,HEADER_AUDITS[i].covered==HEADER_AUDITS[i].total?"  ✓":"");
@@ -923,6 +1068,10 @@ static size_t pp_number_end(const char *s,size_t n,size_t i){
     return i;
 }
 
+static bool cpp_source(const char *src);
+static bool tr_continued(const char *s,size_t newline);
+static size_t tr_quoted(const char *s,size_t n,size_t i,bool cpp);
+static const struct CppAlias *tr_cpp_alias(const char *p,size_t n,bool greek,bool member);
 #include "lint.inc"
 
 static bool token_equals_line_item(const char *list,const char *p,size_t n){
@@ -976,7 +1125,7 @@ struct LiteralUse {size_t count,line;};
 /* A helper consumes one unprefixed literal token. Recreate it from the
    original bytes, never by converting a decimal through binary floating point. */
 static size_t literal_call(const char *s,size_t len,size_t i,size_t j,FILE *out,
-                           struct LiteralUse *uses,size_t line){
+                           struct LiteralUse *uses,size_t line,bool cpp){
     if((unsigned char)s[i]<128)return 0;
     size_t k;
     for(k=0;k<LITERAL_COUNT;k++){
@@ -986,6 +1135,7 @@ static size_t literal_call(const char *s,size_t len,size_t i,size_t j,FILE *out,
     }
     if(k==LITERAL_COUNT)return 0;
     const struct LiteralAlias *e=&LITERALS[k];
+    if(cpp && *e->suffix)return 0; /* Decimal helper macros exist only in C. */
     while(j<len && isspace((unsigned char)s[j]))j++;
     if(j==len || s[j++]!='(')return 0;
     while(j<len && isspace((unsigned char)s[j]))j++;
@@ -1024,7 +1174,7 @@ static int scan_alias_tokens(const char *src,size_t len,size_t *counts,size_t *f
             }
             if(ident_byte(c) && !(c>='0'&&c<='9')){
                 size_t j=i+1;while(j<len&&ident_byte((unsigned char)src[j]))j++;
-                size_t end=literal_call(src,len,i,j,translated,literal_uses,line);
+                size_t end=literal_call(src,len,i,j,translated,literal_uses,line,false);
                 if(end){
                     while(i<end)if(src[i++]=='\n')line++;
                     continue;
@@ -1088,7 +1238,6 @@ static int cmd_explain_source(const char *path){
 
 static int entry_newer_than_profile(const struct Entry *e,const char *profile);
 
-static bool cpp_source(const char *src);
 static int token_has_nonascii(const char *p,size_t n){for(size_t i=0;i<n;i++)if((unsigned char)p[i]>=0x80)return 1;return 0;}
 #include "translate.inc"
 
@@ -1107,7 +1256,7 @@ static int translate_historical_tokens(const char *src,size_t len,FILE *out){
             if(c=='\''){fputc(c,out);i++;st=LEX_CHAR;continue;}
             if(ident_byte(c)&&!(c>='0'&&c<='9')){
                 size_t j=i+1;while(j<len&&ident_byte((unsigned char)src[j]))j++;
-                size_t end=literal_call(src,len,i,j,out,NULL,0);
+                size_t end=literal_call(src,len,i,j,out,NULL,0,false);
                 if(end){i=end;continue;}
                 const struct Entry *e=find_greek_alias_token(src+i,j-i);
                 if(e)fputs(e->c,out);
@@ -1228,7 +1377,10 @@ static enum CompilerKind compiler_kind(const char *path){
 static bool cpp_source(const char *src){
     const char *ext=strrchr(src,'.');
     return ext && (!strcmp(ext,".C") || !strcasecmp(ext,".cpp") ||
-                   !strcasecmp(ext,".cc") || !strcasecmp(ext,".cxx"));
+                   !strcasecmp(ext,".cc") || !strcasecmp(ext,".cxx") ||
+                   !strcmp(ext,".H") || !strcasecmp(ext,".hpp") ||
+                   !strcasecmp(ext,".hh") || !strcasecmp(ext,".hxx") ||
+                   !strcasecmp(ext,".cppm") || !strcasecmp(ext,".ixx"));
 }
 
 static bool cpp_profile(const char *s){
@@ -1369,7 +1521,7 @@ static const char *compiler_std_option(enum CompilerKind kind,const char *cstand
 
 static int compiler_syntax_probe(struct Compiler *cc,const char *cstandard,const char *tmp,const char *name,const char *source){
     char src[PATH_MAX],obj[PATH_MAX];
-    if(snprintf(src,sizeof(src),"%s/%s.c",tmp,name)>=(int)sizeof(src))return 0;
+    if(snprintf(src,sizeof(src),"%s/%s.%s",tmp,name,cpp_profile(cstandard)?"cpp":"c")>=(int)sizeof(src))return 0;
     if(snprintf(obj,sizeof(obj),"%s/%s.obj",tmp,name)>=(int)sizeof(obj))return 0;
     if(write_file(src,source,strlen(source),0644u))return 0;
     int rc=1;
@@ -1441,8 +1593,8 @@ struct FeatureReport {
     struct Compiler compiler;
     int mode_ok;
     struct FeatureMacroValue macros[32]; size_t macro_count;
-    struct ProbeResult headers[64]; size_t header_count;
-    struct ProbeResult apis[32]; size_t api_count;
+    struct ProbeResult headers[CPP_HEADER_COUNT]; size_t header_count;
+    struct ProbeResult apis[CPP_ALIAS_COUNT]; size_t api_count;
     struct ProbeResult language[32]; size_t language_count;
 };
 
@@ -1491,8 +1643,11 @@ static int feature_header_since_rank(const char *h){
     return 90;
 }
 
+#include "cpp_features.inc"
+
 static int build_feature_report(const char *cstandard,struct FeatureReport *r){
     memset(r,0,sizeof(*r));
+    if(cstandard && cpp_profile(cstandard))return build_cpp_features(cstandard,r);
     const char *canonical=canonical_c_standard(cstandard&&*cstandard?cstandard:"c23");
     if(!canonical)return 2;
     snprintf(r->standard,sizeof(r->standard),"%s",canonical);
@@ -1516,6 +1671,17 @@ static int build_feature_report(const char *cstandard,struct FeatureReport *r){
           {"tgmath sqrt","#include <tgmath.h>\nint main(void){double x=sqrt(4.0);return x==2.0?0:1;}","C99"},
         };
         for(size_t i=0;i<sizeof(apis)/sizeof(apis[0]);i++){if(feature_standard_rank(apis[i].since)>requested_rank)continue;char name[32];snprintf(name,sizeof(name),"api%zu",i);int ok=compiler_syntax_probe(&r->compiler,r->standard,tmp,name,apis[i].code);probe_result_set(&r->apis[r->api_count++],apis[i].label,apis[i].since,ok);}
+        if(requested_rank>=feature_standard_rank("C11")){
+            for(size_t i=0;i<sizeof(ANNEX_K_NAMES)/sizeof(*ANNEX_K_NAMES);i++){
+                char code[256];
+                snprintf(code,sizeof(code),
+                    "#define __STDC_WANT_LIB_EXT1__ 1\n#include <string.h>\n"
+                    "#ifndef __STDC_LIB_EXT1__\n#error Annex K unavailable\n#endif\n"
+                    "int main(void){(void)&%s;return 0;}\n",ANNEX_K_NAMES[i]);
+                int ok=compiler_syntax_probe(&r->compiler,r->standard,tmp,"annex_k",code);
+                probe_result_set(&r->apis[r->api_count++],ANNEX_K_NAMES[i],"C11",ok);
+            }
+        }
         if(feature_standard_rank(r->standard)>=123){
             static const struct FeatureProbe lang[]={
               {"bool / true / false","int main(void){bool x=true;return x?0:1;}","C23"},
@@ -1544,26 +1710,30 @@ static void feature_report_json(FILE *f,const struct FeatureReport *r){
     fprintf(f,",\n  \"standard_mode\": ");json_puts_escaped(f,r->standard);fprintf(f,",\n  \"compiler\": {\n    \"path\": ");json_puts_escaped(f,r->compiler.path?r->compiler.path:"");
     fprintf(f,",\n    \"style\": ");json_puts_escaped(f,r->compiler.kind==COMPILER_MSVC?"msvc":"gcc-clang");
     fprintf(f,",\n    \"backend_mode\": ");json_puts_escaped(f,backend?backend:"unsupported");
-    fprintf(f,",\n    \"profile_kind\": ");json_puts_escaped(f,profile?profile->kind:"unknown");
-    fprintf(f,",\n    \"exact_standard_mode\": %s",profile&&profile->compiler_exact?"true":"false");
+    fprintf(f,",\n    \"profile_kind\": ");json_puts_escaped(f,profile?profile->kind:"published-standard");
+    fprintf(f,",\n    \"exact_standard_mode\": %s",(profile?profile->compiler_exact:(r->compiler.kind!=COMPILER_MSVC || strcmp(r->standard,"c++23")))?"true":"false");
     fprintf(f,",\n    \"mode_supported\": %s\n  },\n",r->mode_ok?"true":"false");
     fprintf(f,"  \"implementation\": {\n");for(size_t i=0;i<r->macro_count;i++){fprintf(f,"    ");json_puts_escaped(f,r->macros[i].key);fprintf(f,": ");json_puts_escaped(f,r->macros[i].value);fprintf(f,"%s\n",i+1<r->macro_count?",":"");}fprintf(f,"  },\n");
     fprintf(f,"  \"headers\": {\n");for(size_t i=0;i<r->header_count;i++){fprintf(f,"    ");json_puts_escaped(f,r->headers[i].label);fprintf(f,": %s%s\n",r->headers[i].ok?"true":"false",i+1<r->header_count?",":"");}fprintf(f,"  },\n");
     fprintf(f,"  \"api_probes\": {\n");for(size_t i=0;i<r->api_count;i++){fprintf(f,"    ");json_puts_escaped(f,r->apis[i].label);fprintf(f,": {\"available\": %s, \"since\": ",r->apis[i].ok?"true":"false");json_puts_escaped(f,r->apis[i].since);fprintf(f,"}%s\n",i+1<r->api_count?",":"");}fprintf(f,"  },\n");
     fprintf(f,"  \"language_features\": {\n");for(size_t i=0;i<r->language_count;i++){fprintf(f,"    ");json_puts_escaped(f,r->language[i].label);fprintf(f,": %s%s\n",r->language[i].ok?"true":"false",i+1<r->language_count?",":"");}fprintf(f,"  },\n");
+    if(cpp_profile(r->standard)){
+        fputs("  \"meaning\": \"C++ header and name lookup probes use the selected CXX mode. A name can be declared without all overloads or link support. Compile and run the complete program to check both.\"\n}\n",f);
+        return;
+    }
     fprintf(f,"  \"meaning\": \"A true probe means this compiler/header combination accepted the specific test in the selected mode; it is not a claim of complete standards conformance.\"\n}\n");
 }
 static void feature_report_text(FILE *f,const struct FeatureReport *r){
     const struct CStandardProfile *profile=find_c_standard_profile(r->standard);
     const char *backend=compiler_std_option(r->compiler.kind,r->standard);
-    fprintf(f,"Ελληνικά-C host feature detection\nPlatform : %s/%s\nCompiler : %s [%s]\nProfile  : %s (%s)\nBackend  : %s%s\n\n",platform_name(),architecture_name(),r->compiler.path?r->compiler.path:"MISSING",r->compiler.kind==COMPILER_MSVC?"MSVC-style":"GCC/Clang-style",profile?profile->label:r->standard,profile?profile->kind:"unknown",backend?backend:"unsupported",profile&&!profile->compiler_exact?" [compatibility/draft mapping]":"");
+    fprintf(f,"Ελληνικά-C host feature detection\nPlatform : %s/%s\nCompiler : %s [%s]\nProfile  : %s (%s)\nBackend  : %s%s\n\n",platform_name(),architecture_name(),r->compiler.path?r->compiler.path:"MISSING",r->compiler.kind==COMPILER_MSVC?"MSVC-style":"GCC/Clang-style",profile?profile->label:r->standard,profile?profile->kind:"published-standard",backend?backend:"unsupported",profile&&!profile->compiler_exact?" [compatibility/draft mapping]":"");
     fprintf(f,"Compiler mode %-7s %s",r->standard,r->mode_ok?"YES":"NO");
     if(profile&&!profile->compiler_exact)fprintf(f,"  [%s via %s]",profile->published?"compatibility":"draft",backend?backend:"unsupported");
     fputc('\n',f);if(!r->mode_ok){fprintf(f,"\nΟ compiler δεν δέχθηκε το ζητούμενο profile/backend mode.\n");return;}
     if(r->macro_count){fprintf(f,"\nCompiler / implementation macros:\n");for(size_t i=0;i<r->macro_count;i++)fprintf(f,"  %s=%s\n",r->macros[i].key,r->macros[i].value);}
     size_t hok=0;for(size_t i=0;i<r->header_count;i++)if(r->headers[i].ok)hok++;fprintf(f,"\nStandard header availability: %zu/%zu\n",hok,r->header_count);for(size_t i=0;i<r->header_count;i++)fprintf(f,"  %-18s %s\n",r->headers[i].label,r->headers[i].ok?"YES":"NO");
-    fprintf(f,"\nSelected API compile probes:\n");for(size_t i=0;i<r->api_count;i++)fprintf(f,"  %-24s %-3s  [%s]\n",r->apis[i].label,r->apis[i].ok?"YES":"NO",r->apis[i].since);
-    if(r->language_count){fprintf(f,"\nC23-known language compile probes:\n");for(size_t i=0;i<r->language_count;i++)fprintf(f,"  %-24s %s\n",r->language[i].label,r->language[i].ok?"YES":"NO");}
+    fputs(profile?"\nSelected API compile probes:\n":"\nC++ declarations by name (no linking or overload checks):\n",f);for(size_t i=0;i<r->api_count;i++)fprintf(f,"  %-24s %-3s  [%s]\n",r->apis[i].label,r->apis[i].ok?"YES":"NO",r->apis[i].since);
+    if(r->language_count){fprintf(f,"\n%s language compile probes:\n",profile?"C23-known":r->standard);for(size_t i=0;i<r->language_count;i++)fprintf(f,"  %-24s %s\n",r->language[i].label,r->language[i].ok?"YES":"NO");}
     fprintf(f,"\nΣημείωση: YES σημαίνει ότι ο τοπικός compiler/headers δέχθηκαν το συγκεκριμένο probe. Δεν είναι ισχυρισμός πλήρους standards conformance.\n");
 }
 
@@ -1584,11 +1754,11 @@ static int feature_save_json(const char *path,const struct FeatureReport *r){FIL
 
 static int cmd_features(const char *cstandard,bool json,const char *save_path,bool cache,bool cached){
     if(!cstandard||!*cstandard)cstandard="c23";
-    const char *canonical=canonical_c_standard(cstandard);
-    if(!canonical){fprintf(stderr,"features: επιτρεπτά profiles: knr, c89, c90, c95, c99, c11, c17, c23, c2y\n");return 2;}
+    const char *canonical=cpp_profile(cstandard)?cstandard:canonical_c_standard(cstandard);
+    if(!canonical){fprintf(stderr,"features: επιτρεπτά profiles: knr, c89, c90, c95, c99, c11, c17, c23, c2y, c++17, c++20, c++23\n");return 2;}
     cstandard=canonical;
     char cache_path[PATH_MAX];if(cached){if(features_cache_path(cstandard,cache_path,sizeof(cache_path))){fprintf(stderr,"features: δεν βρέθηκε cache path.\n");return 2;}size_t n=0;char *buf=read_entire_file(cache_path,&n);if(!buf){fprintf(stderr,"features: δεν υπάρχει cached report: %s\n",cache_path);return 1;}fwrite(buf,1,n,stdout);free(buf);return 0;}
-    struct FeatureReport r;int rc=build_feature_report(cstandard,&r);if(!r.compiler.path){fprintf(stderr,"Δεν βρέθηκε native C compiler.\n");return 2;}
+    struct FeatureReport r;int rc=build_feature_report(cstandard,&r);if(!r.compiler.path){fputs(cpp_profile(cstandard)?"features: C++ compiler unavailable or probe setup failed. Check CXX.\n":"Δεν βρέθηκε native C compiler.\n",stderr);return 2;}
     if(json)feature_report_json(stdout,&r);else feature_report_text(stdout,&r);
     if(save_path&&*save_path){if(feature_save_json(save_path,&r)){fprintf(stderr,"features: αποτυχία εγγραφής %s\n",save_path);rc=1;}else fprintf(stderr,"Saved host feature report: %s\n",save_path);}
     if(cache){if(features_cache_path(cstandard,cache_path,sizeof(cache_path))||feature_save_json(cache_path,&r)){fprintf(stderr,"features: αποτυχία cache report.\n");rc=1;}else fprintf(stderr,"Cached host feature report: %s\n",cache_path);}
@@ -1612,6 +1782,7 @@ static void portability_add(struct PortabilityReport *r,const char *code,const c
     snprintf(x->symbol,sizeof(x->symbol),"%s",symbol?symbol:"");
     x->line=line; va_list ap; va_start(ap,fmt); vsnprintf(x->message,sizeof(x->message),fmt,ap); va_end(ap);
 }
+#include "cpp_analysis.inc"
 static int portability_header_index(const char *h){for(size_t i=0;i<HEADER_AUDIT_COUNT;i++)if(!strcmp(HEADER_AUDITS[i].header,h))return (int)i;return -1;}
 static int build_portability_report(const char *path,const char *cstandard,struct PortabilityReport *out){
     memset(out,0,sizeof(*out));snprintf(out->standard,sizeof(out->standard),"%s",cstandard);size_t len=0;char *src=read_entire_file(path,&len);if(!src)return 2;
@@ -1641,7 +1812,7 @@ static int build_portability_report(const char *path,const char *cstandard,struc
 }
 static void portability_text(FILE *f,const char *path,const struct PortabilityReport *r){
     fprintf(f,"Ελληνικά-C portability audit\nSource   : %s\nTarget   : %s\nHost probe: %s\n\n",path,r->standard,r->host_probed?"available":"unavailable; standards-only checks used");
-    if(!r->count){fprintf(f,"Δεν βρέθηκαν portability findings για τα γνωστά Ελληνικά-C/C symbols αυτού του source.\n");return;}
+    if(!r->count){fprintf(f,"Δεν βρέθηκαν προβλήματα φορητότητας στα αναγνωρισμένα ονόματα.\n");return;}
     for(size_t i=0;i<r->count;i++){const struct PortabilityIssue *x=&r->issues[i];fprintf(f,"%s %s",x->severity,x->code);if(x->line)fprintf(f,"  line %zu",x->line);if(x->symbol[0])fprintf(f,"  [%s]",x->symbol);fprintf(f,"\n  %s\n\n",x->message);}fprintf(f,"Σύνολο findings: %zu\n",r->count);
 }
 static void portability_json(FILE *f,const char *path,const struct PortabilityReport *r){
@@ -1651,8 +1822,28 @@ static void portability_json(FILE *f,const char *path,const struct PortabilityRe
 }
 static int cmd_portability(const char *path,const char *cstandard,bool json){
     if(!path||os_access(path,4)){fprintf(stderr,"portability: δεν διαβάζεται: %s\n",path?path:"");return 2;}
-    const char *canonical=canonical_c_standard(cstandard);if(!canonical){fprintf(stderr,"portability: επιτρεπτά profiles: knr, c89, c90, c95, c99, c11, c17, c23, c2y\n");return 2;}cstandard=canonical;
-    struct PortabilityReport r;if(build_portability_report(path,cstandard,&r)){fprintf(stderr,"portability: αποτυχία ανάλυσης %s\n",path);return 2;}if(json)portability_json(stdout,path,&r);else portability_text(stdout,path,&r);return r.count?1:0;
+    struct PortabilityReport r={0};
+    if(cpp_source(path) || cpp_profile(cstandard)){
+        if(!cpp_profile(cstandard)){
+            fputs("portability: C++ — choose c++17, c++20, c++23\n",stderr);
+            return 2;
+        }
+        snprintf(r.standard,sizeof(r.standard),"%s",cstandard);
+        if(cpp_source_report(path,&r))return 2;
+    }else{
+        const char *canonical=canonical_c_standard(cstandard);
+        if(!canonical){
+            fputs("portability: knr, c89, c90, c95, c99, c11, c17, c23, c2y, c++17, c++20, c++23\n",stderr);
+            return 2;
+        }
+        if(build_portability_report(path,canonical,&r)){
+            fprintf(stderr,"portability: αποτυχία ανάλυσης %s\n",path);
+            return 2;
+        }
+    }
+    if(json)portability_json(stdout,path,&r);
+    else portability_text(stdout,path,&r);
+    return r.count?1:0;
 }
 
 
@@ -1804,20 +1995,19 @@ static int app_main(int argc,char **argv){
         if(literal_matches(argc>2?argv[2]:NULL,false))return 0;
         fprintf(stderr,"Άγνωστη σταθερά / Unknown literal: %s\n",argv[2]);return 1;
     }
+    if(!strcmp(cmd,"cpp") && argc>=3 && longopt_is(argv[2],"header","κεφαλίδα"))
+        return cmd_cpp_header(argc,argv);
+    if(argc==4 && (!strcmp(cmd,"cpp") || !strcmp(cmd,"show")))
+        return cmd_example(!strcmp(cmd,"cpp"),argv[2],argv[3]);
     if(!strcmp(cmd,"cpp")){
-        if(argc>3){fprintf(stderr,"Usage: ellinika-c cpp [NAME]\n");return 2;}
+        if(argc>3){fprintf(stderr,"Usage: ellinika-c cpp [NAME [--example[=el|en]]]\n");return 2;}
         return cmd_cpp(argc>2?argv[2]:NULL);
-    }
-    if(argc>2 && cpp_source(argv[2]) &&
-       (!strcmp(cmd,"explain") || !strcmp(cmd,"lint") || !strcmp(cmd,"portability"))){
-        fprintf(stderr,"%s: μόνο για C / C only. For C++ use preprocess or compile.\n",cmd);
-        return 2;
     }
     if(!strcmp(cmd,"help")){usage(stdout);return 0;}
     if(!strcmp(cmd,"version")){printf("ellinika-c %s (%s/%s)\n",ELLINIKA_VERSION,platform_name(),architecture_name());return 0;}
     if(!strcmp(cmd,"learn"))return cmd_learn();
     if(!strcmp(cmd,"history"))return cmd_history();
-    if(!strcmp(cmd,"standards")){if(argc<3){fprintf(stderr,"standards/πρότυπα: χρειάζεται knr|c89|c90|c95|c99|c11|c17|c23|c2y\n");return 2;}return cmd_standards(argv[2]);}
+    if(!strcmp(cmd,"standards")){if(argc<3){fprintf(stderr,"standards/πρότυπα: χρειάζεται knr|c89|c90|c95|c99|c11|c17|c23|c2y|c++17|c++20|c++23\n");return 2;}return cmd_standards(argv[2]);}
     if(!strcmp(cmd,"progress"))return cmd_progress();
     if(!strcmp(cmd,"platform")){
         if(argc>=3&&longopt_is(argv[2],"schema","σχήμα"))return print_embedded_text("docs/platform-validation.schema.json");
@@ -1842,7 +2032,7 @@ static int app_main(int argc,char **argv){
         return cmd_editor_export(argv[2],argc>=4?argv[3]:NULL);
     }
     if(!strcmp(cmd,"search"))return cmd_search(argc-2,argv+2);
-    if(!strcmp(cmd,"show")){if(argc<3){fprintf(stderr,"show/δείξε: χρειάζεται όνομα\n");return 2;}return cmd_show(argv[2]);}
+    if(!strcmp(cmd,"show")){if(argc!=3){fprintf(stderr,"show/δείξε: χρειάζεται όνομα\n");return 2;}return cmd_show(argv[2]);}
     if(!strcmp(cmd,"categories"))return cmd_categories();
     if(!strcmp(cmd,"coverage"))return cmd_coverage();
     if(!strcmp(cmd,"header")){if(argc<3){fprintf(stderr,"header/κεφαλίδα: χρειάζεται όνομα header\n");return 2;}return cmd_header(argv[2]);}
@@ -1871,7 +2061,7 @@ static int app_main(int argc,char **argv){
     if(!strcmp(cmd,"project"))return cmd_project(argc>=3?argv[2]:"./ellinika-c-project");
     if(!strcmp(cmd,"export"))return cmd_export(argc>=3?argv[2]:"./ellinika-c-export");
     if(!strcmp(cmd,"catalog"))return cmd_catalog(argc>=3?argv[2]:"-");
-    if(!strcmp(cmd,"explain")){if(argc<3){fprintf(stderr,"explain/εξήγησε: χρειάζεται ΠΗΓΗ.c\n");return 2;}return cmd_explain_source(argv[2]);}
+    if(!strcmp(cmd,"explain")){if(argc!=3){fprintf(stderr,"explain/εξήγησε: χρειάζεται μία ΠΗΓΗ\n");return 2;}return cpp_source(argv[2])?cpp_source_report(argv[2],NULL):cmd_explain_source(argv[2]);}
     if(!strcmp(cmd,"translate"))return cmd_translate(argc,argv);
     if(!strcmp(cmd,"compile")){
         if(argc<3){fprintf(stderr,"compile/μεταγλώττιση: χρειάζεται ΠΗΓΗ.c ή ΠΗΓΗ.cpp\n");return 2;}
@@ -1911,7 +2101,7 @@ static int app_main(int argc,char **argv){
     }
     if(!strcmp(cmd,"lint")){
         if(argc>=3&&(longopt_is(argv[2],"rules","κανόνες")||normalized_equal(argv[2],"rules")||normalized_equal(argv[2],"κανόνες"))){lint_print_rules();return 0;}
-        if(argc<3){fprintf(stderr,"lint/έλεγχος: χρειάζεται ΠΗΓΗ.c ή --rules/--κανόνες\n");return 2;}bool warnings_ok=false;for(int i=3;i<argc;i++){if(longopt_is(argv[i],"warnings-ok","προειδοποιήσεις-εντάξει"))warnings_ok=true;else{fprintf(stderr,"lint: άγνωστη επιλογή: %s\n",argv[i]);return 2;}}return cmd_lint_source(argv[2],warnings_ok);
+        if(argc<3){fprintf(stderr,"lint/έλεγχος: χρειάζεται ΠΗΓΗ ή --rules/--κανόνες\n");return 2;}bool warnings_ok=false;for(int i=3;i<argc;i++){if(longopt_is(argv[i],"warnings-ok","προειδοποιήσεις-εντάξει"))warnings_ok=true;else{fprintf(stderr,"lint: άγνωστη επιλογή: %s\n",argv[i]);return 2;}}return cmd_lint_source(argv[2],warnings_ok);
     }
     if(!strcmp(cmd,"diagnostics")){if(argc<3){fprintf(stderr,"diagnostics/διαγνωστικά: χρειάζεται --rules/--κανόνες ή ΑΡΧΕΙΟ.log\n");return 2;}if(longopt_is(argv[2],"rules","κανόνες")||normalized_equal(argv[2],"rules")||normalized_equal(argv[2],"κανόνες"))return cmd_diagnostics("--rules");return cmd_diagnostics(argv[2]);}
     if(!strcmp(cmd,"features")){
@@ -1932,7 +2122,7 @@ static int app_main(int argc,char **argv){
     }
     if(!strcmp(cmd,"portability")){
         if(argc>=3&&longopt_is(argv[2],"schema","σχήμα"))return print_embedded_text("docs/portability.schema.json");
-        if(argc<3){fprintf(stderr,"portability/φορητότητα: χρειάζεται ΠΗΓΗ.c ή --schema/--σχήμα\n");return 2;}const char *std="c17";bool json=false;
+        if(argc<3){fprintf(stderr,"portability/φορητότητα: χρειάζεται ΠΗΓΗ ή --schema/--σχήμα\n");return 2;}const char *std=cpp_source(argv[2])?"c++17":"c17";bool json=false;
         for(int i=3;i<argc;i++){const char *v=NULL;if(longopt_is(argv[i],"std","πρότυπο")&&!strchr(argv[i],'=')&&i+1<argc)std=argv[++i];else if((v=longopt_inline_value(argv[i],"std","πρότυπο")))std=v;else if(longopt_is(argv[i],"json","json"))json=true;else{fprintf(stderr,"portability: άγνωστη επιλογή: %s\n",argv[i]);return 2;}}
         return cmd_portability(argv[2],std,json);
     }

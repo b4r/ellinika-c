@@ -4,6 +4,8 @@
   make docs             export both manuals to build/generated-html
   make test             run regression tests
   make test-cpp         run C++ tests with CXX
+  make test-cpp-features check C++ compiler, headers and declarations
+  make test-reference   check C and C++ source export in both languages
   make test-drivers     check compiler selection and local GCC One filenames
   make test-translate   check C and C++ translation in both directions
   make test-translation-examples

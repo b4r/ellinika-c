@@ -20,17 +20,45 @@ Run `make test-translate` for the bilingual help, explicit and automatic directi
 
 `make test-version` uses a temporary repository with a private Git configuration. It checks read-only previews, all three numeric increments, prerelease ordering, invalid requests, staged versus unstaged versions, annotated and lightweight tags and preservation of existing hooks. The test only installs hooks in that temporary repository. The build checks the actual CLI, guides, manuals and editor package versions through `tests/version.py`.
 
+## Standalone examples and host checks
+
+`make test-reference` verifies both source variants for every C and C++ lookup without a compiler. `make test-cpp-features CXX=g++` checks the three modes and compares header and declaration results with the vocabulary. Use the strict commands below to require all cataloged names. The standard test run checks for missing C++23 declarations before deciding whether to skip a program. The CLI itself reports individual unavailable names even when the selected mode succeeds.
+
+`python3 tests/cpp-modules.py build/ellinika-c` checks that translation preserves module control lines. On GCC with module support it also builds translated short and long module interfaces and links a separate consumer. The optional GnuPG signing fixture and installed editor checks still require suitable local tooling.
+
 ## C++ examples
 
-Run `make test-cpp CXX=g++` with a compiler that accepts C++17, C++20 and C++23. The tests export the manual and headers to a temporary directory, compare the code in both languages, compile and execute both sides of each pair, verify all alias definitions and check profile selection and error handling. The C++23 test checks the requested compiler mode and a vector example. It does not certify complete C++23 library support.
+`ELLINIKA_TEST_JOBS=4 make test-cpp CXX=g++` runs up to four pairs at once. The default is two. Each pair gets separate input and output paths. Missing recent C++23 declarations are checked independently and printed as unavailable. To require every declaration and run every translation, use both strict commands below.
 
-The C++ tests cover nine introductory pairs and 31 library pairs. They check all four combinations for each of the 110 library names in both the driver and C++ source, including `τυπική_βιβλιοθήκη::έξ_κ`. The offline UI test exercises the two independent selectors and checks the search paths to the member pages.
+```sh
+CXX=g++ python3 tests/cpp-features.py build/ellinika-c --require-all
+CXX=g++ python3 tests/cpp.py build/ellinika-c --translations --require-all
+```
+
+`tests/cpp-members.py` checks the optional member header and named receivers. `tests/annex-k.py` compares the C host report with compiler results and type-checks the optional branches against the documented prototypes. Those syntax checks never count as native library execution. The C example report records `annex_k_fallback_pairs` separately.
+
+
+Run `make test-cpp CXX=g++` with a compiler that accepts C++17, C++20 and C++23. The tests export the manual and headers to a temporary directory, compare the code in both languages, compile and execute both sides of each pair, verify all alias definitions and check profile selection and error handling. The C++23 tests use `std::expected`, `std::unexpected` and `std::to_underlying`. The test checks each spelling in every supported mode to catch aliases exposed too early.
+
+`python3 tests/cpp-tools.py build/ellinika-c` tests C++ source analysis with both compiler environment variables pointing to missing tools. This runs as part of `make test` even on a C-only installation.
+
+The C++ tests cover nine introductory pairs and 874 reference and header pairs. Another 26 pairs demonstrate all 128 optional method names. Each method supports example lookup by its native name and both Greek spellings. The tests compile the sources and compare outputs for the original, conventional C++ and both Greek translation styles. They check all four combinations for each of the 1,583 library names in both the driver and C++ source, including `τυπική_βιβλιοθήκη::έξ_κ`. The offline UI test exercises the two independent selectors and checks the search paths to the member pages.
 
 `make test` skips the optional C++ tests if there is no C++ compiler. With a C++17 compiler it also probes the newer modes before running them. The Linux glibc CI jobs run the stricter target. Each binary job separately runs C++17 namespace and number examples with a host C++ compiler. For musl jobs the wrapper is linked against musl and the sample uses the runner’s host C++ toolchain.
+
+The build compares 47 sets of C++ names with separate inventories in `tools/cpp_coverage.py`. The inputs follow [algorithm.syn](https://timsong-cpp.github.io/cppwp/std23/algorithm.syn), [numeric.ops.overview](https://timsong-cpp.github.io/cppwp/std23/numeric.ops.overview), [bit.syn](https://timsong-cpp.github.io/cppwp/std23/bit.syn), [numbers.syn](https://timsong-cpp.github.io/cppwp/std23/numbers.syn), [cstdint.syn](https://timsong-cpp.github.io/cppwp/std23/cstdint.syn) and [meta.type.synop](https://timsong-cpp.github.io/cppwp/std23/meta.type.synop). Another 16 inventories follow the corresponding C compatibility header synopses in N4950, including [cmath.syn](https://timsong-cpp.github.io/cppwp/std23/cmath.syn) and [cstdio.syn](https://timsong-cpp.github.io/cppwp/std23/cstdio.syn). They cover 518 header and name combinations for 509 distinct names. The scope excludes individual overloads, macros, transitive includes, the forward declaration of `tm` in `<cwchar>` and conditional maximum-width overloads in `<cinttypes>`. `std::move` appears in the guides for both headers that supply it and counts once in the library total.
+
+The other 25 inventories check 336 header and name combinations across text, streams, errors, wrappers, concepts, comparisons and callable objects. They follow the [C++23 library synopses](https://timsong-cpp.github.io/cppwp/std23/), including [string.syn](https://timsong-cpp.github.io/cppwp/std23/string.syn), [concepts.syn](https://timsong-cpp.github.io/cppwp/std23/concepts.syn), [functional.syn](https://timsong-cpp.github.io/cppwp/std23/functional.syn) and [compare.syn](https://timsong-cpp.github.io/cppwp/std23/compare.syn). Each check compares a fixed set of names with the catalog. See `ellinika-c coverage` for the individual counts. These checks cover selected names and provide no overall percentage for the standard library.
+
+Run `python3 tests/cpp-tools.py build/ellinika-c` to verify header memberships in each language mode. The C++ example tests check both directions of all 471 cross-language links per edition. Examples that read standard input include the exact input in the manual. File examples use temporary streams or open their own source for reading. Tests for `tmpnam`, `rename` and `perror` inspect their types in unevaluated expressions.
 
 ## Numeric literals
 
 `make test-literals` runs the exported examples with GCC, checks strict C90 and C17 through the bridge, tests integer bases and invalid digits, and compares preprocessed decimal tokens when the target supports them. The C++ tests also compile every library member using both Greek namespace forms. `make gcc-examples` records separately whether the native C library provides `quantum`. A test-only adapter never becomes part of a distributed header.
+
+## Release downloads
+
+Run `python3 tests/ci-archives.py` on Linux with Bash, tar, unzip and sha256sum. The test packages sample files, runs the same archive checks as the release job, and verifies all eight checksums. The two Windows ZIPs contain `ellinika-c.exe` and `LICENSE` at the root. Linux and macOS keep their six tarballs. Native compilation and execution run separately on the platform runners.
 
 ## Main release test
 
@@ -182,14 +210,14 @@ A hard reset to the signed commit must restore verification.
 
 The isolated executable must export complete `vim` and `nvim` runtime trees. A Python regression
 compares the base generated alias rules against the aliasable entries in `docs/catalog.json` and
-requires exact set equality: currently 3,328 aliases. It understands both the normal
+requires exact set equality: currently 3,350 aliases. It understands both the normal
 `:syntax keyword` fast path and the long-alias `:syntax match` fallback. The syntax file is rejected
 if it contains hard-coded foreground/background color directives.
 
 Generated presence is not sufficient. When `vim` is available, the suite creates a source corpus
 containing every usable alias on its own line, opens it under real Vim with only the exported runtime
 prepended to `runtimepath`, and asks Vim's syntax engine for the group at every alias. All
-**3,328/3,328** must resolve to an `ellinikaC*` group. This specifically protects the 191 UTF-8
+**3,350/3,350** must resolve to an `ellinikaC*` group. This specifically protects the 191 UTF-8
 aliases that exceed Vim's practical 80-byte `:syntax keyword` boundary and therefore use
 boundary-safe regex rules.
 
@@ -208,7 +236,7 @@ exporting the same runtime is not sufficient to claim it tested when `nvim` is a
 
 The isolated executable exports `editor all` and the release suite validates the resulting Kate, VS
 Code, Sublime Text and TextMate packages against the authoritative catalog. Every standard profile
-must contain all **3,328 usable aliases**, carry the expected C17/C23 lifecycle overlays, and layer
+must contain all **3,350 usable aliases**, carry the expected C17/C23 lifecycle overlays, and layer
 over ordinary C rather than replacing C semantics.
 
 Kate XML and TextMate plists must parse; VS Code JSON must parse; Sublime/VS Code helper scripts are
@@ -226,7 +254,7 @@ The isolated binary must report C11 15/15 major edition changes, C17 54/54 incor
 reports with zero major edition changes, C23 54/54 major edition changes, and the C23 lifecycle
 cross-check at 8/8 removed plus 9/9 deprecated groups. The Greek `πρότυπα` command is exercised.
 
-The catalog must contain 1,593 entries / 3,328 usable aliases and retain
+The catalog must contain 1,604 entries / 3,350 usable aliases and retain
 `αρχική_τιμή_ατομικού → ATOMIC_VAR_INIT` in the historical `<stdatomic.h>` 1/1 profile while the
 primary C23 profile stays 88/88. C11 feature JSON must not expose `<stdbit.h>`, `<stdckdint.h>`,
 `stdc_count_ones`, or `ckd_add`, and C11 portability analysis is regression-tested.

@@ -7,16 +7,16 @@ This guide connects the design principles in `PHILOSOPHY.md` to the implementati
 Use the optional `short` field on an existing catalog entry. It inherits the
 original alias semantics and lifecycle. Use Greek letters in `greek` and `short`. The `legacy_greek` field
 keeps previously published mixed-script names working. It follows the original
-entry's availability and never creates a second page or enables a reference-only term. Keep the 1,527 short names
-and 1,543 full names distinct in counts. Test with `make gcc-examples` and
+entry's availability and never creates a second page or enables a reference-only term. Keep the 1,538 short names
+and 1,554 full names distinct in counts. Test with `make gcc-examples` and
 report native and adapter results separately. Clang is optional.
 
 ## Current handoff for the expanded manual
 
-Read PROGRESS.md, TODO.md and TESTING.md for the current inventory. All 1,593 entries have notes, history
-and related references. The field audit covers 844 callable interfaces including
+Read PROGRESS.md, TODO.md and TESTING.md for the current inventory. All 1,604 entries have notes, history
+and related references. The field audit covers 855 callable interfaces including
 68 entries marked callable_macro. Its zero counts measure presence alone.
-The 1,558 reference pairs, 31 header pairs and 16 lessons have different test
+The 1,619 reference pairs, 31 header pairs and 16 lessons have different test
 paths. Only promote an expected output to verified after running both variants.
 Retain input, alternate outputs, feature requirements and bilingual output scope.
 The Node checks do not replace browser or editor validation. Never claim a complete
@@ -156,7 +156,7 @@ When changing catalog or generator source:
 
 Run `make test-drivers test-translate` after changes to compiler discovery or translation. Keep explicit compiler selections ahead of adjacent GCC One launchers and system search paths. Use `make test-translation-examples CXX=g++` to exercise translations of the reference corpus. Report native and adapted C results separately.
 
-The `cpp` and `literals` sections of the catalog hold C++ and numeric spellings. Run `make test-literals` for the C bridge and numeric examples. Update `tools/cpp_vocabulary.py`, `tools/cpp_manual.py`, `tools/cpp_reference.py` and the examples together. Each standard library member needs two Greek spellings, a header, two summaries and an example ID. Include its short name with `τυπ::` in the corresponding example so the offline spelling controls can switch both parts independently. The native CLI remains C17. A C++ compiler is needed to compile C++ programs and run `make test-cpp`. See `TESTING.md` for the separate test scopes and `PLATFORM-STATUS.md` for platform evidence.
+The `cpp` and `literals` sections of the catalog hold C++ and numeric spellings. Run `make test-literals` for the C bridge and numeric examples. Update `tools/cpp_vocabulary.py`, `tools/cpp_manual.py`, `tools/cpp_reference.py` and the examples together. Each standard library member needs two Greek spellings, a header, two summaries and an example ID. Set `standard` on a new member and its paired example for modes above C++17. Keep `src/cpp_analysis.inc` in sync with translation and test it with `tests/cpp-tools.py`. Include its short name with `τυπ::` in the corresponding example so the offline spelling controls can switch both parts independently. Every entry in `cpp.language_examples` links one language spelling to a runnable example. `show NAME --example` and `cpp NAME --example` export the first example. Verify exports with `make test-reference`. The native CLI remains C17. A C++ compiler is needed to compile C++ programs and run `make test-cpp`. See `TESTING.md` for the separate test scopes and `PLATFORM-STATUS.md` for platform evidence.
 
 ## 8. Future development priorities and open questions
 

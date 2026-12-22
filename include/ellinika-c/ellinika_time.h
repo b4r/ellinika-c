@@ -4,7 +4,7 @@
 /* Generated Ελληνικά-C aliases for <time.h>. */
 #include <time.h>
 
-/* asctime — Μετατρέπει `struct tm` σε στατικό textual representation. */
+/* asctime — Μετατρέπει τα πεδία ημερομηνίας και ώρας σε κείμενο αποθηκευμένο σε κοινόχρηστο χώρο. */
 #define ημερομηνία_σε_στατικό_κείμενο asctime
 #define ημ_κ asctime
 
@@ -20,11 +20,11 @@
 #define χτύποι_ανά_δευτερόλεπτο CLOCKS_PER_SEC
 #define χτύπ_δευτ CLOCKS_PER_SEC
 
-/* ctime — Μετατρέπει `time_t` σε static local-time string. */
+/* ctime — Μετατρέπει ημερολογιακό χρόνο σε κείμενο τοπικής ημερομηνίας και ώρας σε κοινόχρηστο χώρο. */
 #define χρόνος_σε_στατικό_κείμενο ctime
 #define χρ_κ ctime
 
-/* difftime — Υπολογίζει τη διαφορά ημερολογιακού χρόνου σε δευτερόλεπτα μεταξύ δύο time_t τιμών. */
+/* difftime — Υπολογίζει σε δευτερόλεπτα τη διαφορά δύο χρονικών στιγμών. */
 #define διαφορά_χρόνου difftime
 #define διαφ_χρ difftime
 
@@ -36,7 +36,7 @@
 #define τοπικός_χρόνος localtime
 #define τοπ_χρ localtime
 
-/* mktime — Μετατρέπει local broken-down `struct tm` σε `time_t` και κανονικοποιεί fields. */
+/* mktime — Μετατρέπει τα πεδία τοπικής ημερομηνίας και ώρας σε ημερολογιακό χρόνο. */
 #define τοπική_ημερομηνία_σε_χρόνο mktime
 #define κάνε_χρ mktime
 
@@ -44,7 +44,7 @@
 #define μορφοποίησε_χρόνο strftime
 #define μορφ_χρ strftime
 
-/* time — Ανακτά την τρέχουσα ημερολογιακή ώρα σε αναπαράσταση time_t που ορίζει η υλοποίηση. */
+/* time — Λαμβάνει τον τρέχοντα ημερολογιακό χρόνο. */
 #define χρόνος time
 #define χρν time
 
@@ -57,11 +57,11 @@
 #define χρ_πσκ TIME_UTC
 #define βάση_χρόνου_utc TIME_UTC
 
-/* timespec — Δομή με δευτερόλεπτα και nanoseconds. */
+/* timespec — Δομή που αποθηκεύει δευτερόλεπτα και νανοδευτερόλεπτα. */
 #define δομή_χρόνου_υψηλής_ανάλυσης timespec
 #define χρ_νανο timespec
 
-/* timespec_get — Λαμβάνει ημερολογιακό χρόνο σε `struct timespec` για υποστηριζόμενη time base. */
+/* timespec_get — Συμπληρώνει δομή χρόνου με βάση το επιλεγμένο χρονικό σύστημα. */
 #define πάρε_χρόνο_υψηλής_ανάλυσης timespec_get
 #define πάρε_χρ timespec_get
 
@@ -69,7 +69,7 @@
 #define ανάλυση_χρόνου timespec_getres
 #define ανάλ_χρ timespec_getres
 
-/* tm — Δομή broken-down ημερολογιακού χρόνου. */
+/* tm — Δομή με χωριστά πεδία για την ημερομηνία και την ώρα. */
 #define ημερολογιακή_δομή tm
 #define ημερ_δομ tm
 

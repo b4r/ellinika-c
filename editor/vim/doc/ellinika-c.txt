@@ -18,7 +18,7 @@ CONTENTS                                                     *ellinika-c*
 support therefore loads Vim's normal C syntax first, then highlights the Greek
 aliases generated from the same catalog as the reference manual.
 
-The generated syntax file currently contains 3,328 usable aliases.
+The generated syntax file currently contains 3,350 usable aliases.
 No colors are hard-coded; the current colorscheme remains authoritative.
 
 ===============================================================================

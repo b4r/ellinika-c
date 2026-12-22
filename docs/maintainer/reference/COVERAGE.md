@@ -83,7 +83,7 @@ C11 available → C17 deprecated → C23 removed. This does not alter the primar
 ## Editor vocabulary coverage (v0.20+)
 
 Vim/Neovim syntax is generated from the aliasable catalog rather than audited by a second
-hand-maintained denominator. The generated `editor/vim/manifest.json` records **1,543/1,543
+hand-maintained denominator. The generated `editor/vim/manifest.json` records **1,554/1,554
 usable aliases** represented in semantic syntax groups. Regression parses the generated
 `syntax keyword` tokens and requires exact set equality with `docs/catalog.json`.
 

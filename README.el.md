@@ -15,7 +15,7 @@
 | Windows | [x64][ec-windows-amd64] · [ARM64][ec-windows-arm64] | [x64][gcc] · [ARM64][gcc-windows-arm64] |
 | macOS | [Intel][ec-macos-amd64] · [Apple silicon][ec-macos-arm64] | [Intel][gcc-macos-x86_64] · [Apple silicon][gcc-macos-arm64] |
 
-Αποσυμπίεσε το αρχείο του Ελληνικά-C σε έναν νέο φάκελο. Άνοιξε εκεί ένα τερματικό. Στα Windows χρησιμοποίησε το PowerShell. Σε Linux ή macOS, αν εμφανιστεί `Permission denied`, εκτέλεσε `chmod u+x ./ellinika-c`.
+Στα Windows κάνε δεξί κλικ στο ZIP, επίλεξε **Εξαγωγή όλων** και άνοιξε το PowerShell στον νέο φάκελο. Σε Linux και macOS αποσυμπίεσε το `.tar.gz` και άνοιξε εκεί ένα τερματικό. Αν εμφανιστεί `Permission denied`, εκτέλεσε `chmod u+x ./ellinika-c`.
 
 [Όλες οι εκδόσεις](https://github.com/b4r/ellinika-c/releases) · [Έλεγχος του αρχείου](GUIDE.md#verify-downloads)
 
@@ -97,14 +97,19 @@ chmod u+x ./gcc
 Στο PowerShell χρησιμοποίησε το `.\ellinika-c.exe`. Με `--short` ή `--full` αλλάζεις και τα υπάρχοντα ελληνικά ονόματα. Παράλειψε το `-o` για προεπισκόπηση. Η μετάφραση αντικαθιστά γνωστά ονόματα. Έλεγξε το αποτέλεσμα πριν το χρησιμοποιήσεις. [Οδηγός μετάφρασης](GUIDE.md#translation)
 
 <details>
-<summary>Περισσότερα παραδείγματα · C++20, επιλογές μεταγλωττιστή και κώδικας assembly</summary>
+<summary>Περισσότερα παραδείγματα · C++20/23, επιλογές μεταγλωττιστή και κώδικας assembly</summary>
 
-Από τον κατάλογο του πηγαίου κώδικα σε Linux ή macOS, με το `g++` στο `PATH`, μεταγλώττισε και εκτέλεσε το παράδειγμα με το διάνυσμα. Τυπώνει `12`.
+Από τον κατάλογο του πηγαίου κώδικα σε Linux ή macOS, με το `g++` στο `PATH`, μεταγλώττισε και εκτέλεσε το παράδειγμα με το διάνυσμα. Τυπώνει `12`. Το επόμενο παράδειγμα χρησιμοποιεί μια όψη πίνακα της C++20. Το τελευταίο χρειάζεται βιβλιοθήκη C++23 που υποστηρίζει το `std::expected`.
 
 ```sh
 make build
 CXX=g++ ./build/ellinika-c compile examples/cpp-vector.cpp --std c++20 -o build/vector
 ./build/vector
+./build/ellinika-c explain examples/cpp-lib-span.cpp
+./build/ellinika-c compile examples/cpp-lib-span.cpp --std c++20 -o build/span
+./build/span
+./build/ellinika-c compile examples/cpp-lib-expected.cpp --std c++23 -o build/expected
+./build/expected
 ```
 
 Αν κατέβασες το εκτελέσιμο και το GCC One, δημιούργησε πρώτα το `g++` όπως περιγράφεται παραπάνω. Αποθήκευσε [το παράδειγμα C++](GUIDE.md#your-first-c-program) ως `main.cpp` δίπλα στο `./ellinika-c`. Ό,τι ακολουθεί το `--` περνά απευθείας στον μεταγλωττιστή. Οι παρακάτω εντολές του GCC παράγουν ένα βελτιστοποιημένο εκτελέσιμο και ξεχωριστά ένα αρχείο assembly για το πρώτο παράδειγμα.
@@ -116,6 +121,24 @@ CXX=g++ ./build/ellinika-c compile examples/cpp-vector.cpp --std c++20 -o build/
 ```
 
 </details>
+
+## Δοκίμασε ένα παράδειγμα C++
+
+Το εκτελέσιμο περιέχει τα παραδείγματα αναφοράς. Με διαθέσιμο μεταγλωττιστή C++, δοκίμασε τη `std::span` στον κατάλογο του `ellinika-c`. Τυπώνει `3 42`. Διάλεξε νέο όνομα αρχείου γιατί το `>` αντικαθιστά το αρχείο.
+
+```bash
+./ellinika-c cpp std::span --example > span.cpp
+./ellinika-c compile span.cpp --std c++20 -o span
+./span
+```
+
+Η εντολή `./ellinika-c συνσυν --κεφαλίδα algorithm --πρότυπο c++20` εμφανίζει τα ελληνικά ονόματα μιας κεφαλίδας. Παράλειψε το όνομα της κεφαλίδας για να δεις όλες τις κεφαλίδες με το πλήθος ονομάτων τους.
+
+Άλλαξε το `--example` σε `--example=en` για συμβατική C++. Για C δοκίμασε `./ellinika-c show printf --example`. Στο PowerShell χρησιμοποίησε `.\ellinika-c.exe` και αποθήκευσε τον κώδικα ως UTF-8.
+
+[Σύγκρινε τις γραφές της C και της C++](GUIDE.md#cpp-c-headers). Για παράδειγμα, στη C η `truncl(x)` γράφεται `αποκ_ε(x)` και στη C++ η `std::truncl(x)` γράφεται `τυπ::β_αποκ_ε(x)`.
+
+Για ελληνικά ονόματα μεθόδων δοκίμασε `./ellinika-c μετάφρασε input.cpp --μέλη=v --σύντομα`. Η `v.push_back(42)` γίνεται `v.πρόσθ(42)`. [Οδηγός μεθόδων και παραδείγματα κεφαλίδων](GUIDE.md#cpp-methods).
 
 ## Επόμενα βήματα
 
@@ -137,8 +160,8 @@ CXX=g++ ./build/ellinika-c compile examples/cpp-vector.cpp --std c++20 -o build/
 [ec-linux-musl-arm64]: https://github.com/b4r/ellinika-c/releases/latest/download/ellinika-c-linux-musl-arm64.tar.gz
 [gcc-linux-musl-amd64]: https://github.com/b4r/gcc-one/releases/latest/download/gcc-linux-musl-amd64
 [gcc-linux-musl-arm64]: https://github.com/b4r/gcc-one/releases/latest/download/gcc-linux-musl-arm64
-[ec-windows-amd64]: https://github.com/b4r/ellinika-c/releases/latest/download/ellinika-c-windows-amd64.tar.gz
-[ec-windows-arm64]: https://github.com/b4r/ellinika-c/releases/latest/download/ellinika-c-windows-arm64.tar.gz
+[ec-windows-amd64]: https://github.com/b4r/ellinika-c/releases/latest/download/ellinika-c-windows-amd64.zip
+[ec-windows-arm64]: https://github.com/b4r/ellinika-c/releases/latest/download/ellinika-c-windows-arm64.zip
 [gcc]: https://github.com/b4r/gcc-one/releases/latest/download/gcc.exe
 [gcc-windows-arm64]: https://github.com/b4r/gcc-one/releases/latest/download/gcc-windows-arm64.exe
 [ec-macos-amd64]: https://github.com/b4r/ellinika-c/releases/latest/download/ellinika-c-macos-amd64.tar.gz

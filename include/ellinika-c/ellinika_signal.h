@@ -4,7 +4,7 @@
 /* Generated Ελληνικά-C aliases for <signal.h>. */
 #include <signal.h>
 
-/* raise — Στέλνει signal στο τρέχον πρόγραμμα. */
+/* raise — Στέλνει το καθορισμένο σήμα στο πρόγραμμα που εκτελείται. */
 #define σήκωσε_σήμα raise
 #define στείλε_σ raise
 
@@ -40,7 +40,7 @@
 #define σήμα_διακοπής SIGINT
 #define σήμ_διακ SIGINT
 
-/* signal — Εγκαθιστά signal handler για υποστηριζόμενο signal. */
+/* signal — Εγκαθιστά συνάρτηση χειρισμού σήματος ή επιλέγει την προεπιλεγμένη συμπεριφορά ή την παράβλεψη. */
 #define όρισε_χειριστή_σήματος signal
 #define όρ_σήμ signal
 

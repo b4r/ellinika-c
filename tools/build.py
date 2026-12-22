@@ -769,7 +769,13 @@ HEADER_MANIFESTS['tgmath.h'] = ['__STDC_VERSION_TGMATH_H__', 'acos', 'acosh', 'a
 
 CONDITIONAL_HEADER_MANIFESTS = {
     'stdbit.h': {'C2y draft bit rotations (not C23)': [f'stdc_{op}{suf}' for op in ('rotate_left','rotate_right') for suf in ('', '_uc','_us','_ui','_ul','_ull')]},
-    'string.h': {'POSIX extension (not ISO C23)': ['strnlen']},
+    'string.h': {
+        'POSIX extension (not ISO C23)': ['strnlen'],
+        'C11 Annex K.3.7 (optional)': [
+            'memcpy_s', 'memmove_s', 'strcpy_s', 'strncpy_s', 'strcat_s', 'strncat_s',
+            'strtok_s', 'memset_s', 'strerror_s', 'strerrorlen_s', 'strnlen_s'
+        ],
+    },
     'wchar.h': {'POSIX extension (not ISO C23)': ['wcsnlen']},
     'stdatomic.h': {
         'historical C11-C17 ATOMIC_VAR_INIT (deprecated C17, removed C23)': ['ATOMIC_VAR_INIT'],
@@ -1216,12 +1222,14 @@ def covered_names(data):
     return names
 
 def coverage(data):
+    from cpp_coverage import audit
     names=covered_names(data)
     pp=set()
     for e in data['entries']:
         if e['category']=='preprocessor': pp.update(c_names(e))
     headers=Counter(e.get('header') for e in data['entries'] if e.get('header'))
     return {
+      'cpp': audit(data),
       'keywords': {'total':len(C23_KEYWORDS),'covered':sum(x in names for x in C23_KEYWORDS),'missing':[x for x in C23_KEYWORDS if x not in names]},
       'conditional_keywords': {'total':len(CONDITIONAL_KEYWORDS),'covered':sum(x in names for x in CONDITIONAL_KEYWORDS),'missing':[x for x in CONDITIONAL_KEYWORDS if x not in names]},
       'preprocessor': {'total':len(PREPROCESSOR_TOKENS),'covered':sum(x in pp for x in PREPROCESSOR_TOKENS),'missing':[x for x in PREPROCESSOR_TOKENS if x not in pp]},
@@ -1453,7 +1461,7 @@ ellinika-c \- self-contained Greek-C reference, exporter, and native compiler he
 .B ellinika-c
 .RI [ command ] " [arguments]"
 .SH DESCRIPTION
-Ελληνικά-C is a Greek vocabulary layer for ISO C with a starter vocabulary for C++17 and later. The executable contains its catalog, generated C and C++ headers, man-page source, static HTML/CSS/JavaScript reference site, search index, and coverage data.
+Ελληνικά-C is a Greek vocabulary layer for ISO C and C++17 through C++23. The executable contains its catalog, generated C and C++ headers, man-page source, static HTML/CSS/JavaScript reference site, search index, and coverage data.
 .SH DOCUMENTATION STYLE
 Reference entries are organized as description, syntax, parameters, return value, examples, notes/warnings, portability, mapping, and related entries when those sections apply. The ordinary C spelling is always shown beside the Greek term.
 .SH COMMANDS
@@ -1470,8 +1478,8 @@ Show the embedded historical timeline and compatibility notes for older C revisi
 .B search TERM
 Search Greek names, C spellings, headers, standards, and descriptions.
 .TP
-.B show NAME
-Show one detailed reference entry, accepting Greek or ordinary C spelling.
+.B show NAME [--example[=el|en]]
+Show a C reference entry. With --example write only the first Greek source example. Use --example=en for conventional C. Greek option: --παράδειγμα.
 .TP
 .B list [CATEGORY]
 List entries, optionally restricted to a category key.
@@ -1503,14 +1511,18 @@ Export all embedded resources: headers, HTML reference, man pages, catalog.
 .B catalog [FILE]
 Write the embedded documentation catalog.
 .TP
-.B cpp [NAME]
-List the C++ vocabulary or look up a full name, short form or C++ spelling. A library lookup shows all four combinations of namespace and member, including mixed forms like τυπική_βιβλιοθήκη::έξ_κ. Include the required standard headers before <ellinika-c/ellinika.hpp>.
+.B cpp --header [HEADER] [--std c++17|c++20|c++23]
+List C++ vocabulary by header and mode. Omit HEADER for counts across the catalog.
+Use features to check the local compiler separately.
+.TP
+.B cpp [NAME [--example[=el|en]]]
+Write a C++ program with --example (Greek) or --example=en (conventional). Prefix a method with a dot, as in cpp .release --example. List the C++ vocabulary or look up a full name, short form or C++ spelling. A library lookup shows all four combinations of namespace and member, including mixed forms like τυπική_βιβλιοθήκη::έξ_κ. Include the required standard headers before <ellinika-c/ellinika.hpp>.
 .TP
 .B literals [NAME]
 List or look up a numeric spelling. The integer helpers β16, β8 and β2 supply a hexadecimal, octal or binary prefix. Binary requires C23 or C++14 for standard syntax. The δ32, δ64 and δ128 helpers supply DF, DD and DL on C compilers with decimal floating support. Pass one token with a decimal point or exponent.
 .TP
 .B compile SOURCE [-o OUTPUT] [--std PROFILE]
-Set CC for C or CXX for C++ to select a compiler explicitly. Otherwise the program looks for gcc or g++ beside the running executable, then on PATH. Windows uses the .exe suffix. Files ending in .cpp, .cc, .cxx or .C default to C++17. Select c++17, c++20 or c++23 explicitly with --std. MSVC maps c++23 to /std:c++latest. Other source files default to C17.
+Set CC for C or CXX for C++ to select a compiler explicitly. Otherwise the program looks for gcc or g++ beside the running executable, then on PATH. Windows uses the .exe suffix. Files ending in .cpp, .cc, .cxx, .C, .hpp, .hh, .hxx, .H, .cppm or .ixx default to C++17. Select at least C++20 and the appropriate compiler options for modules. Select c++17, c++20 or c++23 explicitly with --std. MSVC maps c++23 to /std:c++latest. Other source files default to C17.
 Embedded headers are available during compilation. Additional arguments are forwarded in order, and -- forces pass-through. Greek diagnostic explanations apply to C unless --raw-diagnostics is set. C++ uses the compiler's diagnostics.
 .TP
 .B preprocess SOURCE [--std PROFILE]
@@ -1521,10 +1533,10 @@ Convert catalog names between Greek and conventional C or C++. Greek vocabulary 
 Comments and string literals are preserved. Review macro use and names that shadow library symbols. The translator does not resolve scopes. Output goes to stdout unless a different output file is specified.
 .TP
 .B explain SOURCE
-Explain each Ελληνικά-C vocabulary token used by a source file, including its ordinary C spelling, first line, usage count, standard, header, and summary.
+Show recognized names, their C or C++ spelling, first use, count, mode and required header. C++ recognizes qualified standard library names and Greek aliases.
 .TP
 .B lint SOURCE [--warnings-ok]
-Check UTF-8 validity, NFC normalization of identifiers, Greek/Latin/Cyrillic script mixing, selected confusable identifiers, bidi/invisible controls, unusual Unicode whitespace, and punctuation that resembles C syntax. The source is never rewritten.
+Check C or C++ source for UTF-8 validity, NFC normalization of identifiers, Greek/Latin/Cyrillic script mixing, selected confusable identifiers, bidi/invisible controls, unusual Unicode whitespace, and punctuation that resembles C syntax. The source is never rewritten.
 .TP
 .B lint --rules
 Show stable lint rule codes and their meaning.
@@ -1535,14 +1547,14 @@ Show stable compiler-diagnostic teaching rule IDs and explanations.
 .B diagnostics FILE
 Analyze an existing compiler log and print matching Greek teaching explanations without altering the log.
 .TP
-.B standards knr|c89|c90|c95|c99|c11|c17|c23|c2y
-Show the independently audited edition-evolution inventory. Greek alias: \fBπρότυπα\fR.
+.B standards PROFILE
+Show the C edition inventory or list the C++ names available for c++17, c++20 or c++23. Greek alias: \fBπρότυπα\fR.
 .TP
-.B features [--std knr|c89|c90|c95|c99|c11|c17|c23|c2y] [--json] [--save FILE] [--cache|--cached]
-Compile host-capability probes, including all standard headers, and optionally emit/save/cache a machine-readable JSON report. This is separate from reference/documentation coverage.
+.B features [--std PROFILE] [--json] [--save FILE] [--cache|--cached]
+Probe C headers with CC, or select c++17, c++20 or c++23 to check C++ language features, catalog headers and individual declarations with CXX. Use --json, --save or --cache to keep a machine-readable report. This is separate from reference/documentation coverage.
 .TP
-.B portability SOURCE [--std knr|c89|c90|c95|c99|c11|c17|c23|c2y] [--json]
-Compare known symbols in SOURCE against the selected C standard and the live host capability model. Reports stable ELP001-ELP004 portability findings.
+.B portability SOURCE [--std PROFILE] [--json]
+For C, compare known symbols against the selected standard and host capabilities. For C++ choose c++17 (default), c++20 or c++23. The C++ scan checks catalog names only and reports ELP001 for newer modes. It does not probe the installed library.
 .TP
 .B platform [--schema]
 Show the embedded native-validation target status. Use \fBplatform kit DIRECTORY\fR to export the target-validation harness and POSIX/PowerShell launchers from the binary.

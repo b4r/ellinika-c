@@ -27,7 +27,7 @@ typedef struct {
     const char *path;
     int warnings;
     int errors;
-    bool warnings_ok;
+    bool warnings_ok,cpp;
     LintIdentifierVec ids;
 } LintContext;
 
@@ -231,7 +231,9 @@ static int lint_process_identifier(LintContext *ctx,const char *p,size_t len,siz
     char *raw=(char*)malloc(len+1);if(!raw)return -1;memcpy(raw,p,len);raw[len]=0;
     char *nfc=unicode_nfc(raw,len);if(!nfc){free(raw);return -1;}
     unsigned scripts=lint_identifier_scripts(raw,len);
-    bool official_alias=find_greek_alias_token(raw,len)!=NULL;
+    bool official_alias=ctx->cpp
+        ? (tr_cpp_alias(raw,len,true,false)!=NULL || !strcmp(raw,CPP_NAMESPACE) || !strcmp(raw,CPP_NAMESPACE_SHORT))
+        : find_greek_alias_token(raw,len)!=NULL;
     if(strcmp(raw,nfc))lint_diag(ctx,false,line,col,"ELU002","το identifier «%s» δεν είναι σε Unicode NFC· προτεινόμενη γραφή: «%s»",raw,nfc);
     unsigned major=scripts&7u;
     if(!official_alias&&major&&(major&(major-1)))lint_diag(ctx,false,line,col,"ELU003","το identifier «%s» αναμιγνύει scripts (%s)",raw,lint_script_names(major));
@@ -277,6 +279,19 @@ static int lint_identifiers_and_punctuation(LintContext *ctx,const char *src,siz
         if(st==LL_NORMAL){
             if(cp=='/'&&p+1<end&&p[1]=='/'){p+=2;col+=2;st=LL_LINE_COMMENT;continue;}
             if(cp=='/'&&p+1<end&&p[1]=='*'){p+=2;col+=2;st=LL_BLOCK_COMMENT;continue;}
+            /* The Unicode safety pass still checks controls inside literals.
+               Here, skip raw strings including embedded quotes and newlines. */
+            if(ctx->cpp && cp<128 && strchr("uULR\"'",(int)cp)){
+                size_t after=tr_quoted(src,len,(size_t)(p-base),true);
+                if(after){
+                    while(p<base+after){
+                        unsigned char ch=*p++;
+                        if(ch=='\n'){line++;col=1;}
+                        else if((ch&0xc0)!=0x80)col++;
+                    }
+                    continue;
+                }
+            }
             if(cp=='"'){p+=n;col++;st=LL_STRING;continue;}
             if(cp>='0' && cp<='9'){
                 size_t bytes=pp_number_end((const char*)p,(size_t)(end-p),0);
@@ -293,7 +308,13 @@ static int lint_identifiers_and_punctuation(LintContext *ctx,const char *src,siz
             }
             p+=n;if(cp=='\n'){line++;col=1;}else col++;continue;
         }
-        if(st==LL_LINE_COMMENT){p+=n;if(cp=='\n'){line++;col=1;st=LL_NORMAL;}else col++;continue;}
+        if(st==LL_LINE_COMMENT){
+            if(cp=='\n'){
+                if(!tr_continued(src,(size_t)(p-base)))st=LL_NORMAL;
+                line++;col=1;
+            }else col++;
+            p+=n;continue;
+        }
         if(st==LL_BLOCK_COMMENT){
             if(cp=='*'&&p+1<end&&p[1]=='/'){p+=2;col+=2;st=LL_NORMAL;continue;}
             p+=n;if(cp=='\n'){line++;col=1;}else col++;continue;
@@ -326,7 +347,7 @@ static void lint_print_rules(void){
 
 static int cmd_lint_source(const char *path,bool warnings_ok){
     size_t len=0;char *src=read_entire_file(path,&len);if(!src){fprintf(stderr,"lint: δεν διαβάζεται: %s\n",path);return 2;}
-    LintContext ctx={0};ctx.path=path;ctx.warnings_ok=warnings_ok;
+    LintContext ctx={0};ctx.path=path;ctx.warnings_ok=warnings_ok;ctx.cpp=cpp_source(path);
     int valid=lint_validate_and_controls(&ctx,src,len);
     if(valid==0&&lint_identifiers_and_punctuation(&ctx,src,len)<0){fprintf(stderr,"lint: εσωτερικό σφάλμα κατά την ανάλυση Unicode\n");free(src);lint_ids_free(&ctx.ids);return 2;}
     printf("lint %s: %d error(s), %d warning(s) [Unicode %s]\n",path,ctx.errors,ctx.warnings,ELLINIKA_UNICODE_DATA_VERSION);

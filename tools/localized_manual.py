@@ -77,8 +77,12 @@ def generate(data,site):
     guides=json.loads((ROOT/'docs/header-guides.json').read_text(encoding='utf-8'))
     from cpp_manual import render as cpp_guide
     from cpp_reference import write_reference
+    from cpp_coverage import c_counterparts
+    from cpp_vocabulary import member_path
+    counterparts = c_counterparts(data)
     from number_manual import render as number_guide
     cpp_names = {e[k] for e in [data['cpp']['namespace'], *data['literals']] for k in ('greek', 'short')}
+    cpp_names.update(word for m in data['cpp']['members'] for word in (m['greek'], m['short']))
     for entry in data['cpp']['entries']:
         words = {entry['c'].split('::')[-1], entry['greek'], entry.get('short', '')}
         (cpp_names if entry.get('header') else kinds).update(words)
@@ -323,6 +327,14 @@ def generate(data,site):
             body += '</div>'
             if e.get('examples') and not e.get('c_declaration'):
                 body += '<a class="example-link" href="#examples">'+t('Jump to examples','Μετάβαση στα παραδείγματα')+'</a>'
+            if e['c'] in counterparts:
+                other = counterparts[e['c']][1]
+                label = t('C++ spelling', 'Γραφή στη C++')
+                body += '<p>'+label+' · '+L(path, member_path(other), other['c'])
+                body += ' · <code class="alias">'+esc(data['cpp']['namespace']['short']+'::'+other['short'])+'</code></p>'
+                if e['c'] == 'remove':
+                    body += paragraph(t('Use #include <cstdio> for the file operation. The algorithm with the same name works on a sequence.',
+                                        'Για αρχεία χρησιμοποίησε την κεφαλίδα <cstdio>. Ο ομώνυμος αλγόριθμος επεξεργάζεται ακολουθίες.'))
             description = paragraph(e['summary_'+lang])
             if not e.get('aliasable',True):
                 description += paragraph(t('The Greek term is for reference only. Use C syntax in your program.',
@@ -374,7 +386,10 @@ def generate(data,site):
                     if x.get('expected_scope'):ex+=paragraph(x.get('expected_scope_'+lang) or x['expected_scope'])
                     if x.get('expected_stderr'):ex+='<h4>'+t('Standard error','Τυπική έξοδος σφαλμάτων')+' (stderr)</h4><pre class="output">'+esc(x['expected_stderr'])+'</pre>'
                     ex+=paragraph(x.get('why_'+lang))+'</article>';examples.append(ex)
-                add('examples',t('Examples','Παραδείγματα'),''.join(examples))
+                command = f"ellinika-c show '{e['c']}' --example"
+                extract = paragraph(t(f'Run `{command}` to print the first Greek example. Use `--example=en` for conventional C.',
+                                      f'Η εντολή `{command}` εμφανίζει το πρώτο ελληνικό παράδειγμα. Για συμβατική C βάλε `--example=en`.'))
+                add('examples',t('Examples','Παραδείγματα'),extract+''.join(examples))
             if not any(all(x.get('why_'+l) == e.get('notes_'+l) for l in LANGS) for x in exs):
                 add('notes',t('Notes','Σημειώσεις'),paragraph(e.get('notes_'+lang)))
             add('portability',t('Portability','Φορητότητα'),paragraph(e.get('portability_'+lang)))
@@ -418,6 +433,23 @@ def generate(data,site):
             root_page = shell(lang, 'sources.html', title, sourcebody, side=nav_side, at_root=True)
             (site/'sources.html').write_text(root_page, encoding='utf-8')
         fields=report[lang]['fields_missing']; body=paragraph(t('Counts are field-presence indicators, not a certification of correctness. A missing field may be inapplicable and still needs review.','Οι μετρήσεις αφορούν την παρουσία πεδίων, όχι πιστοποίηση ορθότητας. Ένα ελλιπές πεδίο μπορεί να μην εφαρμόζεται και χρειάζεται έλεγχο.'))+'<table class="coverage"><thead><tr><th scope="col">'+t('Field','Πεδίο')+'</th><th scope="col">'+t('Entries needing review','Λήμματα προς έλεγχο')+'</th></tr></thead><tbody>'+''.join('<tr><td>'+esc(t(*gap_names[k]))+'</td><td>'+str(v)+'</td></tr>' for k,v in sorted(fields.items()))+'</tbody></table>'
+        from cpp_coverage import audit
+        cxx = audit(data)
+        cpp_count, cpp_alias_count, cpp_method_count = cxx['guides'], cxx['library_names'], cxx['methods']
+        body += section('cpp-coverage','C++23',paragraph(t(
+            f'The {cpp_count} header guides cover {cpp_alias_count} library names. The optional member header adds {cpp_method_count} method names. Each header can contain more declarations and overloads than the guide shows.',
+            f'Οι {cpp_count} οδηγοί κεφαλίδων καλύπτουν {cpp_alias_count} ονόματα βιβλιοθήκης. Η προαιρετική κεφαλίδα μεθόδων προσθέτει {cpp_method_count} ονόματα. Κάθε κεφαλίδα μπορεί να περιέχει περισσότερες δηλώσεις και υπερφορτώσεις από όσες παρουσιάζει ο οδηγός.')) +
+            '<p><a href="cpp-headers.html">'+t('Header inventory','Κατάλογος κεφαλίδων')+'</a> · <a href="cpp-members.html">'+t('Member calls','Κλήσεις μεθόδων')+'</a> · <a href="cpp.html#reserved">register</a></p>')
+        checks = ''.join(
+            f'<tr><th scope="row"><a href="cpp-headers/{h}.html">&lt;{h}&gt;</a></th>'
+            f'<td>{report["mapped"]} / {report["total"]}</td></tr>'
+            for h,report in cxx['name_inventories'].items())
+        body += section('inventories',t('Selected C++ name checks','Έλεγχος επιλεγμένων ονομάτων C++'),
+            paragraph(t(
+                'These checks compare spellings with separate lists from draft N4950. They count algorithms and numeric operations, bit operations and endian, mathematical constants and templates, integer types for standard widths, type traits and named declarations in C compatibility headers. A name can appear in more than one header. Overloads and macros are outside these counts. Use `features --std c++23` to check your installation.',
+                'Οι έλεγχοι συγκρίνουν τις γραφές με ξεχωριστούς καταλόγους του σχεδίου N4950. Μετρούν αλγορίθμους και αριθμητικές πράξεις, πράξεις σε μπιτ και τη διάταξη byte, μαθηματικές σταθερές και πρότυπα, ακέραιους τύπους για τα τυπικά πλάτη, ιδιότητες και μετασχηματισμούς τύπων και ονόματα στις κεφαλίδες συμβατότητας με τη C. Ένα όνομα μπορεί να ανήκει σε πολλές κεφαλίδες. Δεν μετρούνται υπερφορτώσεις και μακροεντολές. Έλεγξε την εγκατάστασή σου με `features --std c++23`.')) +
+            '<table><thead><tr><th scope="col">'+t('Header','Κεφαλίδα')+'</th><th scope="col">'+
+            t('Mapped / listed','Με αντιστοίχιση / σύνολο')+'</th></tr></thead><tbody>'+checks+'</tbody></table>')
         write(lang,'coverage.html',t('Documentation coverage','Κάλυψη τεκμηρίωσης'),body,side=nav_side)
         write(lang,'search.html',t('Search the manual','Αναζήτηση εγχειριδίου'),f'<p>{t("Search by name, header, description or lesson topic. Try ++, %, or pointers.","Αναζήτησε όνομα, κεφαλίδα, περιγραφή ή θέμα μαθήματος. Δοκίμασε ++, % ή δείκτες.")}</p><p id="search-count" role="status"></p><ul id="manual-results" class="index-list"></ul><script src="../search-index.js"></script><script src="../manual-search.js"></script><noscript><p>{t("JavaScript is required for offline search; use the indexes instead.","Η αναζήτηση εκτός σύνδεσης απαιτεί JavaScript· χρησιμοποιήστε τα ευρετήρια.")}</p></noscript>',side=nav_side)
         from manual_lessons import guides_for

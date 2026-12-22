@@ -32,7 +32,7 @@
 #define κείμενο_σε_μέγιστο_ακέραιο strtoimax
 #define κσε_μεγ strtoimax
 
-/* strtoumax — Μετατρέπει string σε `uintmax_t`. */
+/* strtoumax — Μετατρέπει το αρχικό αριθμητικό τμήμα του κειμένου σε τιμή τύπου `uintmax_t`. */
 #define κείμενο_σε_μέγιστο_απρόσημο strtoumax
 #define κσε_αμεγ strtoumax
 

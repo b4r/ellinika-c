@@ -15,8 +15,8 @@ binary = root/'build/ellinika-c'
 site = root/'docs/site'
 entries = json.loads((root/'docs/catalog.json').read_text())['entries']
 shorts = [e for e in entries if e.get('short')]
-assert len(shorts)==1527
-assert sum(e.get('aliasable', True) for e in entries)==1543
+assert len(shorts)==1538
+assert sum(e.get('aliasable', True) for e in entries)==1554
 validate_shorts(entries)
 by_c={e['c']:e for e in entries}
 # The format families differ by both case and integer width. Greek folding
@@ -77,7 +77,13 @@ def run(*args, **kw):
     return subprocess.run(args, text=True, encoding='utf-8', capture_output=True,
                           check=True, timeout=30, **kw).stdout
 
-index = {x['c']:x for x in json.loads((site/'search-index.json').read_text())}
+# Shared tokens such as ^= have separate C and C++ pages. Check the C
+# spellings and legacy aliases on their own pages regardless of index order.
+rows = json.loads((site/'search-index.json').read_text(encoding='utf-8'))
+index = {x['c']:x for x in rows if x['url'].startswith('reference/')}
+assert set(index) == set(by_c)
+assert any(x['c']=='^=' and 'c++ ^=' in x['aliases'] and x['url'].startswith('cpp/')
+           for x in rows)
 macros = run('gcc','-std=c23','-I'+str(root/'include'),'-E','-dM','-x','c','-',
              input='#include <ellinika-c/ελληνικά.h>\n')
 # GCC may print macro names as universal character names.

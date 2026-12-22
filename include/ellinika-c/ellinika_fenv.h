@@ -48,7 +48,7 @@
 #define στρογγύλευση_προς_τα_πάνω FE_UPWARD
 #define κδ_στρ_άνω FE_UPWARD
 
-/* feclearexcept — Καθαρίζει επιλεγμένα floating-point exception flags. */
+/* feclearexcept — Καθαρίζει τις επιλεγμένες ενδείξεις εξαιρέσεων κινητής υποδιαστολής. */
 #define καθάρισε_εξαιρέσεις_κινητής feclearexcept
 #define κδ_καθεξ feclearexcept
 
@@ -56,7 +56,7 @@
 #define πάρε_περιβάλλον_κινητής fegetenv
 #define κδ_περ fegetenv
 
-/* fegetexceptflag — Αποθηκεύει κατάσταση επιλεγμένων floating exception flags. */
+/* fegetexceptflag — Αποθηκεύει την κατάσταση των επιλεγμένων ενδείξεων εξαιρέσεων κινητής υποδιαστολής. */
 #define πάρε_σημαίες_εξαιρέσεων fegetexceptflag
 #define κδ_σημ fegetexceptflag
 
@@ -64,7 +64,7 @@
 #define πάρε_στρογγυλοποίηση fegetround
 #define κδ_στρ fegetround
 
-/* feholdexcept — Αποθηκεύει environment και εγκαθιστά non-stop mode όπου υποστηρίζεται. */
+/* feholdexcept — Αποθηκεύει το περιβάλλον κινητής υποδιαστολής, καθαρίζει τις ενδείξεις και επιχειρεί να απενεργοποιήσει τις παγίδες εξαιρέσεων. */
 #define κράτησε_περιβάλλον_κινητής feholdexcept
 #define κδ_φύλ feholdexcept
 
@@ -72,7 +72,7 @@
 #define περιβάλλον_κινητής fenv_t
 #define περ_κιν fenv_t
 
-/* feraiseexcept — Εγείρει επιλεγμένες floating-point exceptions. */
+/* feraiseexcept — Προκαλεί τις επιλεγμένες εξαιρέσεις κινητής υποδιαστολής. */
 #define σήκωσε_εξαιρέσεις_κινητής feraiseexcept
 #define κδ_έγ feraiseexcept
 
@@ -80,23 +80,23 @@
 #define όρισε_περιβάλλον_κινητής fesetenv
 #define κδ_θπερ fesetenv
 
-/* fesetexceptflag — Επαναφέρει επιλεγμένα exception flags. */
+/* fesetexceptflag — Επαναφέρει τις επιλεγμένες ενδείξεις εξαιρέσεων σε αποθηκευμένη κατάσταση. */
 #define όρισε_σημαίες_εξαιρέσεων fesetexceptflag
 #define κδ_θσημ fesetexceptflag
 
-/* fesetround — Αλλάζει το floating-point rounding direction. */
+/* fesetround — Ορίζει τον τρόπο στρογγυλοποίησης των πράξεων κινητής υποδιαστολής. */
 #define όρισε_στρογγυλοποίηση fesetround
 #define κδ_θστρ fesetround
 
-/* fetestexcept — Ελέγχει ποιες επιλεγμένες floating-point exceptions είναι ενεργές. */
+/* fetestexcept — Ελέγχει ποιες από τις επιλεγμένες ενδείξεις εξαιρέσεων κινητής υποδιαστολής είναι ενεργές. */
 #define έλεγξε_εξαιρέσεις_κινητής fetestexcept
 #define κδ_έλεξ fetestexcept
 
-/* feupdateenv — Επαναφέρει environment και ξαναεγείρει pending exceptions. */
+/* feupdateenv — Επαναφέρει αποθηκευμένο περιβάλλον κινητής υποδιαστολής και προκαλεί ξανά τις εκκρεμείς εξαιρέσεις. */
 #define ενημέρωσε_περιβάλλον_κινητής feupdateenv
 #define κδ_ενπερ feupdateenv
 
-/* fexcept_t — Τύπος που μπορεί να αποθηκεύσει floating-point exception flags. */
+/* fexcept_t — Τύπος που αποθηκεύει την κατάσταση των ενδείξεων εξαιρέσεων κινητής υποδιαστολής. */
 #define κατάσταση_εξαίρεσης_κινητής fexcept_t
 #define εξ_κιν fexcept_t
 

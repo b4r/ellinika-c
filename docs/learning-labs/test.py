@@ -90,6 +90,14 @@ def check(compiler, name, spec, with_adapters=False, shorts=False, translator=No
     env = dict(os.environ, LC_ALL='C', TZ='UTC')
     for key in spec.get('environment_unset', []):
         env.pop(key, None)
+    fallback = False
+    if spec.get('annex_k'):
+        # Determine which output to expect independently of the program.
+        probe = subprocess.run([compiler, '-std='+standard, '-x', 'c', '-E', '-P', '-'],
+            input=b'#define __STDC_WANT_LIB_EXT1__ 1\n#include <string.h>\n'
+                  b'#ifdef __STDC_LIB_EXT1__\nANNEX_K_ENABLED\n#endif\n',
+            capture_output=True, check=True, timeout=20)
+        fallback = b'ANNEX_K_ENABLED' not in probe.stdout.splitlines()
     outputs = {}
     variants = ['c','el']
     if shorts and spec.get('short'):
@@ -133,6 +141,8 @@ def check(compiler, name, spec, with_adapters=False, shorts=False, translator=No
         outputs[flavour] = run.stdout, run.stderr
         if 'expected' in spec:
             accepted = [spec['expected'], *spec.get('alternate_stdout', [])]
+            if spec.get('annex_k'):
+                accepted = [spec['alternate_stdout'][0] if fallback else spec['expected']]
             if run.stdout not in [s.encode() for s in accepted]:
                 raise RuntimeError(f'{compiler} {source}: {run.stdout!r} outside {accepted!r}')
         if spec.get('stderr_prefix') and not run.stderr.startswith(spec['stderr_prefix'].encode()):
@@ -140,7 +150,7 @@ def check(compiler, name, spec, with_adapters=False, shorts=False, translator=No
     if any(v != outputs['c'] for v in outputs.values()):
         raise RuntimeError(f'Paired output mismatch for {compiler}: {name}: {outputs}')
     return dict(compiler=compiler, standard=standard, name=name, paired=True,
-                adapter=adapter, native_probe_error=reason, short_checked='short' in variants,
+                adapter=adapter, annex_k_unavailable=fallback, native_probe_error=reason, short_checked='short' in variants,
                 translations_checked=len(translations) if translator else 0,
                 expected_checked='expected' in spec, output=outputs['c'][0].decode(errors='replace'))
 
@@ -173,11 +183,13 @@ def main():
     if not results:
         raise SystemExit('No examples executed. No validation claim.')
     adapted = sum(bool(x['adapter']) for x in results)
+    unavailable_k = sum(x['annex_k_unavailable'] for x in results)
     short_runs = sum(x['short_checked'] for x in results)
     translations = sum(x['translations_checked'] for x in results)
-    status = 'PASS_WITH_SKIPS' if skipped else 'PASS_WITH_ADAPTERS' if adapted else 'PASS'
+    status = 'PASS_WITH_SKIPS' if skipped else 'PASS_WITH_ADAPTERS' if adapted else 'PASS_WITH_FALLBACKS' if unavailable_k else 'PASS'
     summary = dict(status=status, source_pairs=len(specs), paired_checks=len(results),
-                   native_pairs=len(results)-adapted, adapter_pairs=adapted,
+                   native_pairs=len(results)-adapted-unavailable_k, adapter_pairs=adapted,
+                   annex_k_fallback_pairs=unavailable_k,
                    shorthand_runs=short_runs,
                    program_compilations=2*len(results)+short_runs+translations,
                    translation_runs=translations,
@@ -190,7 +202,7 @@ def main():
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     if args.gcc_adapters and skipped:
         raise SystemExit('Not all examples were exercised with GCC.')
-    if args.require_all and (skipped or adapted):
+    if args.require_all and (skipped or adapted or unavailable_k):
         raise SystemExit('Strict validation requires all requested compilers and interfaces.')
 
 

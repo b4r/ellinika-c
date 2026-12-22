@@ -8,7 +8,7 @@
 #define αντίστροφο_συνημίτονο acos
 #define τοξσυν acos
 
-/* acosh — Υπολογίζει inverse hyperbolic cosine. */
+/* acosh — Υπολογίζει το αντίστροφο υπερβολικό συνημίτονο. */
 #define αντίστροφο_υπερβολικό_συνημίτονο acosh
 #define ανυπσυν acosh
 
@@ -16,7 +16,7 @@
 #define αντίστροφο_ημίτονο asin
 #define τοξημ asin
 
-/* asinh — Υπολογίζει inverse hyperbolic sine. */
+/* asinh — Υπολογίζει το αντίστροφο υπερβολικό ημίτονο. */
 #define αντίστροφο_υπερβολικό_ημίτονο asinh
 #define ανυπημ asinh
 
@@ -28,7 +28,7 @@
 #define γωνία_δύο_συντεταγμένων atan2
 #define τοξεφ2 atan2
 
-/* atanh — Υπολογίζει inverse hyperbolic tangent. */
+/* atanh — Υπολογίζει την αντίστροφη υπερβολική εφαπτομένη. */
 #define αντίστροφη_υπερβολική_εφαπτομένη atanh
 #define ανυπεφ atanh
 
@@ -56,11 +56,11 @@
 #define αποδοτικός_διπλός double_t
 #define τυπ_διπ double_t
 
-/* erf — Υπολογίζει την error function. */
+/* erf — Υπολογίζει τη συνάρτηση σφάλματος. */
 #define συνάρτηση_σφάλματος erf
 #define σφ erf
 
-/* erfc — Υπολογίζει τη συμπληρωματική error function. */
+/* erfc — Υπολογίζει τη συμπληρωματική συνάρτηση σφάλματος. */
 #define συμπληρωματική_συνάρτηση_σφάλματος erfc
 #define σφ_συμπ erfc
 
@@ -153,7 +153,7 @@
 #define υποτείνουσα hypot
 #define υποτ hypot
 
-/* ilogb — Εξάγει τον εκθέτη μιας floating τιμής ως ακέραιο. */
+/* ilogb — Εξάγει τον εκθέτη ενός αριθμού κινητής υποδιαστολής και τον επιστρέφει ως ακέραιο. */
 #define ακέραιος_εκθέτης ilogb
 #define ακ_εκθ ilogb
 
@@ -165,11 +165,11 @@
 #define είναι_πεπερασμένος isfinite
 #define πεπερ isfinite
 
-/* isgreater — Συγκρίνει δύο floating τιμές χωρίς να εγείρει invalid για NaN όπως μπορεί να κάνει απλή σύγκριση. */
+/* isgreater — Ελέγχει αν η πρώτη τιμή είναι μεγαλύτερη από τη δεύτερη. Αν υπάρχει NaN, ο έλεγχος αποτυγχάνει. */
 #define είναι_μεγαλύτερος_κινητής isgreater
 #define είν_μεγ isgreater
 
-/* isgreaterequal — Ελέγχει floating greater-or-equal με unordered-aware semantics. */
+/* isgreaterequal — Ελέγχει αν η πρώτη τιμή είναι μεγαλύτερη ή ίση με τη δεύτερη. Αν υπάρχει NaN, ο έλεγχος αποτυγχάνει. */
 #define είναι_μεγαλύτερος_ή_ίσος_κινητής isgreaterequal
 #define είν_μεγίσ isgreaterequal
 
@@ -177,15 +177,15 @@
 #define είναι_άπειρος isinf
 #define είν_απ isinf
 
-/* isless — Ελέγχει floating less-than με unordered-aware semantics. */
+/* isless — Ελέγχει αν η πρώτη τιμή είναι μικρότερη από τη δεύτερη. Αν υπάρχει NaN, ο έλεγχος αποτυγχάνει. */
 #define είναι_μικρότερος_κινητής isless
 #define είν_μικρ isless
 
-/* islessequal — Ελέγχει floating less-or-equal με unordered-aware semantics. */
+/* islessequal — Ελέγχει αν η πρώτη τιμή είναι μικρότερη ή ίση με τη δεύτερη. Αν υπάρχει NaN, ο έλεγχος αποτυγχάνει. */
 #define είναι_μικρότερος_ή_ίσος_κινητής islessequal
 #define είν_μικρίσ islessequal
 
-/* islessgreater — Ελέγχει αν οι δύο floating τιμές είναι διατεταγμένες και άνισες. */
+/* islessgreater — Ελέγχει αν οι δύο τιμές είναι συγκρίσιμες και άνισες. */
 #define είναι_άνισος_διατεταγμένος_κινητής islessgreater
 #define είν_άνισ islessgreater
 
@@ -197,7 +197,7 @@
 #define είναι_κανονικός_κινητής isnormal
 #define είν_καν isnormal
 
-/* isunordered — Ελέγχει αν τουλάχιστον μία από δύο floating τιμές είναι NaN. */
+/* isunordered — Ελέγχει αν τουλάχιστον μία από τις τιμές είναι NaN και επομένως δεν υπάρχει διάταξη. */
 #define είναι_μη_διατεταγμένα_κινητής isunordered
 #define αδιάτ isunordered
 
@@ -225,15 +225,15 @@
 #define δυαδικός_λογάριθμος log2
 #define λογ2 log2
 
-/* logb — Εξάγει τον εκθέτη μιας floating τιμής ως floating value. */
+/* logb — Επιστρέφει τον εκθέτη ενός αριθμού ως τιμή κινητής υποδιαστολής. */
 #define εκθέτης_κινητής logb
 #define λογβ logb
 
-/* modf — Διασπά floating value σε ακέραιο και κλασματικό μέρος. */
+/* modf — Διαχωρίζει μια τιμή κινητής υποδιαστολής σε ακέραιο και κλασματικό μέρος. */
 #define διάσπασε_κλασματικό_μέρος modf
 #define διάσπ_π modf
 
-/* nan — Δημιουργεί quiet NaN από implementation-defined payload string. */
+/* nan — Δημιουργεί τιμή NaN χωρίς σηματοδότηση, εφόσον υποστηρίζεται. Η ερμηνεία της ετικέτας εξαρτάται από την υλοποίηση. */
 #define δημιούργησε_μη_αριθμό nan
 #define μηαρ nan
 #define δημιούργησε_nan nan
@@ -242,11 +242,11 @@
 #define μη_αριθμός NAN
 #define μη_αρ NAN
 
-/* nearbyint — Στρογγυλοποιεί σύμφωνα με το τρέχον rounding mode χωρίς να εγείρει inexact όπως `rint`. */
+/* nearbyint — Στρογγυλοποιεί με τον τρέχοντα τρόπο στρογγυλοποίησης χωρίς να θέτει την ένδειξη ανακριβούς αποτελέσματος. */
 #define κοντινός_ακέραιος nearbyint
 #define κοντ_ακ nearbyint
 
-/* nextafter — Επιστρέφει την επόμενη αναπαραστάσιμη floating τιμή προς έναν στόχο. */
+/* nextafter — Επιστρέφει την επόμενη αναπαραστάσιμη τιμή του ίδιου τύπου προς τον στόχο. */
 #define επόμενος_αναπαραστάσιμος nextafter
 #define επ_μετά nextafter
 
@@ -254,7 +254,7 @@
 #define επόμενο_κάτω nextdown
 #define επ_κάτω nextdown
 
-/* nexttoward — Επιστρέφει την επόμενη αναπαραστάσιμη τιμή προς long-double προορισμό. */
+/* nexttoward — Επιστρέφει την επόμενη αναπαραστάσιμη τιμή προς έναν στόχο τύπου `long double`. */
 #define επόμενο_προς_εκτεταμένο nexttoward
 #define επ_προς nexttoward
 
@@ -270,11 +270,11 @@
 #define συμμετρικό_υπόλοιπο remainder
 #define συμ_υπολ remainder
 
-/* remquo — Υπολογίζει signed remainder και επιστρέφει χαμηλά bits του πηλίκου μέσω δείκτη. */
+/* remquo — Επιστρέφει το υπόλοιπο της διαίρεσης και αποθηκεύει μέσω δείκτη το πρόσημο και ορισμένα χαμηλά δυαδικά ψηφία του πηλίκου. */
 #define υπόλοιπο_και_πηλίκο remquo
 #define υπολ_πηλ remquo
 
-/* rint — Στρογγυλοποιεί σύμφωνα με το τρέχον floating-point rounding mode. */
+/* rint — Στρογγυλοποιεί σε ακέραιη τιμή σύμφωνα με την ενεργή κατεύθυνση στρογγυλοποίησης. */
 #define στρογγύλεψε_κατά_περιβάλλον rint
 #define στρ_περ rint
 
@@ -343,15 +343,15 @@
 #define στρογγύλεψε_σε_πολύ_μακρύ llround
 #define μμ_στρογ llround
 
-/* lrint — Στρογγυλεύει σε `long` σύμφωνα με το τρέχον rounding mode. */
+/* lrint — Στρογγυλοποιεί σε τιμή τύπου `long` σύμφωνα με την ενεργή κατεύθυνση στρογγυλοποίησης. */
 #define στρογγύλεψε_κατά_περιβάλλον_σε_μακρύ lrint
 #define μ_στρ_περ lrint
 
-/* llrint — Στρογγυλεύει σε `long long` σύμφωνα με το τρέχον rounding mode. */
+/* llrint — Στρογγυλοποιεί σε τιμή τύπου `long long` σύμφωνα με την ενεργή κατεύθυνση στρογγυλοποίησης. */
 #define στρογγύλεψε_κατά_περιβάλλον_σε_πολύ_μακρύ llrint
 #define μμ_στρ_περ llrint
 
-/* scalbln — Πολλαπλασιάζει αποτελεσματικά με δύναμη της `FLT_RADIX`, με long exponent. */
+/* scalbln — Πολλαπλασιάζει την τιμή με δύναμη της βάσης `FLT_RADIX`, με εκθέτη τύπου `long`. */
 #define κλίμακα_κατά_βάση_με_μακρύ_εκθέτη scalbln
 #define κλίμ_μν scalbln
 

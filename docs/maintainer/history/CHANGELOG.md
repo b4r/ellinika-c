@@ -1,5 +1,53 @@
 # Changelog
 
+## 1.14.0 — Text, streams and error handling
+
+- Add 232 C++ library names, each with a full and short Greek spelling. Include 149 paired examples for strings, streams, numeric conversion, error handling, optional values, variants, tuples, comparisons, concepts and callable objects.
+- Add 48 optional method names and 12 paired examples. Link header guides to the relevant programs, group examples by task and display each example’s C++ mode in the method table and search results.
+- Preserve explicit alternative headers on translation back to C++. For example, using `std::get` with `<variant>` no longer adds `<tuple>`. Test both spelling styles and scoped enumerators.
+- Check 336 more header and name combinations in 25 independent inventories.
+
+## 1.13.0 — C library names in C++
+
+- Add 414 C++ library names with full and short Greek spellings and 198 paired examples for math, character handling, text conversion, streams, memory, time and other C compatibility facilities.
+- Link 471 corresponding C and C++ entries in both directions in each edition. Revise 86 Greek summaries and group the math functions by use and precision.
+- List shared names under each applicable header, including the two meanings of `std::remove`. Check 16 additional header inventories against the C++23 working draft.
+
+## 1.12.0 — Windows ZIP downloads and C++ vocabulary
+
+- Package both Windows architectures as ZIP files. Keep tar.gz for Linux, Linux with musl and macOS. Check the contents of all eight archives and generate SHA256SUMS before publishing.
+- Add 324 C++ library names with full and short Greek spellings and 177 bilingual example pairs. Cover type traits, iterators, smart pointers, concepts, containers and polymorphic allocators. Check 231 names from the C++23 type traits synopsis.
+- Add 43 optional method names and 14 examples covering all 80 methods. Use `cpp .release --example` or `cpp .release --example=en` and follow each method to its example in either edition of the manual.
+
+## 1.11.0 — Standard algorithms and numeric types
+
+- Add 201 pairs of full and short Greek names and 201 bilingual C++ examples. Cover the iterator and range forms of standard algorithms, numeric operations, bit operations, mathematical constants and integer types.
+- Browse names with `cpp --header [HEADER] [--std MODE]` or `συνσυν --κεφαλίδα [HEADER] [--πρότυπο MODE]`. Compare related algorithms by task in both editions.
+- Check 272 names against independent lists. Show the use of each name and explain the return behavior of 218 entries.
+- Isolate names with the same spelling in different namespaces in compiler checks. Support the extra include for `std::ranges::iota` on GCC 14. Check partial C++23 implementations before running examples.
+
+## 1.10.0 — C++ header guides and Greek member calls
+
+- Add 107 bilingual C++ header guides with practice tasks. Extend the library catalog from 171 to 412 names and document the reserved status of register.
+- Translate nested names such as std::chrono::seconds and std::filesystem::path. Add 37 optional method spellings with long and short forms and select receivers with --members.
+- Probe each header independently of its mapped declarations. Report unavailable C++23 facilities and provide strict compiler checks.
+- Add 11 optional C11 Annex K string and memory functions. Track fallback executions separately from native checks.
+
+## 1.9.0 — Full catalog examples and C++ host checks
+
+- Add 50 C example pairs and 17 header exercises. Every catalog entry now has a paired example and every C header guide has a practice section.
+- Add 32 C++ library names and 24 programs. Give all 94 C++ language names their own reference pages. Search for `c++ auto` to distinguish type deduction from C storage duration.
+- List C++ modes with `standards` and check language features, headers and declarations with `features`. Keep `portability` available without a compiler.
+- Export examples with `show NAME --example` and `cpp NAME --example=en`. Honor exact C spelling before normalized searches, including PRIx32 and PRIX32.
+- Keep module and import declarations intact during translation. Verify both Greek spelling styles with a GCC module consumer.
+
+## 1.8.0 — C++ source tools and modern library examples
+
+- Extend `explain`, `lint` and `portability` to C++ sources and headers. Report the first use of a known name that needs a newer C++ mode.
+- Add 45 mappings and 12 paired programs for C++17, C++20 and C++23. Keep C++17 as the default. Only enable newer macros in the matching or a later mode.
+- Show minimum modes in both manuals, search and CLI lookup. Add examples for integer parsing, references, concepts, spans, bit operations and value-or-error results.
+- Preserve C++ identifiers that resemble C-only decimal helpers. Handle quoted content in raw strings and continued line comments during lint checks. Include C2y and C++ profiles in the portability schema.
+
 ## 1.7.1 — Compiler lookup and translation fixes
 
 - Find GCC One beside the running CLI even when invoked from another folder. Honor `CC` and `CXX` first and report an invalid explicit selection. Fall back to the system search path when no override or companion is available.

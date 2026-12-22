@@ -1,5 +1,6 @@
 """Check the exact examples embedded in the binary and the two isolated vocabularies."""
 from html import unescape
+from concurrent.futures import ThreadPoolExecutor
 from itertools import product
 import json
 import os
@@ -12,9 +13,12 @@ import tempfile
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root/'tools'))
-from cpp_vocabulary import entries, member_path
+from cpp_vocabulary import entries, member_path, headers_for
+from cpp_coverage import c_counterparts, INVENTORIES
+from manual_model import slug
 from vocabulary import spellings
 from cpp_manual import LESSONS
+from cpp_headers import METHOD_GUIDES
 
 binary = Path(sys.argv[1]).resolve()
 cxx = os.environ.get('CXX') or next((x for x in ('c++', 'g++', 'clang++', 'cl') if shutil.which(x)), None)
@@ -54,34 +58,91 @@ def examples(lang):
         yield greek, plain, output
 
 
-def reference_programs(lang, catalog, members):
+def reference_programs(lang, catalog, aliases):
     programs = {}
     ns = catalog['cpp']['namespace']
-    for member in members:
+    for member in aliases:
         page = (work/'manual'/lang/member_path(member)).read_text(encoding='utf-8')
-        for prefix, name in product(spellings(ns), spellings(member)):
-            assert f'>{prefix}::{name}</code>' in page
+        if member.get('header'):
+            for prefix, name in product(spellings(ns), spellings(member)):
+                assert f'>{prefix}::{name}</code>' in page
+        else:
+            for name in spellings(member):
+                assert f'>{name}</code>' in page
         example_id = member['example_id']
         meta = catalog['cpp']['examples'][example_id]
+        mode = meta.get('standard', 'C++17')
+        assert mode in page and '--std ' + mode.lower() in page
         segment = page.split('<section id="example">', 1)[1].split('</section>', 1)[0]
         greek, plain = map(text, re.findall('<pre class="code"><code>(.*?)</code></pre>', segment, re.S))
         outputs = list(map(text, re.findall('<pre class="output">(.*?)</pre>', segment, re.S)))
         assert outputs == [v for v in (meta['stdin'], meta['expected'], meta.get('stderr')) if v]
         assert greek == (root/'examples'/f'cpp-lib-{example_id}.cpp').read_text(encoding='utf-8')
         assert member['c'] in plain and 'ellinika-c/' not in plain
+        if member.get('header') in {'algorithm','numeric','bit','cstdint','numbers'} or member.get('also_in'):
+            assert member.get('call'), member['c']
+            if member['header'] not in {'numbers','cstdint'}:
+                assert member.get('result_'+lang), member['c']
+        if member.get('call'):
+            usage = text(page.split('<section id="use">',1)[1].split('<code>',1)[1].split('</code>',1)[0])
+            assert usage == member['call'] and usage in plain and member['c'] in usage, member['c']
+        if member.get('result_en') or member.get('result_el'):
+            result = text(page.split('<section id="result">',1)[1].split('</section>',1)[0])
+            assert member['result_'+lang].replace('`','') in result, (member['c'],lang)
+
         for long, short in re.findall('data-long="(.*?)" data-short="(.*?)"', segment):
-            assert (long, short) in {(e['greek'], e['short']) for e in members}
+            assert (long, short) in {(e['greek'], e['short']) for e in aliases if e.get('header')}
         assert programs.setdefault(example_id, (greek, plain)) == (greek, plain)
+    for header, guide in catalog['cpp']['headers'].items():
+        page = (work/'manual'/lang/'cpp-headers'/(header+'.html')).read_text(encoding='utf-8')
+        assert 'id="practice"' in page and guide['intro_'+lang] in text(page)
+        for demo in METHOD_GUIDES.get(header, ()):
+            assert f'href="../cpp-members.html#demo-{demo}"' in page
+        if header in INVENTORIES:
+            for e in aliases:
+                if header in headers_for(e):
+                    assert f'href="../{member_path(e)}"' in page, e['c']
+        segment = page.split('<section id="example">', 1)[1].split('</section>', 1)[0]
+        greek, plain = map(text, re.findall('<pre class="code"><code>(.*?)</code></pre>', segment, re.S))
+        key = guide['example_id']
+        assert greek == (root/'examples'/f'cpp-lib-{key}.cpp').read_text(encoding='utf-8')
+        assert '#include <'+header+'>' in plain, header
+        assert programs.setdefault(key, (greek,plain)) == (greek,plain)
     assert programs.keys() == catalog['cpp']['examples'].keys()
+    links = c_counterparts(catalog)
+    assert len(links) == 471 and {'truncl','fopen','size_t','remove','uint_fast32_t'} <= links.keys()
+    for c, cpp in links.values():
+        native_path = 'reference/'+slug(c)
+        library_path = member_path(cpp)
+        native = (work/'manual'/lang/native_path).read_text(encoding='utf-8')
+        library = (work/'manual'/lang/library_path).read_text(encoding='utf-8')
+        assert f'href="../{library_path}"' in native and ns['short']+'::'+cpp['short'] in native
+        assert f'href="../{native_path}"' in library
+    methods = (work/'manual'/lang/'cpp-members.html').read_text(encoding='utf-8')
+    for m in catalog['cpp']['members']:
+        row = methods.split(f'<tr id="member-{m["c"]}">',1)[1].split('</tr>',1)[0]
+        assert f'href="#demo-{m["example_id"]}"' in row
+        assert catalog['cpp']['member_examples'][m['example_id']]['standard'] in row
+    tasks = methods.split('<section id="tasks">',1)[1].split('</section>',1)[0]
+    for key, meta in catalog['cpp']['member_examples'].items():
+        assert tasks.count(f'href="#demo-{key}"') == 1
+        segment = methods.split(f'<section id="demo-{key}">',1)[1].split('</section>',1)[0]
+        greek, plain, command = map(text,re.findall('<pre class="code"><code>(.*?)</code></pre>',segment,re.S))
+        assert f'cpp-method-{key}.cpp --std {meta["standard"].lower()}' in command
+        name = next(m['c'] for m in catalog['cpp']['members'] if m['example_id']==key)
+        assert greek == run(binary,'cpp','.'+name,'--example')
+        assert plain == run(binary,'cpp','.'+name,'--example=en')
+        assert text(re.search('<pre class="output">(.*?)</pre>',segment,re.S)[1]) == meta['expected']
+        assert meta['title_'+lang] in text(segment)
     return programs
 
 
-def example_variants(greek, plain):
+def example_variants(greek, plain, stem="original"):
     yield greek
     yield plain
     if '--translations' not in sys.argv:
         return
-    original = work/'original.cpp'
+    original = work/(stem+'.cpp')
     for source, flags in [(greek, ('--to', 'english')), (plain, ('--full',)), (plain, ('--short',))]:
         original.write_text(source, encoding='utf-8')
         generated = run(binary, 'translate', original, *flags)
@@ -140,7 +201,6 @@ int main() {
     run(work/exe)
     # Exercise every library spelling through both Greek namespace forms.
     members = [e for e in aliases if e.get('header')]
-    headers = ''.join('#include <'+h+'>\n' for h in sorted({e['header'] for e in members}))
     prefixes = list(spellings(catalog['cpp']['namespace']))
     for e in members:
         forms = {a+'::'+b for a, b in product(prefixes, spellings(e))}
@@ -149,22 +209,58 @@ int main() {
             output = run(binary, 'cpp', form).splitlines()
             assert e['c'] + '  [C++]' in output[0]
             assert {line.strip() for line in output[1:]} == forms
-    library = reference_programs('en', catalog, members)
-    assert library == reference_programs('el', catalog, members)
-    for key, pair in library.items():
+    library = reference_programs('en', catalog, aliases)
+    assert library == reference_programs('el', catalog, aliases)
+    modes = ('c++17', 'c++20', 'c++23')
+    skipped = set()
+    def check_pair(item):
+        key, pair = item
         meta = catalog['cpp']['examples'][key]
-        for code in example_variants(*pair):
-            (work/'example.cpp').write_text(code, encoding='utf-8')
-            run(binary, 'compile', 'example.cpp', '-o', exe)
-            assert run(work/exe, stdin=meta['stdin'], stderr=meta.get('stderr', '')) == meta['expected'], key
+        mode = meta.get('standard', 'C++17').lower()
+        # Check declarations independently of the example. Older libstdc++
+        # versions omit some precision suffixes from std (GCC PR 79700).
+        # Only the optional host suite may skip missing <cmath> declarations.
+        if not msvc and '--require-all' not in sys.argv:
+            check = [e for e in members if e['example_id']==key and
+                     (mode=='c++23' or e['header']=='stdfloat' or
+                      ('--optional' in sys.argv and e['header'] in ('cmath','cuchar')))]
+            if check or ('--optional' in sys.argv and mode!='c++17'):
+                includes = {e['header'] for e in check}
+                if any(e['c']=='std::ranges::iota' for e in check):
+                    includes.add('algorithm')
+                probe = ''.join('#include <'+h+'>\n' for h in sorted(includes))
+                probe += ''.join('namespace p%d { using %s; }\n' % (i,e['c'])
+                                 for i,e in enumerate(check))
+                result = subprocess.run([env['CXX'], '-std='+mode, '-x', 'c++', '-fsyntax-only', '-'],
+                                        input=probe, text=True, capture_output=True)
+                if result.returncode:
+                    print('SKIP  Host lacks support for', key, mode, flush=True)
+                    return key
+        path = work/(key+'-test.cpp')
+        target = work/(key+'-'+exe)
+        for code in example_variants(*pair, stem=key+'-original'):
+            path.write_text(code, encoding='utf-8')
+            run(binary, 'compile', path, '--std', mode, '-o', target)
+            assert run(target, stdin=meta['stdin'], stderr=meta.get('stderr', '')) == meta['expected'], key
             if key in ('streams', 'wide'):
-                run(work/exe, stdin='bad\n', fail=True, stderr='Invalid input\n')
-    for ns, key in product(prefixes, ('greek', 'short')):
-        # A using-declaration accepts functions, classes, templates and objects.
-        declarations = ''.join('using '+ns+'::'+e[key]+';\n' for e in members)
+                run(target, stdin='bad\n', fail=True, stderr='Invalid input\n')
+    with ThreadPoolExecutor(max_workers=int(os.environ.get('ELLINIKA_TEST_JOBS','2'))) as pool:
+        skipped.update(k for k in pool.map(check_pair, library.items()) if k)
+    for mode in modes:
+        group = [e for e in members if e.get('standard','C++17').lower() == mode
+                 and e['example_id'] not in skipped]
+        if not group:
+            continue
+        headers = ''.join('#include <'+h+'>\n' for h in sorted({e['header'] for e in group}))
+        blocks = []
+        for i, (ns, key) in enumerate(product(prefixes, ('greek', 'short'))):
+            # Different nested namespaces can share a final identifier.
+            declarations = ''.join(f'namespace name{j} {{ using {ns}::{e[key]}; }}\n'
+                                   for j,e in enumerate(group))
+            blocks.append(f'namespace check{i} {{\n' + declarations + '}\n')
         (work/'members.cpp').write_text(headers + '#include <ellinika-c/ellinika.hpp>\n' +
-            'namespace check {\n' + declarations + '}\nint main() {}\n', encoding='utf-8')
-        run(binary, 'compile', 'members.cpp', '-o', exe)
+            ''.join(blocks) + 'int main() {}\n', encoding='utf-8')
+        run(binary, 'compile', 'members.cpp', '--std', mode, '-o', exe)
         run(work/exe)
     source = '#include <ellinika-c/ellinika.hpp>\nακ κύρια() { επέστρεψε 0; }\n'
     for suffix in ('.cc', '.cxx', '.C', '.cpp'):
@@ -172,8 +268,8 @@ int main() {
         (work/file).write_text(source, encoding='utf-8')
         expanded = run(binary, 'preprocess', file)
         assert not expanded.startswith('+') and 'int main()' in expanded
-    for cmd in ('explain', 'lint', 'portability'):
-        assert 'C only' in run(binary, cmd, file, fail=True)
+        for cmd in ('explain', 'lint', 'portability'):
+            run(binary, cmd, file)
     for std in ('c17', 'c++11', 'c++26'):
         assert 'C++' in run(binary, 'compile', file, '--std', std, fail=True)
     assert 'CXX' in run(binary, 'compile', file, fail=True, environment=dict(env, CXX='missing-cxx-tool'))
@@ -189,15 +285,23 @@ int main() {
                 continue
         run(binary, 'μεταγλώττιση', 'explicit.c', '--πρότυπο='+std, '--output', exe)
         assert run(work/exe) == '12\n'
+        if not msvc:
+            spellings_src = '#include <ellinika-c/ellinika.hpp>\nELLINIKA_TEST_START\n' + '\n'.join(names) + '\n'
+            (work/'aliases.cpp').write_text(spellings_src, encoding='utf-8')
+            expanded = run(binary, 'preprocess', 'aliases.cpp', '--std', std, '-P')
+            expected = [e['c'] if e.get('standard','C++17').lower() <= std else name
+                        for e in aliases for name in spellings(e)]
+            # GCC may print inactive Greek identifiers as universal character names.
+            actual = expanded.rsplit('ELLINIKA_TEST_START', 1)[1]
+            actual = re.sub(r'\\(?:u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8})',
+                            lambda m: chr(int(m.group()[2:], 16)), actual)
+            assert actual.split() == expected, std
     if not msvc:
-        spellings_src = '#include <ellinika-c/ellinika.hpp>\nELLINIKA_TEST_START\n' + '\n'.join(names) + '\n'
-        (work/'aliases.cpp').write_text(spellings_src, encoding='utf-8')
-        assert run(binary, 'preprocess', 'aliases.cpp', '-P').rsplit('ELLINIKA_TEST_START',1)[1].split() == list(names.values())
         run(env['CXX'], '-std=c++17', '-Iheaders', 'sample.cpp', '-o', exe)
         run(work/exe)
         run(env['CXX'], '-std=c++14', '-Iheaders', 'sample.cpp', '-o', exe, fail=True)
         run(binary, 'compile', 'sample.cpp', '--', '-Werror', '-Wall')
         run(work/('sample.exe' if os.name == 'nt' else 'sample'))
-    print(f'PASS  C++ compiler, profiles, exported headers, {len(names)} macro spellings, {len(members)} namespace members and {len(programs)+len(library)} bilingual example pairs')
+    print(f'PASS  C++ compiler, profiles, exported headers, {len(names)} macro spellings, {len(members)} namespace lookups and {len(programs)+len(library)-len(skipped)} bilingual example pairs')
     if '--translations' in sys.argv:
-        print(f'PASS  {3*(len(programs)+len(library))} generated C++ programs, both translation directions')
+        print(f'PASS  {3*(len(programs)+len(library)-len(skipped))} generated C++ programs, both translation directions')

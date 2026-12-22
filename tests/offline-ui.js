@@ -36,14 +36,33 @@ for (const lang of ['en', 'el']) {
   const cpp = index.filter(row => row.category_key === 'cpp');
   const catalog = JSON.parse(fs.readFileSync(path.resolve(site, '../catalog.json'), 'utf8'));
   const nums = index.filter(row => row.category_key === 'numbers');
-  assert.equal(cpp.length, catalog.cpp.entries.length + 1);
+  assert.equal(cpp.length, catalog.cpp.entries.length + Object.keys(catalog.cpp.shared).length + 1);
   assert.equal(nums.length, catalog.literals.length);
-  assert.equal(index.length - cpp.length - nums.length, JSON.parse(read('manual-coverage.json'))[lang].entries);
+  const methods = index.filter(row => row.category_key === 'cpp-member');
+  assert.equal(methods.length, catalog.cpp.members.length);
+  for (const m of catalog.cpp.members) {
+    const row = methods.find(entry => entry.c === '.' + m.c);
+    assert.equal(row.standard, catalog.cpp.member_examples[m.example_id].standard);
+  }
+  const headers = index.filter(row => row.category_key === 'cpp-header');
+  assert.equal(headers.length, 107);
+  assert.equal(index.length - cpp.length - nums.length - headers.length - methods.length - 1, JSON.parse(read('manual-coverage.json'))[lang].entries);
   for (const row of index) {
+    if (['cpp-member','cpp-reserved'].includes(row.category_key)) {
+      const [page, anchor] = row.url.split('#');
+      assert.ok(read(lang + '/' + page).includes('id="' + anchor + '"'));
+      continue;
+    }
+    if (row.category_key === 'cpp-header') {
+      assert.equal(row.url, 'cpp-headers/' + row.header + '.html');
+      const html = read(lang + '/' + row.url);
+      assert.ok(html.includes('id="practice"') && html.includes('id="example"'));
+      continue;
+    }
     if (['cpp', 'numbers'].includes(row.category_key)) {
       const [page, anchor] = row.url.split('#');
       if (row.category_key === 'cpp' && row.header) {
-        assert.equal(page, 'cpp/' + row.c.slice(5) + '.html');
+        assert.equal(page, 'cpp/' + row.c.slice(5).replaceAll('::','-') + '.html');
         const html = read(lang + '/' + page);
         for (const prefix of ['τυπ', 'τυπική_βιβλιοθήκη']) {
           for (const name of [row.greek, row.short]) {
@@ -51,6 +70,12 @@ for (const lang of ['en', 'el']) {
             assert.ok(html.includes('>' + prefix + '::' + name + '</code>'));
           }
         }
+        continue;
+      }
+      if (row.category_key === 'cpp' && row.c !== 'std') {
+        assert.ok(page.startsWith('cpp/lang-'));
+        const html = read(lang + '/' + page);
+        assert.ok(html.includes('id="example"') && html.includes('>' + row.greek + '</code>'));
         continue;
       }
       assert.equal(page, row.category_key + '.html');
@@ -76,7 +101,7 @@ for (const lang of ['en', 'el']) {
   const input = elements['#manual-query'];
   const results = elements['#manual-results'];
   assert.equal(results.children[0].children[0].textContent, 'printf');
-  for (const [q,symbol] of [['ΕΜΦΑΝΙΣΕ','printf'],['διάν','std::vector'],['τυπ::διάν','std::vector'],['τυπ::ροή_εξόδου','std::cout'],['τυπική_βιβλιοθήκη::έξ_κ','std::cout'],['τυπ::ουρά','std::queue'],['τυπ','std'],['β16','0x0ab3'],['DD','1.0DD'],['Δ64','1.0DD'],['δυαδικό','0b101010'],['πρότυπο','template'],['std::cout','std::cout'],['δεσμευσε','malloc'],['wcsnlen','wcsnlen'],['ΡΙΖΑ_Δ','dsqrt'],['αποκ_ε','truncl'],['ημ','sin'],['ΕΑΚ_ΜΕΓ','WINT_MAX'],['ακ','int'],['εακ','wint_t'],['αακ32','uint32_t']]) {
+  for (const [q,symbol] of [['ΕΜΦΑΝΙΣΕ','printf'],['διάν','std::vector'],['τυπ::διάν','std::vector'],['<filesystem>','<filesystem>'],['push_back','.push_back'],['τυπ::διαδρ_αρχ','std::filesystem::path'],['τυπ::ροή_εξόδου','std::cout'],['τυπική_βιβλιοθήκη::έξ_κ','std::cout'],['τυπ::ουρά','std::queue'],['τυπ','std'],['β16','0x0ab3'],['DD','1.0DD'],['Δ64','1.0DD'],['δυαδικό','0b101010'],['πρότυπο','template'],['std::cout','std::cout'],['δεσμευσε','malloc'],['wcsnlen','wcsnlen'],['ΡΙΖΑ_Δ','dsqrt'],['αποκ_ε','truncl'],['ημ','sin'],['ΕΑΚ_ΜΕΓ','WINT_MAX'],['ακ','int'],['εακ','wint_t'],['αακ32','uint32_t']]) {
     input.value = q;
     input.events.input();
     const link = results.children[0].children[0];
@@ -93,6 +118,11 @@ for (const lang of ['en', 'el']) {
       input.events.input();
       assert.equal(results.children[0].children[0].href, row.url, alias);
     }
+  }
+  for (const name of ['auto','αυτόματος','decltype','!']) {
+    input.value = 'c++ ' + name;
+    input.events.input();
+    assert.ok(results.children[0].children[0].href.startsWith('cpp/lang-'), name);
   }
   const course = read(lang + '/learn.html');
   for (const [q,id] of [

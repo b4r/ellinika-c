@@ -9,7 +9,12 @@
     "c23_only": false,
     "label_en": "C17-compatible example (subject to target library support).",
     "label_el": "Παράδειγμα συμβατό με C17 (εφόσον υπάρχει η κατάλληλη βιβλιοθήκη).",
-    "expected": ""
+    "expected": "",
+    "lesson_symbols": [
+      "assert"
+    ],
+    "lesson_en": "Predict what happens for three items. Now make the count negative and run a debug build. Compare a build with -DNDEBUG. Keep assignments and input checks outside assert because a disabled assertion skips its expression.",
+    "lesson_el": "Πρόβλεψε τι θα συμβεί για τρία στοιχεία. Δώσε αρνητικό πλήθος και δοκίμασε έκδοση αποσφαλμάτωσης. Σύγκρινέ τη με έκδοση με -DNDEBUG. Κράτησε τις αναθέσεις και τους ελέγχους εισόδου έξω από την assert, επειδή όταν απενεργοποιείται δεν υπολογίζει την έκφραση."
   },
   "complex.h": {
     "en": "Complex arithmetic and mathematics",
@@ -100,7 +105,14 @@
     "c23_only": false,
     "label_en": "C17-compatible example (subject to target library support).",
     "label_el": "Παράδειγμα συμβατό με C17 (εφόσον υπάρχει η κατάλληλη βιβλιοθήκη).",
-    "sample_output": "DBL_DIG=15\n"
+    "sample_output": "DBL_DIG=15\n",
+    "lesson_symbols": [
+      "DBL_DIG",
+      "FLT_DIG",
+      "v09_dbl_decimal_dig"
+    ],
+    "lesson_en": "Compare FLT_DIG with DBL_DIG. Both concern decimal inputs that survive conversion to the floating type and back. To save a double as text and recover the original double, try DBL_DECIMAL_DIG significant digits with the g conversion.",
+    "lesson_el": "Σύγκρινε το FLT_DIG με το DBL_DIG. Αφορούν δεκαδικές τιμές που διατηρούνται μετά τη μετατροπή στον αντίστοιχο τύπο και πίσω. Για αποθήκευση double ως κειμένου και ανάκτηση της αρχικής τιμής, δοκίμασε DBL_DECIMAL_DIG σημαντικά ψηφία με τη μετατροπή g."
   },
   "inttypes.h": {
     "en": "Portable integer conversions and format strings",
@@ -112,7 +124,14 @@
     "c23_only": false,
     "label_en": "C17-compatible example (subject to target library support).",
     "label_el": "Παράδειγμα συμβατό με C17 (εφόσον υπάρχει η κατάλληλη βιβλιοθήκη).",
-    "expected": "12345\n"
+    "expected": "12345\n",
+    "lesson_symbols": [
+      "prid64",
+      "scnd64",
+      "int64"
+    ],
+    "lesson_en": "Read the percent sign and PRId64 as parts of the same format string after macro expansion. To read a value, change to SCNd64, pass the address of n and require one successful assignment. For untrusted input prefer a checked string conversion.",
+    "lesson_el": "Το σύμβολο ποσοστού και το PRId64 γίνονται τμήματα της ίδιας συμβολοσειράς μορφής μετά την ανάπτυξη. Για ανάγνωση χρησιμοποίησε SCNd64, πέρασε τη διεύθυνση του n και έλεγξε ότι έγινε μία ανάθεση. Για μη έμπιστη είσοδο προτίμησε ελεγχόμενη μετατροπή από συμβολοσειρά."
   },
   "iso646.h": {
     "en": "Alternative textual spellings for operators",
@@ -124,7 +143,14 @@
     "c23_only": false,
     "label_en": "C17-compatible example (subject to target library support).",
     "label_el": "Παράδειγμα συμβατό με C17 (εφόσον υπάρχει η κατάλληλη βιβλιοθήκη).",
-    "expected": "both true\n"
+    "expected": "both true\n",
+    "lesson_symbols": [
+      "iso646_h",
+      "logical-and",
+      "logical-not"
+    ],
+    "lesson_en": "Replace and with && and compare the output. Then change the first operand to zero. A logical AND skips its right operand when the left is false. The alternative spelling has the same behavior.",
+    "lesson_el": "Αντικατάστησε το and με && και σύγκρινε την έξοδο. Έπειτα βάλε μηδέν στον πρώτο τελεστέο. Το λογικό ΚΑΙ παραλείπει τον δεξιό τελεστέο όταν ο αριστερός είναι ψευδής. Η εναλλακτική γραφή έχει την ίδια συμπεριφορά."
   },
   "limits.h": {
     "en": "Integer representation and object-size limits",
@@ -136,7 +162,14 @@
     "c23_only": false,
     "label_en": "C17-compatible example (subject to target library support).",
     "label_el": "Παράδειγμα συμβατό με C17 (εφόσον υπάρχει η κατάλληλη βιβλιοθήκη).",
-    "sample_output": "CHAR_BIT=8\n"
+    "sample_output": "CHAR_BIT=8\n",
+    "lesson_symbols": [
+      "CHAR_BIT",
+      "CHAR_MIN",
+      "INT_MAX"
+    ],
+    "lesson_en": "Multiply sizeof(int) by CHAR_BIT to find the storage size in bits. Padding and the sign can take up some of those bits. Use INT_MAX to check the upper bound before adding one.",
+    "lesson_el": "Πολλαπλασίασε το sizeof(int) με το CHAR_BIT για να βρεις το μέγεθος αποθήκευσης σε μπιτ. Το πρόσημο και τυχόν κενά μπορεί να καταλαμβάνουν μερικά από αυτά. Έλεγξε το άνω όριο με το INT_MAX πριν προσθέσεις μονάδα."
   },
   "locale.h": {
     "en": "Locale-dependent formatting and conventions",
@@ -189,7 +222,14 @@
     "c23_only": false,
     "label_en": "C17-compatible example (subject to target library support).",
     "label_el": "Παράδειγμα συμβατό με C17 (εφόσον υπάρχει η κατάλληλη βιβλιοθήκη).",
-    "expected": "resumed\n"
+    "expected": "resumed\n",
+    "lesson_symbols": [
+      "setjmp",
+      "longjmp",
+      "jmp_buf"
+    ],
+    "lesson_en": "Trace the first return of zero and the later return of one. Pass zero to longjmp and check which value comes back. Keep the function that called setjmp active until the jump. A changed nonvolatile automatic variable in that function can have an indeterminate value afterwards.",
+    "lesson_el": "Παρακολούθησε την πρώτη επιστροφή μηδενός και τη δεύτερη επιστροφή μονάδας. Πέρασε μηδέν στη longjmp και έλεγξε τι επιστρέφεται. Η συνάρτηση που κάλεσε τη setjmp πρέπει να παραμένει ενεργή. Τοπική αυτόματη μεταβλητή που άλλαξε χωρίς να είναι volatile μπορεί μετά το άλμα να έχει απροσδιόριστη τιμή."
   },
   "signal.h": {
     "en": "Asynchronous signal handling facilities",
@@ -201,7 +241,14 @@
     "c23_only": false,
     "label_en": "C17-compatible example (subject to target library support).",
     "label_el": "Παράδειγμα συμβατό με C17 (εφόσον υπάρχει η κατάλληλη βιβλιοθήκη).",
-    "expected": "handled\n"
+    "expected": "handled\n",
+    "lesson_symbols": [
+      "signal",
+      "raise",
+      "sig_atomic_t"
+    ],
+    "lesson_en": "Find where the handler sets the flag and where main reads it. Check both registration and raise before trusting the result. Keep printing in main. A handler for an asynchronous signal has strict limits on what it can call.",
+    "lesson_el": "Βρες πού ο χειριστής θέτει τη σημαία και πού τη διαβάζει η main. Έλεγξε την καταχώριση και τη raise πριν βασιστείς στο αποτέλεσμα. Κράτησε την εκτύπωση στη main. Ο χειριστής ασύγχρονου σήματος έχει αυστηρούς περιορισμούς στις κλήσεις."
   },
   "stdalign.h": {
     "en": "Alignment keyword compatibility layer",
@@ -213,7 +260,14 @@
     "c23_only": false,
     "label_en": "C17-compatible example (subject to target library support).",
     "label_el": "Παράδειγμα συμβατό με C17 (εφόσον υπάρχει η κατάλληλη βιβλιοθήκη).",
-    "sample_output": "alignment: 8\n"
+    "sample_output": "alignment: 8\n",
+    "lesson_symbols": [
+      "stdalign_h",
+      "_Alignas",
+      "_Alignof"
+    ],
+    "lesson_en": "Compare the alignment of double with its size. Next, request that alignment for a byte array. Changing the alignment leaves the element type unchanged. In C23 alignas and alignof are keywords.",
+    "lesson_el": "Σύγκρινε τη στοίχιση του double με το μέγεθός του. Ζήτησε την ίδια στοίχιση για πίνακα από byte. Ο τύπος των στοιχείων παραμένει ίδιος. Στη C23 τα alignas και alignof είναι λέξεις κλειδιά."
   },
   "stdarg.h": {
     "en": "Functions accepting variable argument lists",
@@ -225,7 +279,15 @@
     "c23_only": false,
     "label_en": "C17-compatible example (subject to target library support).",
     "label_el": "Παράδειγμα συμβατό με C17 (εφόσον υπάρχει η κατάλληλη βιβλιοθήκη).",
-    "expected": "9\n"
+    "expected": "9\n",
+    "lesson_symbols": [
+      "va_start",
+      "va_arg",
+      "va_end",
+      "va_copy"
+    ],
+    "lesson_en": "Match the count of three to the arguments 2, 3 and 4. Add a fourth integer and update the count. The caller must supply the promised number and promoted types. For a second pass make a copy with va_copy and finish both lists with va_end.",
+    "lesson_el": "Αντιστοίχισε το πλήθος τρία στα ορίσματα 2, 3 και 4. Πρόσθεσε τέταρτο ακέραιο και άλλαξε το πλήθος. Ο καλών πρέπει να δώσει το σωστό πλήθος και τους τύπους μετά την προαγωγή. Για δεύτερο πέρασμα φτιάξε αντίγραφο με va_copy και κλείσε και τις δύο λίστες με va_end."
   },
   "stdatomic.h": {
     "en": "Atomic objects and memory ordering",
@@ -257,7 +319,14 @@
     "c23_only": true,
     "label_en": "C23-only demonstration: run only when compiler and libc provide this header.",
     "label_el": "Παράδειγμα μόνο C23: απαιτεί compiler και libc με αυτή την κεφαλίδα.",
-    "expected": "4\n"
+    "expected": "4\n",
+    "lesson_symbols": [
+      "stdc_count_ones",
+      "stdc_bit_width",
+      "stdc_bit_floor"
+    ],
+    "lesson_en": "Write 0xFu as four one bits. Try 0x10u next. It has one set bit but needs five positions. Compare the count with stdc_bit_width. Use unsigned operands and compile in C23 mode.",
+    "lesson_el": "Γράψε το 0xFu ως τέσσερις μονάδες. Δοκίμασε το 0x10u. Έχει μία μονάδα αλλά χρειάζεται πέντε θέσεις. Σύγκρινε το πλήθος με το stdc_bit_width. Χρησιμοποίησε απρόσημους τελεστέους και μεταγλώττιση C23."
   },
   "stdbool.h": {
     "en": "Boolean spelling compatibility",
@@ -269,7 +338,14 @@
     "c23_only": false,
     "label_en": "C17-compatible example (subject to target library support).",
     "label_el": "Παράδειγμα συμβατό με C17 (εφόσον υπάρχει η κατάλληλη βιβλιοθήκη).",
-    "expected": "1\n"
+    "expected": "1\n",
+    "lesson_symbols": [
+      "true",
+      "false",
+      "_Bool"
+    ],
+    "lesson_en": "Print a false value, then assign 42 to the same Boolean variable. The stored value becomes one. Repeat in C23 mode, where bool, true and false are keywords.",
+    "lesson_el": "Εκτύπωσε ψευδή τιμή και έπειτα ανάθεσε 42 στην ίδια λογική μεταβλητή. Αποθηκεύεται η μονάδα. Επανάλαβε σε C23, όπου τα bool, true και false είναι λέξεις κλειδιά."
   },
   "stdckdint.h": {
     "en": "Checked integer arithmetic without silent overflow",
@@ -300,7 +376,14 @@
     "c23_only": false,
     "label_en": "C17-compatible example (subject to target library support).",
     "label_el": "Παράδειγμα συμβατό με C17 (εφόσον υπάρχει η κατάλληλη βιβλιοθήκη).",
-    "sample_output": "value offset: 4\n"
+    "sample_output": "value offset: 4\n",
+    "lesson_symbols": [
+      "v10_offsetof",
+      "size_t",
+      "ptrdiff_t"
+    ],
+    "lesson_en": "Compare the offset of value with the size of the preceding member. Swap the members and repeat. Alignment can introduce padding, so compute the offset with offsetof on the actual type.",
+    "lesson_el": "Σύγκρινε τη μετατόπιση του value με το μέγεθος του προηγούμενου μέλους. Άλλαξε τη σειρά και επανάλαβε. Η στοίχιση μπορεί να προσθέσει κενά, γι’ αυτό χρησιμοποίησε την offsetof με τον πραγματικό τύπο."
   },
   "stdint.h": {
     "en": "Fixed-width, minimum-width and pointer-width integer types",
@@ -312,7 +395,14 @@
     "c23_only": false,
     "label_en": "C17-compatible example (subject to target library support).",
     "label_el": "Παράδειγμα συμβατό με C17 (εφόσον υπάρχει η κατάλληλη βιβλιοθήκη).",
-    "expected": "42\n"
+    "expected": "42\n",
+    "lesson_symbols": [
+      "uint_least32_t",
+      "uintmax_t",
+      "uint_least32_max"
+    ],
+    "lesson_en": "The variable has at least 32 value bits. Convert it to uintmax_t to match %ju. Try the maximum from UINT_LEAST32_MAX. Do not assume the type occupies exactly four bytes.",
+    "lesson_el": "Η μεταβλητή διαθέτει τουλάχιστον 32 μπιτ τιμής. Μετάτρεψέ τη σε uintmax_t για να ταιριάζει στο %ju. Δοκίμασε τη μέγιστη τιμή UINT_LEAST32_MAX. Ο τύπος μπορεί να καταλαμβάνει περισσότερα ή λιγότερα από τέσσερα byte."
   },
   "stdio.h": {
     "en": "Buffered streams, files and formatted input/output",
@@ -365,7 +455,14 @@
     "c23_only": false,
     "label_en": "C17-compatible example (subject to target library support).",
     "label_el": "Παράδειγμα συμβατό με C17 (εφόσον υπάρχει η κατάλληλη βιβλιοθήκη).",
-    "expected": ""
+    "expected": "",
+    "lesson_symbols": [
+      "stdnoreturn_h",
+      "_Noreturn",
+      "exit"
+    ],
+    "lesson_en": "Follow the call from main into stop and find the operation that ends the process. A function declared noreturn must never return to its caller. For C23 compare the spelling with the attribute [[noreturn]].",
+    "lesson_el": "Ακολούθησε την κλήση από τη main στη stop και βρες την πράξη που τερματίζει τη διεργασία. Συνάρτηση δηλωμένη ως noreturn δεν επιτρέπεται να επιστρέψει στον καλούντα. Στη C23 σύγκρινε τη γραφή με το γνώρισμα [[noreturn]]."
   },
   "string.h": {
     "en": "Byte strings and raw memory operations",
@@ -397,7 +494,14 @@
     "c23_only": false,
     "label_en": "C17-compatible example (subject to target library support).",
     "label_el": "Παράδειγμα συμβατό με C17 (εφόσον υπάρχει η κατάλληλη βιβλιοθήκη).",
-    "expected": "9.0\n"
+    "expected": "9.0\n",
+    "lesson_symbols": [
+      "tgmath_h",
+      "sqrt",
+      "v08_sqrtf"
+    ],
+    "lesson_en": "Follow the type of the argument before the cast used for printing. Change float to double and compare the selected function. For a negative real argument try a complex type and inspect both components of the result.",
+    "lesson_el": "Παρακολούθησε τον τύπο του ορίσματος πριν από τη μετατροπή για την εκτύπωση. Άλλαξε το float σε double και σύγκρινε τη συνάρτηση που επιλέγεται. Για αρνητικό πραγματικό όρισμα δοκίμασε μιγαδικό τύπο και εξέτασε τα δύο μέρη του αποτελέσματος."
   },
   "threads.h": {
     "en": "C language-level threads and synchronization",
@@ -470,7 +574,14 @@
     "c23_only": false,
     "label_en": "C17-compatible example (subject to target library support).",
     "label_el": "Παράδειγμα συμβατό με C17 (εφόσον υπάρχει η κατάλληλη βιβλιοθήκη).",
-    "expected": "3\n"
+    "expected": "3\n",
+    "lesson_symbols": [
+      "wcslen",
+      "wchar_t",
+      "wcrtomb"
+    ],
+    "lesson_en": "Find the terminating wide null character. Compare wcslen with sizeof on a wide array, then on a pointer to that array’s first element. The length excludes the terminator and counts wide elements, which need not correspond to displayed characters.",
+    "lesson_el": "Βρες τον τερματικό ευρύ μηδενικό χαρακτήρα. Σύγκρινε τη wcslen με το sizeof πρώτα σε πίνακα και μετά σε δείκτη προς το πρώτο στοιχείο του. Το μήκος εξαιρεί τον τερματιστή και μετρά ευρέα στοιχεία, που δεν αντιστοιχούν πάντα σε ορατούς χαρακτήρες."
   },
   "wctype.h": {
     "en": "Wide-character classification and mappings",
@@ -482,6 +593,13 @@
     "c23_only": false,
     "label_en": "C17-compatible example (subject to target library support).",
     "label_el": "Παράδειγμα συμβατό με C17 (εφόσον υπάρχει η κατάλληλη βιβλιοθήκη).",
-    "expected": "1\n"
+    "expected": "1\n",
+    "lesson_symbols": [
+      "iswalpha",
+      "iswdigit",
+      "towupper"
+    ],
+    "lesson_en": "Compare a letter and a digit. The double negation converts any nonzero classification result to one. Before trying Greek text, select an available locale and check that setlocale succeeds.",
+    "lesson_el": "Σύγκρινε ένα γράμμα και ένα ψηφίο. Η διπλή άρνηση μετατρέπει κάθε μη μηδενικό αποτέλεσμα ταξινόμησης σε μονάδα. Πριν δοκιμάσεις ελληνικό κείμενο, επίλεξε διαθέσιμες τοπικές ρυθμίσεις και έλεγξε την επιτυχία της setlocale."
   }
 }

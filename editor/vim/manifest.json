@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "generated_from": "docs/catalog.json",
-  "ellinika_c_version": "1.7.1",
-  "alias_count": 3328,
-  "vim_keyword_alias_count": 3137,
+  "ellinika_c_version": "1.14.0",
+  "alias_count": 3350,
+  "vim_keyword_alias_count": 3159,
   "vim_regex_alias_count": 191,
   "vim_keyword_max_bytes": 80,
   "max_alias_utf8_bytes": 125,
@@ -15,7 +15,7 @@
     "StorageClass": 22,
     "Structure": 4,
     "Keyword": 6,
-    "Function": 1680,
+    "Function": 1702,
     "Constant": 171,
     "Operator": 32,
     "Macro": 1137,
@@ -36,27 +36,27 @@
     "knr": {
       "deprecated": 0,
       "removed": 0,
-      "unavailable": 2720
+      "unavailable": 2742
     },
     "c89": {
       "deprecated": 0,
       "removed": 0,
-      "unavailable": 2720
+      "unavailable": 2742
     },
     "c90": {
       "deprecated": 0,
       "removed": 0,
-      "unavailable": 2720
+      "unavailable": 2742
     },
     "c95": {
       "deprecated": 0,
       "removed": 0,
-      "unavailable": 2553
+      "unavailable": 2575
     },
     "c99": {
       "deprecated": 0,
       "removed": 0,
-      "unavailable": 1418
+      "unavailable": 1440
     },
     "c11": {
       "deprecated": 0,

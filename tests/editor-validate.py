@@ -25,7 +25,7 @@ def main():
     cat=load_json(ns.catalog)
     aliases=[g for e in cat['entries'] if e.get('aliasable',True) for g in (e['greek'],e.get('short'),e.get('legacy_greek')) if g]
     aset=set(aliases)
-    assert len(aset)==len(aliases)==3328
+    assert len(aset)==len(aliases)==3350
 
     top=load_json(root/'manifest.json')
     assert top['alias_count']==len(aliases)
