@@ -157,6 +157,40 @@ def traits_table(rows, t, section, paragraph, block):
     return body
 
 
+# Group names by the operation a reader wants to perform. Each row goes
+# into the first matching section. Keep unclassified names visible.
+TOPICS = {
+    'atomic': [
+        ('order', 'Memory ordering and fences', 'Σειρά προσπέλασης μνήμης και φραγμοί',
+         lambda n: n.startswith('memory_order') or n.endswith('_fence') or n == 'kill_dependency'),
+        ('flags', 'Flags', 'Σημαίες', lambda n: n.startswith('atomic_flag')),
+        ('wait', 'Wait and notify', 'Αναμονή και ειδοποίηση',
+         lambda n: n.startswith(('atomic_wait', 'atomic_notify'))),
+        ('update', 'Read and update', 'Ανάγνωση και ενημέρωση',
+         lambda n: n.startswith(('atomic_load', 'atomic_store', 'atomic_compare', 'atomic_fetch', 'atomic_exchange'))),
+        ('types', 'Atomic types and lock freedom', 'Ατομικοί τύποι και λειτουργία χωρίς κλείδωμα', lambda n: True),
+    ],
+    'chrono': [
+        ('calendar', 'Weekdays and months', 'Ημέρες εβδομάδας και μήνες', lambda n: n[0].isupper()),
+        ('dates', 'Calendar dates', 'Ημερομηνίες',
+         lambda n: n.startswith(('day', 'month', 'year', 'weekday', 'last')) and n not in ('days', 'months', 'years')),
+        ('clock', 'Clocks and time points', 'Ρολόγια και χρονικές στιγμές',
+         lambda n: 'clock' in n or n.startswith(('sys_', 'gps_', 'tai_', 'utc_', 'local_', 'file_', 'time_point'))),
+        ('duration', 'Durations and time of day', 'Διάρκειες και ώρα της ημέρας', lambda n: True),
+    ],
+    'filesystem': [
+        ('paths', 'Work with paths', 'Επεξεργασία διαδρομών',
+         lambda n: n in {'path','absolute','canonical','weakly_canonical','current_path','equivalent',
+                         'hash_value','relative','proximate','swap','temp_directory_path'}),
+        ('directories', 'Browse directories', 'Περιήγηση σε καταλόγους',
+         lambda n: n in {'begin','end','directory_iterator','recursive_directory_iterator','directory_entry','directory_options'}),
+        ('change', 'Change files and permissions', 'Αλλαγές αρχείων και δικαιωμάτων',
+         lambda n: n.startswith(('copy', 'create', 'perm', 'remove', 'rename', 'resize'))),
+        ('inspect', 'Status, space and timestamps', 'Κατάσταση, χώρος και χρονικές σημάνσεις', lambda n: True),
+    ],
+}
+
+
 def names_for_header(rows, t, section, paragraph, block, header):
     def item(e):
         name = escape(e['c'])
@@ -164,6 +198,17 @@ def names_for_header(rows, t, section, paragraph, block, header):
                 f'<code class="alias">{e["greek"]}</code> · <code>{e["short"]}</code> '
                 f'({e.get("standard","C++17")})</li>')
 
+    if header in TOPICS:
+        remaining = sorted(rows, key=lambda e:e['c'])
+        sections = []
+        for key, en, el, test in TOPICS[header]:
+            group = [e for e in remaining if test(base(e))]
+            if group:
+                sections.append(section(key, t(en,el), '<ul>'+''.join(map(item, group))+'</ul>'))
+                remaining = [e for e in remaining if e not in group]
+        if remaining:
+            raise ValueError(f'Unlisted names in <{header}>')
+        return ''.join(sections)
     if header == 'cmath':
         return math_table(rows, t, section, paragraph, block)
     if header == 'type_traits':
@@ -214,7 +259,17 @@ METHOD_GUIDES = {
     'unordered_map': ('hash',),
     'stack': ('stack',),
     'memory': ('unique', 'shared'),
-    'thread': ('thread',),
+    'thread': ('thread', 'calls-get-id'),
+    'atomic': ('calls-load', 'calls-fetch-and', 'calls-compare-exchange-strong', 'calls-test-and-set'),
+    'future': ('calls-get-future', 'calls-set-exception', 'calls-wait-for'),
+    'stop_token': ('calls-get-token', 'calls-get-id'),
+    'mutex': ('calls-try-lock',),
+    'shared_mutex': ('calls-lock-shared',),
+    'latch': ('calls-count-down',),
+    'barrier': ('calls-arrive',),
+    'semaphore': ('calls-acquire',),
+    'filesystem': ('calls-filename', 'calls-root-name', 'calls-lexically-normal', 'calls-remove-filename'),
+    'chrono': ('calls-time-since-epoch', 'calls-ok', 'calls-iso-encoding', 'calls-hours'),
     'string': ('text', 'calls-str'),
     'string_view': ('calls-remove-prefix', 'calls-find-first-of'),
     'sstream': ('calls-str', 'calls-read', 'calls-peek', 'calls-rdstate', 'calls-width'),
@@ -332,7 +387,15 @@ def write_methods(data, lang, t, write, section, paragraph, block, output_block,
          ('text', 'calls-remove-prefix', 'calls-find-first-of', *METHOD_GUIDES['sstream'], 'calls-is-open')),
         ('Values and errors', 'Τιμές και σφάλματα',
          ('optional', 'calls-transform', 'calls-index', 'calls-error', 'calls-what')),
-        ('Ownership and threads', 'Κυριότητα και νήματα', ('unique', 'shared', 'thread')),
+        ('Paths and filenames', 'Διαδρομές και ονόματα αρχείων', METHOD_GUIDES['filesystem']),
+        ('Dates and durations', 'Ημερομηνίες και διάρκειες', METHOD_GUIDES['chrono']),
+        ('Ownership and threads', 'Κυριότητα και νήματα',
+         ('unique', 'shared', 'thread', *METHOD_GUIDES['stop_token'])),
+        ('Atomic operations', 'Ατομικές πράξεις', METHOD_GUIDES['atomic']),
+        ('Promises and futures', 'Υποσχέσεις και μελλοντικά αποτελέσματα', METHOD_GUIDES['future']),
+        ('Locks and synchronization', 'Κλειδώματα και συγχρονισμός',
+         (*METHOD_GUIDES['mutex'], *METHOD_GUIDES['shared_mutex'], *METHOD_GUIDES['latch'],
+          *METHOD_GUIDES['barrier'], *METHOD_GUIDES['semaphore'])),
     ]
     listed = [key for _, _, keys in topics for key in keys]
     if sorted(listed) != sorted(data['cpp']['member_examples']):

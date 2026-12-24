@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.15.0 — Time, files and concurrency
+
+- Add 289 C++ library names and 73 optional method names. Each has a full and short Greek spelling. Include 170 new bilingual reference programs and 22 new method examples.
+- Group the guides for atomic operations, calendars and filesystem paths by task. Check 337 more header and name combinations against 14 independent lists.
+- Show a bilingual description and example command for individual method lookups. Explain Greek method calls after the optional header, including calls through pointers. Keep the example's C++ mode separate from source portability warnings.
+
 ## 1.14.0 — Text, streams and error handling
 
 - Add 232 C++ library names, each with a full and short Greek spelling. Include 149 paired examples for strings, streams, numeric conversion, error handling, optional values, variants, tuples, comparisons, concepts and callable objects.

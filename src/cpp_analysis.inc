@@ -14,6 +14,7 @@ static int cpp_source_report(const char *path,struct PortabilityReport *report){
         return 2;
     }
     size_t count[CPP_ALIAS_COUNT]={0},first[CPP_ALIAS_COUNT]={0};
+    size_t calls[CPP_METHOD_COUNT]={0},call_first[CPP_METHOD_COUNT]={0};
     struct LiteralUse literals[LITERAL_COUNT]={0};
     size_t pos=0,line=1;
     for(size_t i=0;i<src.count;i++){
@@ -27,7 +28,19 @@ static int cpp_source_report(const char *path,struct PortabilityReport *report){
         }
         const char *p=text+t->start;
         size_t n=t->end-t->start;
-        const struct CppAlias *e=tr_cpp_alias(p,n,token_has_nonascii(p,n),tr_cpp_qualified(&src,i));
+        /* A method example's mode says nothing about the type of this
+           receiver. Only explain explicit Greek calls, never infer a warning. */
+        bool greek=token_has_nonascii(p,n);
+        if(!report && greek && src.method_header && i>=src.method_start &&
+           tr_member_object(&src,i)!=src.count){
+            const struct CppMethod *method=tr_lookup_method(&src,i,false);
+            if(method){
+                size_t id=(size_t)(method-CPP_METHODS);
+                if(!calls[id]++)call_first[id]=line;
+                continue;
+            }
+        }
+        const struct CppAlias *e=tr_cpp_alias(p,n,greek,tr_cpp_qualified(&src,i));
         if(!e)e=tr_cpp_nested(&src,i);
         if(!e)continue;
         size_t index=(size_t)(e-CPP_ALIASES);
@@ -57,6 +70,10 @@ static int cpp_source_report(const char *path,struct PortabilityReport *report){
         found++;
     }
     if(report)return 0;
+    for(size_t i=0;i<CPP_METHOD_COUNT;i++)if(calls[i]){
+        print_cpp_method(&CPP_METHODS[i],true,call_first[i],calls[i]);
+        found++;
+    }
     for(size_t i=0;i<LITERAL_COUNT;i++)if(literals[i].count){
         printf("γραμμή %zu  x%zu  ",literals[i].line,literals[i].count);
         print_literal(&LITERALS[i]);

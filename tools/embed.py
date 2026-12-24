@@ -91,9 +91,12 @@ for entry in rows:
     lines.append('  {' + ', '.join(fields) + ', {' + ', '.join(extra) + '}},')
 lines.append('};')
 method_ids = {key:i for i,key in enumerate(d['cpp']['member_examples'])}
-lines.append('static const struct CppMethod { const char *name, *short_name, *target; size_t example; } CPP_METHODS[] = {')
+lines.append('static const struct CppMethod { const char *name, *short_name, *target, *summary_el, *summary_en, *example_mode; size_t example; } CPP_METHODS[] = {')
 for m in d['cpp']['members']:
-    lines.append('  {' + ', '.join(cstr(m[k]) for k in ('greek','short','c')) + ', ' + str(method_ids[m['example_id']]) + '},')
+    fields = [cstr(m[k]) for k in ('greek','short','c','summary_el','summary_en')]
+    fields.append(cstr(d['cpp']['member_examples'][m['example_id']]['standard']))
+    fields.append(str(method_ids[m['example_id']]))
+    lines.append('  {' + ', '.join(fields) + '},')
 lines.append('};')
 lines.append('#define CPP_METHOD_COUNT (sizeof(CPP_METHODS)/sizeof(*CPP_METHODS))')
 lines.append('static const struct CppHeader { const char *name, *standard; } CPP_HEADERS[] = {')

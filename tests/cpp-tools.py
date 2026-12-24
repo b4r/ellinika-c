@@ -72,8 +72,35 @@ int vector = 1'000;
     assert [(i['symbol'], i['line']) for i in audit['issues']] == [('std::expected', 2)]
     run('portability', source, '--std', 'c++23')
     catalog = json.loads((root/'docs/catalog.json').read_text(encoding='utf-8'))
+    # Method spellings are opt-in. The example's standard applies to that
+    # program and cannot tell us the type of an arbitrary receiver.
+    methods = catalog['cpp']['members']
+    assert len(run('cpp','.').splitlines()) == len(methods)
+    for m in methods:
+        lookup = run('cpp','.'+m['c'])
+        mode = catalog['cpp']['member_examples'][m['example_id']]['standard']
+        assert m['summary_el'] in lookup and m['summary_en'] in lookup
+        assert f"({mode}): cpp .{m['c']} --example" in lookup
+    use = next(m for m in methods if m['c']=='get_stop_token')
+    short, full = use['short'], use['greek']
+    before = f'v.{short}();\n'
+    nested.write_text(before,encoding='utf-8')
+    assert ' -> .get_stop_token ' not in run('explain',nested)
+    nested.write_text(before + '#include <ellinika-c/ellinika_members.hpp>\n'
+                      f'v. /* gap */ {short}(); ptr->{full} ();\n'
+                      f'v.{short}; v.get_stop_token(); {short}(); // v.{full}()\n'
+                      f'auto text = R"(v.{short}())";\n',encoding='utf-8')
+    report = run('explain',nested)
+    assert ' -> .get_stop_token ' in report and 'line 3 / γραμμή 3  x2' in report
+    assert use['summary_en'] in report and use['summary_el'] in report
+    assert run('translate',nested,'--to','english').startswith(before)
+    assert not json.loads(run('portability',nested,'--std=c++17','--json'))['issues']
+    print('PASS  Bilingual method details and explicit member call analysis')
     # Header lookup and language profiles must also work without a compiler.
     inventories = {
+        'atomic':96, 'chrono':87, 'ratio':33, 'filesystem':56, 'mutex':18,
+        'shared_mutex':4, 'thread':7, 'future':13, 'execution':10,
+        'condition_variable':4, 'stop_token':5, 'semaphore':2, 'latch':1, 'barrier':1,
         'algorithm':189, 'numeric':15, 'bit':14, 'numbers':26, 'cstdint':28, 'type_traits':231,
         'string':23, 'string_view':6, 'charconv':5, 'tuple':13, 'utility':30,
         'typeinfo':3, 'any':4, 'optional':5, 'expected':5, 'variant':12,

@@ -1,0 +1,11 @@
+#include <mutex>
+#include <iostream>
+#include <ellinika-c/ελληνικά.hpp>
+
+ακ κύρια() {
+    τυπ::αμ_αποκ gate;
+    τυπ::τ_ετ_δοκ_κλ tag = τυπ::ετ_δοκ_κλ;
+    τυπ::αποκλ_κλ<τυπ::αμ_αποκ> guard(gate, tag);
+    αν (!guard.owns_lock()) guard.lock();
+    τυπ::έξ_κ << guard.owns_lock() << '\n';
+}

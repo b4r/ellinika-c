@@ -341,6 +341,94 @@ for header, storage, buffer in [('sstream', 'stringstream', 'stringbuf'),
     }
 INVENTORIES.update(TEXT_AND_TYPES)
 
+# Selected public names from the N4950 synopses. Count a function once per
+# header, regardless of overload count. Conditional names (e.g. atomic_int8_t)
+# still need a spelling even on platforms without the underlying type.
+_ATOMIC_OPS = """
+    store load exchange compare_exchange_weak compare_exchange_strong
+    fetch_add fetch_sub fetch_and fetch_or fetch_xor wait
+    flag_test flag_test_and_set flag_clear flag_wait
+""".split()
+INVENTORIES.update({
+    'atomic': set("""
+        atomic atomic_ref atomic_flag atomic_is_lock_free kill_dependency
+        atomic_notify_one atomic_notify_all atomic_flag_notify_one atomic_flag_notify_all
+        atomic_thread_fence atomic_signal_fence memory_order memory_order_relaxed
+        memory_order_consume memory_order_acquire memory_order_release
+        memory_order_acq_rel memory_order_seq_cst
+    """.split()) | {
+        'atomic_' + t for t in """
+            bool char schar uchar short ushort int uint long ulong llong ullong
+            char8_t char16_t char32_t wchar_t size_t ptrdiff_t intptr_t uintptr_t
+            intmax_t uintmax_t signed_lock_free unsigned_lock_free
+        """.split()
+    } | {
+        f'atomic_{sign}int{family}{bits}_t' for sign in ('', 'u')
+        for family in ('', '_least', '_fast') for bits in (8, 16, 32, 64)
+    } | {'atomic_' + op + suffix for op in _ATOMIC_OPS for suffix in ('', '_explicit')},
+    'chrono': {'chrono::' + name for name in """
+        duration duration_values duration_cast treat_as_floating_point
+        treat_as_floating_point_v time_point time_point_cast is_clock is_clock_v
+        ceil floor round abs nanoseconds microseconds milliseconds seconds
+        minutes hours days weeks months years system_clock steady_clock
+        high_resolution_clock sys_time sys_seconds sys_days utc_clock utc_time
+        utc_seconds tai_clock tai_time tai_seconds gps_clock gps_time gps_seconds
+        file_clock file_time local_t local_time local_seconds local_days
+        clock_time_conversion clock_cast hh_mm_ss is_am is_pm make12 make24
+        last_spec last day month year weekday weekday_indexed weekday_last
+        month_day month_day_last month_weekday month_weekday_last year_month
+        year_month_day year_month_day_last year_month_weekday year_month_weekday_last
+        Sunday Monday Tuesday Wednesday Thursday Friday Saturday
+        January February March April May June July August September October
+        November December
+    """.split()},
+    'ratio': set("""
+        ratio ratio_add ratio_subtract ratio_multiply ratio_divide
+        atto femto pico nano micro milli centi deci deca hecto kilo mega giga tera peta exa
+    """.split()) | {
+        'ratio_' + op + suffix for suffix in ('', '_v')
+        for op in ('equal', 'not_equal', 'less', 'less_equal', 'greater', 'greater_equal')
+    },
+    'filesystem': {'filesystem::' + name for name in """
+        path swap hash_value filesystem_error directory_entry directory_iterator
+        recursive_directory_iterator begin end file_status file_type copy_options
+        directory_options perms perm_options space_info file_time_type absolute
+        canonical copy copy_file copy_symlink create_directories create_directory
+        create_directory_symlink create_hard_link create_symlink current_path
+        equivalent exists file_size hard_link_count is_block_file is_character_file
+        is_directory is_empty is_fifo is_other is_regular_file is_socket is_symlink
+        last_write_time permissions proximate read_symlink relative remove remove_all
+        rename resize_file space status status_known symlink_status temp_directory_path
+        weakly_canonical
+    """.split()},
+    'mutex': set("""
+        mutex recursive_mutex timed_mutex recursive_timed_mutex defer_lock_t
+        try_to_lock_t adopt_lock_t defer_lock try_to_lock adopt_lock lock_guard
+        scoped_lock unique_lock swap try_lock lock once_flag call_once
+    """.split()),
+    'shared_mutex': {'shared_mutex', 'shared_timed_mutex', 'shared_lock', 'swap'},
+    'thread': {'thread', 'jthread', 'swap', 'this_thread::get_id', 'this_thread::yield',
+               'this_thread::sleep_for', 'this_thread::sleep_until'},
+    'future': set("""
+        future_errc launch future_status make_error_code make_error_condition
+        future_category future_error promise future shared_future packaged_task
+        swap async
+    """.split()),
+    'execution': {'is_execution_policy', 'is_execution_policy_v'} | {
+        'execution::' + name for name in """
+            sequenced_policy parallel_policy parallel_unsequenced_policy
+            unsequenced_policy seq par par_unseq unseq
+        """.split()
+    },
+    'condition_variable': {'condition_variable', 'condition_variable_any', 'cv_status',
+                           'notify_all_at_thread_exit'},
+    'stop_token': {'stop_token', 'stop_source', 'stop_callback', 'nostopstate_t', 'nostopstate'},
+    'semaphore': {'counting_semaphore', 'binary_semaphore'},
+    'latch': {'latch'},
+    'barrier': {'barrier'},
+})
+
+
 
 def c_counterparts(data):
     # Only match direct C compatibility declarations. For example,

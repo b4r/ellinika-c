@@ -184,7 +184,7 @@ CXX=g++ ./build/ellinika-c compile examples/cpp-vector.cpp --std c++20 -o build/
 
 | English | Ελληνικά |
 |---|---|
-| Open `docs/site/en/cpp.html`. Nine introductory examples and 874 reference and header examples pair Greek code with ordinary C++. | Άνοιξε το `docs/site/el/cpp.html`. Εννέα εισαγωγικά παραδείγματα και 874 παραδείγματα αναφοράς και κεφαλίδων παρουσιάζουν τον ίδιο κώδικα σε Ελληνικά-C++ και σε C++. |
+| Open `docs/site/en/cpp.html`. Nine introductory examples and 1,044 reference and header examples pair Greek code with ordinary C++. | Άνοιξε το `docs/site/el/cpp.html`. Εννέα εισαγωγικά παραδείγματα και 1.044 παραδείγματα αναφοράς και κεφαλίδων παρουσιάζουν τον ίδιο κώδικα σε Ελληνικά-C++ και σε C++. |
 | Include the standard headers first, then `<ellinika-c/ελληνικά.hpp>` or `<ellinika-c/ellinika.hpp>`. Use the `.h` headers for C. | Βάλε πρώτα τις τυπικές κεφαλίδες και μετά την `<ellinika-c/ελληνικά.hpp>` ή την `<ellinika-c/ellinika.hpp>`. Οι κεφαλίδες `.h` προορίζονται για τη C. |
 | `compile` and `preprocess` select C++17 for `.cpp`, `.cc`, `.cxx` and `.C`. Choose `--std c++17`, `c++20` or `c++23` explicitly to override the suffix. | Οι εντολές `compile` και `preprocess` επιλέγουν C++17 για `.cpp`, `.cc`, `.cxx` και `.C`. Με την επιλογή `--std` μπορείς να ορίσεις `c++17`, `c++20` ή `c++23` ανεξάρτητα από την κατάληξη. |
 | Set `CXX` to one executable name or path. Pass extra flags to the command. MSVC uses `/std:c++latest` for `c++23`. | Η `CXX` δέχεται όνομα ή διαδρομή εκτελέσιμου. Δώσε επιπλέον επιλογές στην εντολή. Για `c++23` ο MSVC χρησιμοποιεί `/std:c++latest`. |
@@ -217,9 +217,9 @@ Use `ellinika-c cpp τυπική_βιβλιοθήκη::έξ_κ` to see all four.
 
 Δοκίμασε την εντολή `ellinika-c cpp τυπική_βιβλιοθήκη::έξ_κ` ή άλλαξε τις δύο επιλογές στο `docs/site/el/cpp/cout.html`. Μπορείς επίσης να γράψεις `ροή_εξόδου` ή `έξ_κ` χωρίς πρόθεμα. Η ελληνική μακροεντολή περιλαμβάνει ήδη το `std::`.
 
-Run `ellinika-c cpp` to list 1,677 C++ mappings with 1,656 short forms, plus the Greek namespace. The mode beside each name is the earliest mode supported here. The C++ compiler supplies diagnostics. The `features` command checks both languages. The editor packages target C.
+Run `ellinika-c cpp` to list 1,966 C++ mappings with 1,945 short forms, plus the Greek namespace. The mode beside each name is the earliest mode supported here. The C++ compiler supplies diagnostics. The `features` command checks both languages. The editor packages target C.
 
-Με την `ellinika-c cpp` βλέπεις 1.677 αντιστοιχίσεις, 1.656 σύντομες γραφές και τον ελληνικό χώρο ονομάτων. Δίπλα σε κάθε όνομα φαίνεται η πρώτη έκδοση της C++ που το υποστηρίζει στο Ελληνικά-C. Τα διαγνωστικά προέρχονται από τον μεταγλωττιστή C++. Η `features` ελέγχει και τις δύο γλώσσες. Τα πρόσθετα για επεξεργαστές κώδικα αφορούν τη C.
+Με την `ellinika-c cpp` βλέπεις 1.966 αντιστοιχίσεις, 1.945 σύντομες γραφές και τον ελληνικό χώρο ονομάτων. Δίπλα σε κάθε όνομα φαίνεται η πρώτη έκδοση της C++ που το υποστηρίζει στο Ελληνικά-C. Τα διαγνωστικά προέρχονται από τον μεταγλωττιστή C++. Η `features` ελέγχει και τις δύο γλώσσες. Τα πρόσθετα για επεξεργαστές κώδικα αφορούν τη C.
 
 Use `τυπ::` or `τυπική_βιβλιοθήκη::` with Greek library names. For example, `τυπ::διάνυσμα<ακ>`, `τυπ::διάν<ακ>` and `διάνυσμα<ακ>` all refer to `std::vector<int>`. Native `std::vector<int>` still works. Keep `std::` for English names because the existing Greek macros already include it.
 
@@ -287,8 +287,34 @@ Use these commands with an ordinary C++ file that declares a vector named `v`. T
 ./build/ellinika-c compile examples/cpp-members.cpp -o build/members
 ```
 
-- **English** — `--members=v,p` selects calls on the named objects and pointers, such as `v.size()` and `p->empty()`. The translator checks spelling. Variables with the same name in separate scopes share the selection. For handwritten code include `<ellinika-c/ellinika_members.hpp>` last. Its 128 pairs of macros apply to the rest of the file. The default C++ header leaves those spellings free.
-- **Ελληνικά** — Η `--μέλη=v,p` επιλέγει κλήσεις στα ονομασμένα αντικείμενα και στους δείκτες, όπως `v.size()` και `p->empty()`. Η επιλογή ισχύει και για ομώνυμες μεταβλητές σε άλλες εμβέλειες. Σε δικό σου κώδικα βάλε τελευταία την `<ellinika-c/ellinika_members.hpp>`. Τα 128 ζεύγη μακροεντολών ισχύουν για το υπόλοιπο αρχείο. Η βασική κεφαλίδα αφήνει τα ονόματα ελεύθερα.
+- **English** — `--members=v,p` selects calls on the named objects and pointers, such as `v.size()` and `p->empty()`. The translator checks spelling. Variables with the same name in separate scopes share the selection. For handwritten code include `<ellinika-c/ellinika_members.hpp>` last. Its 201 pairs of macros apply to the rest of the file. The default C++ header leaves those spellings free.
+- **Ελληνικά** — Η `--μέλη=v,p` επιλέγει κλήσεις στα ονομασμένα αντικείμενα και στους δείκτες, όπως `v.size()` και `p->empty()`. Η επιλογή ισχύει και για ομώνυμες μεταβλητές σε άλλες εμβέλειες. Σε δικό σου κώδικα βάλε τελευταία την `<ellinika-c/ellinika_members.hpp>`. Τα 201 ζεύγη μακροεντολών ισχύουν για το υπόλοιπο αρχείο. Η βασική κεφαλίδα αφήνει τα ονόματα ελεύθερα.
+
+#### Atomic counters, paths and dates / Ατομικοί μετρητές, διαδρομές και ημερομηνίες
+
+Try a counter in both languages. The first three numbers are the values **before** each change. The last number is the value read back by `n.αν_ατ()` or `n.διάβασε_ατομικά()`. Both expand to `n.load()`.
+
+Δοκίμασε τον μετρητή και στις δύο γλώσσες. Οι τρεις πρώτοι αριθμοί είναι οι τιμές **πριν** από κάθε αλλαγή. Ο τελευταίος είναι η τιμή που διαβάζει η `n.αν_ατ()` ή η `n.διάβασε_ατομικά()`. Και οι δύο γραφές αντιστοιχούν στην `n.load()`.
+
+```sh
+./build/ellinika-c cpp .load
+./build/ellinika-c cpp .load --example
+./build/ellinika-c cpp .load --example=en
+./build/ellinika-c explain examples/cpp-method-calls-load.cpp
+./build/ellinika-c compile examples/cpp-method-calls-load.cpp -o build/counter
+./build/counter
+# 10 40 45 42
+```
+
+| Command after `ellinika-c` | English | Ελληνικά |
+|---|---|---|
+| `cpp .extension --example` | Split `demo.tar.gz` into `demo.tar` and `.gz` without opening a file. | Χώρισε το `demo.tar.gz` σε `demo.tar` και `.gz` χωρίς να ανοίξεις αρχείο. |
+| `cpp .ok --example` | Check February 29 in 2000 and 1900 with C++20. | Έλεγξε την 29η Φεβρουαρίου του 2000 και του 1900 με C++20. |
+| `cpp .request_stop --example` | See why a second stop request returns false in C++20. | Δες γιατί το δεύτερο αίτημα διακοπής επιστρέφει ψευδές στη C++20. |
+
+After the optional header, `explain` recognizes Greek method calls through `.` and `->`. The C++ version shown belongs to the example. The scanner cannot determine an object's type or resolve overloads.
+
+Μετά την προαιρετική κεφαλίδα η `εξήγησε` αναγνωρίζει κλήσεις μεθόδων με ελληνικά ονόματα μέσω `.` και `->`. Η έκδοση C++ αφορά το παράδειγμα. Η ανάλυση δεν μπορεί να προσδιορίσει τον τύπο του αντικειμένου ή να επιλέξει υπερφόρτωση.
 
 #### Parsing input and handling errors / Ανάγνωση και χειρισμός σφαλμάτων
 

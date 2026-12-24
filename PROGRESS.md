@@ -7,10 +7,10 @@ published tag and a working tree can differ. The current manual contains
 
 | Material | Scope |
 |---|---|
-| C++ reference | 1,677 mappings with 3,333 macro spellings, two namespace forms, nine introductory pairs and 874 worked pairs for 94 language names and 1,583 library names. C++ counts are separate from the C reference. |
-| C++ header and member guides | 107 header exercises, 128 optional methods with 26 worked example pairs. 102 headers contribute named aliases. Five macro guides use conventional spellings. |
+| C++ reference | 1,966 mappings with 3,911 macro spellings, two namespace forms, nine introductory pairs and 1,044 worked pairs for 94 language names and 1,872 library names. C++ counts are separate from the C reference. |
+| C++ header and member guides | 107 header exercises, 201 optional methods with 48 worked example pairs. 102 headers contribute named aliases. Five macro guides use conventional spellings. |
 | C++ coverage limits | The header list and keyword inventory use N4950 tables 5, 6, 24 and 25. The 80 usable keywords have mappings. The reserved word register is documented. Header presence does not measure overload coverage. |
-| C++ name checks | The 47 inventories check 1,357 header and name combinations. These include 250 names in `<cmath>` and 231 in `<type_traits>`. The counts exclude overloads and macros. The manual connects 471 C entries to their C++ counterparts in each language. |
+| C++ name checks | The 61 inventories check 1,694 header and name combinations. These include 250 names in `<cmath>` and 231 in `<type_traits>`. The counts exclude overloads and macros. The manual connects 471 C entries to their C++ counterparts in each language. |
 | C++ analysis | `explain`, `lint` and `portability` work without a compiler. The C++ mode check covers known names and reports `host_probed: false`. |
 | C++ host support | `features --std c++17`, `c++20` and `c++23` check the selected C++ driver. At C++23 the catalog covers 107 headers. |
 | Compiler discovery | `CC` and `CXX` take precedence, followed by GCC One next to the executable and then the system search path. |

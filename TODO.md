@@ -8,7 +8,7 @@
 
 - [x] Generate only the bilingual HTML manual and its entry points.
 - [x] Add version previews and bumps, optional Git reminders and a local tag helper.
-- [x] Add an optional C++ compiler driver, Greek headers and nine paired beginner examples and 1,677 bilingual C++ reference pages.
+- [x] Add an optional C++ compiler driver, Greek headers and nine paired beginner examples and 1,966 bilingual C++ reference pages.
 - [x] Add an executable pair for all 1,604 C entries and a guided exercise for each C header.
 - [x] Add C++ host feature probes, mode listings, module tests and standalone example export.
 - [x] Add C++ source analysis and mode-specific alias, compilation and translation tests.
@@ -27,7 +27,7 @@
 - [x] Inventory 107 C++23 headers independently of the vocabulary and supply bilingual exercises.
 - [x] Support nested library names, explicit member selection and C11 Annex K.3.7 string functions.
 
-- [x] Check selected C++ names against 47 independent lists. Include calls and result notes for algorithms, numeric and bit operations.
+- [x] Check selected C++ names against 61 independent lists. Include calls and result notes for algorithms, numeric and bit operations.
 
 ## Deferred checks
 

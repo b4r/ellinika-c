@@ -822,6 +822,15 @@ bad:
     return 2;
 }
 
+static void print_cpp_method(const struct CppMethod *m,bool detail,size_t line,size_t count){
+    printf(".%s / .%s -> .%s  [C++] <ellinika-c/ellinika_members.hpp>",
+           m->name,m->short_name,m->target);
+    if(line)printf("  line %zu / γραμμή %zu  x%zu",line,line,count);
+    putchar('\n');
+    if(detail)printf("  %s\n  %s\n  Example / Παράδειγμα (%s): cpp .%s --example\n",
+                     m->summary_el,m->summary_en,m->example_mode,m->target);
+}
+
 static int cmd_cpp(const char *name){
     if(name && normalized_equal(name,"register")){
         puts("register  [C++] reserved and unused from C++17. Omit it in new code.");
@@ -833,8 +842,7 @@ static int cmd_cpp(const char *name){
         for(size_t i=0;i<CPP_METHOD_COUNT;i++){
             const struct CppMethod *m=&CPP_METHODS[i];
             if(name[1] && !cpp_method_matches(m,name+1))continue;
-            printf(".%s / .%s -> .%s  [C++] <ellinika-c/ellinika_members.hpp>\n",
-                   m->name,m->short_name,m->target);
+            print_cpp_method(m,name[1]!=0,0,0);
             count++;
         }
         if(count)return 0;

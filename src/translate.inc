@@ -10,7 +10,7 @@ struct TrToken {
 };
 struct TrSource {
     const char *s;
-    size_t len, bom, insert;
+    size_t len, bom, insert, method_start;
     struct TrToken *tokens;
     size_t count, capacity;
     bool cpp, greek, umbrella, vocabulary, module_unit, global_fragment;
@@ -54,7 +54,10 @@ static bool tr_shim(struct TrSource *src,const char *p,size_t n){
     snprintf(path,sizeof(path),"include/ellinika-c/%.*s",(int)n,p);
     if(!find_resource(path))return false;
     src->greek=true;
-    if(tr_equal(p,n,"ellinika_members.hpp"))src->method_header=src->umbrella=true;
+    if(tr_equal(p,n,"ellinika_members.hpp") && !src->method_header){
+        src->method_header=src->umbrella=true;
+        src->method_start=src->count;
+    }
     if(tr_equal(p,n,"ellinika_translate.h"))src->vocabulary=true;
     if(tr_equal(p,n,"ellinika.h") || tr_equal(p,n,"ελληνικά.h") ||
        tr_equal(p,n,"ellinika.hpp") || tr_equal(p,n,"ελληνικά.hpp"))src->umbrella=true;
@@ -364,15 +367,20 @@ static void tr_need(const struct TrSource *src,struct TrHeaders *headers,const c
     if(!tr_includes(src,name))headers->names[headers->count++]=name;
 }
 
+static size_t tr_member_object(const struct TrSource *src,size_t i){
+    if(!tr_is(src,i+1,"("))return src->count;
+    if(i>=2 && tr_is(src,i-1,"."))return i-2;
+    if(i>=3 && tr_is(src,i-2,"-") && tr_is(src,i-1,">") &&
+       src->tokens[i-2].end==src->tokens[i-1].start)return i-3;
+    return src->count;
+}
+
 /* Restrict automatic method renaming to named receivers. A token scanner
    cannot infer types or decide whether a user class also defines size(). */
 static bool tr_receiver(const struct TrSource *src,size_t i){
-    if(!src->receivers || !tr_is(src,i+1,"("))return false;
-    size_t r;
-    if(i>=2 && tr_is(src,i-1,"."))r=i-2;
-    else if(i>=3 && tr_is(src,i-2,"-") && tr_is(src,i-1,">") &&
-            src->tokens[i-2].end==src->tokens[i-1].start)r=i-3;
-    else return false;
+    if(!src->receivers)return false;
+    size_t r=tr_member_object(src,i);
+    if(r==src->count)return false;
     if(src->tokens[r].kind!=TR_WORD)return false;
     if(r && (tr_is(src,r-1,".") || tr_is(src,r-1,"::") ||
              (r>=2 && tr_is(src,r-2,"-") && tr_is(src,r-1,">"))))return false;
@@ -387,18 +395,23 @@ static bool tr_receiver(const struct TrSource *src,size_t i){
     return false;
 }
 
-static bool tr_method(struct TrSource *src,size_t i,bool to_greek,bool compact){
-    bool selected=tr_receiver(src,i);
-    if(!selected && !src->method_header)return false;
+static const struct CppMethod *tr_lookup_method(const struct TrSource *src,size_t i,bool english){
     for(size_t j=0;j<CPP_METHOD_COUNT;j++){
         const struct CppMethod *m=&CPP_METHODS[j];
-        bool alias=tr_is(src,i,m->name) || tr_is(src,i,m->short_name);
-        if(!alias && !(selected && to_greek && tr_is(src,i,m->target)))continue;
-        src->tokens[i].replacement=to_greek?(compact?m->short_name:m->name):m->target;
-        src->method_used=true;
-        return true;
+        if(tr_is(src,i,m->name) || tr_is(src,i,m->short_name) ||
+           (english && tr_is(src,i,m->target)))return m;
     }
-    return false;
+    return NULL;
+}
+
+static bool tr_method(struct TrSource *src,size_t i,bool to_greek,bool compact){
+    bool selected=tr_receiver(src,i);
+    if(!selected && (!src->method_header || i<src->method_start))return false;
+    const struct CppMethod *m=tr_lookup_method(src,i,selected && to_greek);
+    if(!m)return false;
+    src->tokens[i].replacement=to_greek?(compact?m->short_name:m->name):m->target;
+    src->method_used=true;
+    return true;
 }
 
 /* A Greek member macro already expands to std::name. The namespace bridge
